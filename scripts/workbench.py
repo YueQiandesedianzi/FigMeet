@@ -235,6 +235,18 @@ class Workbench(tk.Tk):
         ttk.Button(bar, text="刷新", command=self.refresh_all).pack(side="left", padx=2)
         ttk.Button(bar, text="打开输出", command=self.open_output).pack(side="left", padx=2)
         ttk.Button(bar, text="打开所在文件夹", command=self.reveal_output).pack(side="left", padx=2)
+        ttk.Button(bar, text="组会样页库", command=self.open_gallery).pack(side="right", padx=2)
+
+    def open_gallery(self):
+        """浏览独立的模拟样页，不更改当前提纲、模板或工作目录。"""
+        page = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "examples", "synthetic-gallery", "index.html"))
+        if not os.path.isfile(page):
+            messagebox.showwarning("组会样页库", "找不到样页库，请使用完整的项目源码。")
+            return
+        try:
+            open_path(page)
+        except OSError:
+            messagebox.showwarning("组会样页库", "请用浏览器打开 examples/synthetic-gallery/index.html。")
 
     def _build_body(self):
         body = ttk.Frame(self)

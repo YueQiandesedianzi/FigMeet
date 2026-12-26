@@ -14,6 +14,35 @@ const mimeTypes = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', web
 const maxBytes = 24 * 1024 * 1024;
 const headers = { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
 
+// The optional gallery belongs to the checkout, outside the installed plugin.
+// No workspace selection, file path, or model request is used to fetch a sample.
+const samples = new Map([
+  ['gallery', ['synthetic-gallery/index.html', 'fee6f3261ad51278f8cf734cbe896bf53df903adb7cb3a63e858bb0d92bf10ed']],
+  ['tensile', ['dsh-materials-report/tensile-weekly-starter.pptx', '4a80324f96c501522816945e75ae9d02e298b986d513dca90420d46aabce184a']],
+  ['bridge', ['dsh-block-bridge/block-bridge-starter.pptx', '43575e308a476b0dd1d23ec4d86ac28cd575e2dc0d334278d189524d373b302f']],
+]);
+
+async function exampleResponse(id) {
+  const entry = samples.get(id);
+  if (!entry) throw new MaterialError('未知示例。');
+  const [relative, digest] = entry;
+  const source = new URL('../../examples/' + relative, import.meta.url);
+  const handle = await open(source, 'r').catch(() => null);
+  if (!handle) throw new MaterialError('找不到示例，请从完整仓库安装工作台。', 404);
+  try {
+    const info = await handle.stat();
+    if (!info.isFile() || info.size > 256 * 1024) throw new MaterialError('示例文件异常。', 422);
+    const raw = await handle.readFile();
+    const data = id === 'gallery' ? raw.toString('utf8').replace(/\r\n/g, '\n') : raw;
+    if (createHash('sha256').update(data).digest('hex') !== digest) {
+      throw new MaterialError('示例与当前工作台版本不一致，请检查仓库文件。', 409);
+    }
+    return id === 'gallery' ? Response.json({ html: data }, { headers }) : downloadDeck(data, path.basename(relative));
+  } finally {
+    await handle.close();
+  }
+}
+
 function downloadDeck(bytes, name) {
   return new Response(bytes, { headers: { ...headers,
     'content-type': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
@@ -120,6 +149,7 @@ export function apply(ctx) {
       try {
         const payload = await request.json();
         const { action, selection, file, page, version } = payload;
+        if (action === 'examples/read') return await exampleResponse(payload.example);
         if (action === 'materials/default') {
           return Response.json({ available: Boolean(predefinedFolder) && ctx.directoryPicker.capability().kind === 'native' }, { headers });
         }
