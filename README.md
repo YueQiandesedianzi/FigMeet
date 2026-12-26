@@ -45,6 +45,10 @@ https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c
 
 ## 科研汇报示例
 
+**[组会样页库](examples/synthetic-gallery/README.md) · 127 张模拟样页**
+
+在浏览器打开 [index.html](examples/synthetic-gallery/index.html)，按表征方法或版式选页。100 组配图和 27 张版式示例均由程序绘制。选好后导出 ZIP，可直接生成工作台初稿。
+
 **模拟拉伸实验周报 · 4 页**
 
 从实验条件和应力–应变曲线出发，汇报关键发现、待核问题和下一步。报告、图表及原始记录均使用合成数据。

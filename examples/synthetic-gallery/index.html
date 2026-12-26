@@ -1,0 +1,912 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>组会样页库 · 模拟示例</title>
+<style>
+:root{--navy:#162438;--txt:#19283c;--mute:#56677a;--rule:#dce2e8;--paper:#f4f6f8;--accent:#006861;--teal:#00776d;--tint:#e2f1ef;--rust:#ac481d;--sh:0 6px 25px #122c4810}
+*{box-sizing:border-box}body{margin:0;color:var(--txt);font-family:Inter,"Helvetica Neue",Arial,"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;font-size:15px;background:var(--paper);line-height:1.55}body.noscroll{overflow:hidden}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;padding:0;border:0}button:hover,a:hover{color:var(--teal)}button:disabled{cursor:default;opacity:.36}a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fab356;outline-offset:2px}svg{vertical-align:middle}h1,h2,h3,h4,p{margin:0}small{font-size:13px}header{background:#fff;border-bottom:1px solid var(--rule);position:sticky;z-index:10;top:0}.bar,.main{width:min(100%,1680px);margin:auto}.bar{padding:0 3%;min-height:77px;display:flex;align-items:center;gap:30px}.logo{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:750;white-space:nowrap}.logo svg{width:37px;height:37px}.logo span{padding-top:2px}.tabs{display:flex;align-items:stretch;align-self:stretch;gap:24px;white-space:nowrap}.tabs button{display:flex;gap:5px;align-items:center;line-height:1.5;border-bottom:3px solid transparent;padding-top:3px;color:var(--mute);font-weight:550;font-size:15px}.tabs button.on{border-color:var(--teal);color:var(--accent);font-weight:700}.tabs .count{font-size:12px;opacity:.78;font-weight:500}.search{display:flex;align-items:center;background:#f3f5f7;border:1px solid #e1e6eb;min-width:140px;max-width:310px;flex:1;margin-left:auto;border-radius:8px;padding:8px 10px;color:#677789}.search input{outline:none;min-width:0;width:100%;background:transparent;border:0;font-size:14px;padding:0 8px}.search:focus-within{border-color:var(--teal)}.icon{width:19px;height:19px;flex:none}.main{display:grid;grid-template-columns:211px minmax(0,1fr);gap:34px;padding:30px 3% 60px}.side{align-self:start;position:sticky;top:100px;max-height:calc(100dvh - 112px);overflow:auto;padding-right:7px;scrollbar-width:thin;scrollbar-color:#ccd3d7 transparent}.side h3{color:#5f6d7d;font-size:13px;letter-spacing:.13em;margin:0 0 12px;padding:0 11px}.side button{display:flex;align-items:center;text-align:left;width:100%;padding:8px 10px 8px 11px;line-height:1.55;border-radius:6px;gap:10px;font-size:14px;color:#36465b;white-space:nowrap}.side button:hover{background:#e9edf0}.side .code{font-size:12px;font-weight:600;color:#8190a2;line-height:1.65;width:12px}.side .count{margin-left:auto;font-size:12px;color:#697887}.side button.on{background:#dcedea;color:var(--accent);font-weight:700}.side .on span{color:var(--teal)}.sidehr{height:1px;background:var(--rule);margin:9px 10px}.side small{display:block;color:var(--mute);line-height:1.8;padding:7px 11px}.head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}.head h1{font-size:30px;letter-spacing:-.035em;line-height:1.38}.head p{margin-top:5px;color:var(--mute);font-size:14px}.head strong{font-weight:700;color:var(--accent)}.flex{display:flex;align-items:center;gap:9px}.topTools{flex-wrap:wrap;justify-content:flex-end;gap:10px}.btn,.sel{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;background:white;border:1px solid #d4dde3;border-radius:7px;font-size:14px;font-weight:550;white-space:nowrap;min-height:38px}.btn:hover{border-color:var(--teal)}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.primary:hover{background:#005650}.ghost{color:var(--mute)}.btn .icon{width:17px;height:17px}.mobile{display:none}.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:3px 0 19px;flex-wrap:wrap}.seg{display:flex;align-items:center;background:#e6eaee;border-radius:7px;padding:3px}.seg button{font-size:14px;padding:5px 13px;color:var(--mute);border-radius:5px;font-weight:550}.seg button.on{background:#fff;color:#1b3146;box-shadow:0 1px 4px #102a4012}.dots{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.dots span{font-size:13px;color:var(--mute);margin-right:4px}.dots button{height:28px;width:40px;border-radius:6px;padding:3px;display:flex;align-items:center;border:1px solid transparent}.dots i{height:17px;width:50%}.dots i:first-child{border-radius:3px 0 0 3px}.dots i:last-child{border-radius:0 3px 3px 0}.dots button.on{border-color:var(--accent);background:#fff}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.gallery.single{grid-template-columns:repeat(3,minmax(0,1fr))}.tile,.paper{background:white;border:1px solid #d8e0e7;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}.tile{transition:border-color .18s,box-shadow .18s}.tile:hover{border-color:#8fabaf;box-shadow:var(--sh)}.tileTop{display:flex;align-items:center;gap:9px;padding:16px 18px 0}.kicker{color:var(--accent);font-weight:700;font-size:13px}.caseid{font-size:12px;color:#6b7a8c;cursor:pointer;font-variant-numeric:tabular-nums;letter-spacing:.045em}.tileTop i{display:inline-block;width:1px;height:11px;background:#c3ccd4}.star{margin-left:auto;display:grid;place-items:center;width:29px;height:29px;border-radius:5px;color:#718193}.star:hover{background:#eff4f5}.star.on{color:#006c62}.star.on svg{fill:#00766b}.open{width:100%;text-align:left;display:block;flex:1}.open h2{font-size:21px;line-height:1.42;margin:3px 18px 4px;letter-spacing:-.3px}.open p{color:var(--mute);font-size:14px;margin:4px 18px 8px}.open:hover h2{color:var(--accent)}.tile .pic{display:block;padding:4px 7px 2px}.pic>svg,.canvas>svg{width:100%;height:auto;display:block}.tile .pic.dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:8px 8px 3px}.cap{display:flex;font-size:13px;gap:6px;justify-content:center;line-height:1.4;font-weight:650;align-items:baseline}.cap b{font-size:12px;font-family:Arial;color:var(--accent)}.dual .cap{margin:0 0 8px}.capItem{min-width:0;display:flex;flex-direction:column}.capItem svg{width:100%;height:auto;display:block;margin-top:auto}.tileFoot{display:flex;gap:10px;align-items:center;border-top:1px solid #edf0f3;padding:12px 18px;min-height:44px;font-size:13px;color:var(--mute)}.openPart{font-weight:650;color:var(--accent);margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:4px}.openPart .icon{width:15px;height:15px}.thumb{height:240px;display:flex;align-items:center;justify-content:center;padding:8px 16px 13px;overflow:hidden}.thumb img{display:block;max-width:100%;max-height:100%;object-fit:contain}.slidePic{margin:5px 0 0}.slidePic img{width:100%;display:block}.tile .cite{font-size:13px;line-height:1.5;white-space:normal;flex:1}.cite em,.citem em{font-family:Georgia,"Times New Roman",serif;color:#1f354f;font-size:1.09em}.gallery.single .open h2{font-size:18px}.gallery.single .tileTop{padding-top:12px}.summary{font-size:13px;color:var(--mute);max-width:850px}.empty{grid-column:1/-1;padding:65px 20px;text-align:center;background:white;border:1px solid var(--rule);border-radius:12px}.empty p{margin:10px 0 22px;color:var(--mute)}.more{text-align:center;padding:25px}.hint{padding:8px;color:var(--mute);font-size:13px;text-align:center}.paper{padding:21px}.paper h3{font-size:18px;margin:9px 0 6px}.paper h4,.fine{font-size:14px;color:var(--mute);font-weight:400;line-height:1.7}.paper p{font-size:14px;margin:10px 0 18px}.paper .links{margin-top:auto;display:flex;gap:16px;flex-wrap:wrap;align-items:center}.paper .links a{font-size:13px;font-weight:600}.paper .links a:first-child{max-width:100%;overflow-wrap:anywhere}.paper .srcItem{margin-top:10px}.pill{font-size:13px;color:var(--accent);background:#e8f3f1;padding:4px 9px;border-radius:4px;font-weight:600}.srcItem{color:var(--accent);font-size:13px;font-weight:600;padding-right:12px}.toast{position:fixed;bottom:24px;left:50%;max-width:88vw;transform:translateX(-50%);padding:10px 16px;border-radius:7px;color:white;background:#192b41;z-index:100;box-shadow:var(--sh);display:none}.toast.visible{display:block}
+dialog{border:none;border-radius:12px;max-height:94dvh;width:min(95vw,1370px);padding:0;box-shadow:0 28px 80px #0a1f3540;background:white;color:var(--navy)}dialog::backdrop{background:#0a1f3582;backdrop-filter:blur(3px)}.dhead{padding:13px 22px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:#fff;z-index:2}.dhead h2{font-size:19px}.dhead .star{margin-left:auto}.tool{padding:6px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:6px}.detail{display:grid;grid-template-columns:minmax(0,1fr) 335px}.look{padding:18px 22px 24px;background:#f0f3f6;min-width:0}.look .actions,.edi{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.canvas{background:#fff;box-shadow:var(--sh);margin:16px 0;overflow:hidden;min-height:80px}.canvas>svg[viewBox="0 0 620 470"]{width:100%;max-height:59vh;margin:auto}.canvas img{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain;margin:auto;cursor:zoom-in}.canvas img.zoom{max-height:none;cursor:zoom-out}.citem{font-size:15px;padding:14px 16px;border-top:1px solid var(--rule);line-height:1.6}.aside{padding:20px 22px 26px;min-width:0;overflow-wrap:anywhere}.aside h3{font-size:18px;line-height:1.55;margin:3px 0 11px}.aside h4{font-size:13px;color:var(--accent);margin:19px 0 6px}.aside h4:first-child{margin-top:0}.aside p{font-size:14px;color:#344557;line-height:1.77}.aside .refrow{display:block;border-top:1px solid var(--rule);padding:11px 0;font-size:14px;text-align:left;font-weight:600;width:100%}.refrow small{display:block;color:var(--mute);font-size:12px;font-weight:400}.aside .btn{margin:4px 0;max-width:100%;white-space:normal}.check{font-size:14px;white-space:nowrap;color:#3d536a;display:inline-flex;align-items:center;gap:4px}input[type=checkbox]{accent-color:var(--accent)}.act2{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ml{margin-left:auto}.subtle{font-size:13px;color:var(--mute);line-height:1.75}.fields{background:white;padding:16px;border-radius:7px;margin:16px 0}.fields summary{cursor:pointer;font-weight:bold}.fields textarea{min-height:145px;width:100%;font:13px/1.5 Consolas,monospace;white-space:pre;overflow:auto;border:1px solid #cdd5db;border-radius:5px;margin:10px 0}.err{color:#a52128;font-size:13px;margin-top:6px}.line{height:1px;background:var(--rule);margin:16px 0}.cols{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.tip{font-size:12px;color:#6e7e90}.strip{display:flex;gap:10px;flex-wrap:wrap}.strip button{background:#e5f2ef;color:#006861;border-radius:5px;padding:5px 9px;font-weight:600;font-size:13px}.strip .on{background:#006861;color:#fff}.listPick{padding:5px 12px;border:1px solid var(--rule);border-radius:6px;max-width:100%;background:#fff}.footnote{margin:24px 0 0;padding:16px 0;line-height:1.9;font-size:13px;color:var(--mute);border-top:1px solid #dce3e8}
+@media(min-width:1500px){.main{grid-template-columns:223px minmax(0,1fr);gap:40px}.open h2{font-size:22px}.side button{font-size:15px}}
+@media(max-width:1230px){.bar{gap:22px}.tabs{gap:16px}.tabs button{font-size:14px}.logo{font-size:19px}.main{grid-template-columns:181px minmax(0,1fr);gap:20px;padding-left:2.3%;padding-right:2.3%}.side button{font-size:13px;gap:6px}.gallery{gap:14px}.gallery.single{grid-template-columns:repeat(2,minmax(0,1fr))}.open h2{font-size:19px}.open p{font-size:13px}.cap{font-size:12px}.tileFoot{font-size:12px}.detail{grid-template-columns:minmax(0,1fr) 285px}.look{padding:15px}.aside{padding:16px}}
+@media(max-width:995px){.bar{flex-wrap:wrap;gap:0 22px;padding-top:14px}.tabs{order:4;width:100%;overflow:auto;gap:25px;min-height:50px;scrollbar-width:none}.search{max-width:370px}.main{display:block;padding:20px 3%}.side{display:none}.mobile{display:inline-flex}.detail{display:block}.head h1{font-size:25px}.tools{gap:10px}.head{margin-bottom:14px}.dhead{gap:7px;padding:10px 14px}.aside{padding:18px 20px}.head p{font-size:13px}.topTools{display:none}.cap{font-size:11px}}
+@media(max-width:740px){.gallery,.gallery.single{grid-template-columns:minmax(0,1fr)}.logo{font-size:17px;gap:7px}.logo svg{width:30px;height:30px}.bar{padding:13px 14px 0;gap:0 10px}.tabs{gap:19px;min-height:46px}.tabs button{font-size:13px}.tabs button .count{font-size:11px}.main{padding:18px 13px}.head h1{font-size:23px}.head p{font-size:13px}.head{gap:4px}.search{min-width:100px;padding:7px}.search input{font-size:13px;padding:0 2px}.search .icon{width:16px;height:16px}.tools{margin:5px 0 14px;gap:9px}.btn,.sel,.seg button{font-size:13px;padding:6px 10px}.seg button{padding:5px 11px}.dots button{height:25px;width:34px}.dots i{height:15px}.dots span{font-size:12px}.flex{gap:6px}.mobile{max-width:46vw}.open h2{font-size:19px}.cap{font-size:11.5px}.open p{font-size:13px}.tileTop{padding:11px 14px 0}.open h2,.open p{margin-left:14px;margin-right:14px}.tileFoot{padding:10px 14px}.dhead h2{font-size:16px}.dhead .caseid{display:none}.dhead .tool{padding:4px}.dhead .star{width:26px}.dhead{gap:6px;padding:11px 10px}.look{padding:12px 8px 15px}.aside{padding:14px}.canvas{margin:11px 0}.citem{font-size:13px}.act2,.look .actions{gap:8px}.canvas img{max-height:none}.canvas{overflow:auto}.canvas.big>svg{min-width:800px}.canvas.big img{min-width:850px}.canvas.big>svg[viewBox="0 0 620 470"]{max-height:none;min-width:550px}.canvas img.zoom{min-width:830px}dialog{max-height:97dvh;width:98vw;max-width:98vw;border-radius:8px}.seg button{font-weight:600}.seg{flex-shrink:0}.check{font-size:13px}.ml{margin-left:0}.subtle{font-size:12px}.gallery.single .pic>svg{max-height:270px}.summary{font-size:13px}}
+.tracks{font-size:14px;color:#27495c;padding:6px 12px;font-weight:550}.tools:has(.tracks){justify-content:flex-start}.tools .dots{margin-left:auto}.mobile{min-width:116px}@media(max-width:740px){.tools .dots{margin:0}.tracks{font-size:13px;width:39%}.mobile{min-width:100px}.tabs{gap:15px}.tools{justify-content:space-between}.tools:has(.tracks){justify-content:space-between}.tools .dots button{width:29px}.tools .dots{gap:3px}.tools .dots span{margin-right:1px}.open h2{font-size:18px}.listPick{font-size:13px}.mobile{max-width:51vw}.tools .dots i{height:14px}}@media(max-width:400px){.tools .dots button{width:25px}.tools .dots{gap:1px}.logo{font-size:16px}.tools .dots span{display:none}}.open>.pic .capItem, .open>.pic .cap{font-size:clamp(11px,1.01vw,15px)}
+
+.tileTop{padding:11px 16px 3px}.tileFoot{padding:10px 15px;line-height:1.6}.tileFoot .btn{min-height:31px;padding:4px 10px}.tileTop .caseid{cursor:auto}.tile .slideArt svg{display:block;width:100%;height:auto}.slideArt{padding:0 6px 5px}.tile .tileFoot{border-top:1px solid #e7ebef}.tile .tileTop .arrows{display:flex;align-items:center;gap:12px;margin-left:auto}.tile .tileTop .arrows button{font-size:16px}.tileTop .push{margin-left:auto}.tile .put{font-size:14px;line-height:1.35;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:5px}.put .icon{width:16px}.put.on svg{fill:var(--accent)}.imageCapt{font-size:14px;line-height:1.7;color:var(--mute)}.tools{gap:11px}.side button{font-size:14px}.dots button{height:30px}.dots span{font-size:14px}
+.status{font-size:13px;margin-top:5px;min-height:18px;color:var(--teal)}
+.dhead .tool:first-of-type{margin-left:auto}.dhead .caseid{cursor:default;margin-left:auto}.pill{font-size:14px}.dhead h2{flex-shrink:1}.dhead button{flex-shrink:0}.aside h3{font-size:20px}.aside .put{display:flex;gap:6px;font-size:15px;font-weight:600;color:var(--accent);align-items:center}.aside .refrow:hover{color:var(--teal)}.act2{gap:7px}.act2 .btn{min-height:38px}
+.frameMeta{padding:8px 0;color:var(--mute);font-size:13px}.gallery .tile .tileFoot{flex-wrap:wrap;gap:7px}.head .btn{font-size:15px}.inline-help{display:flex;gap:12px;align-items:center;font-weight:500}.plain{font-size:14px;color:#2b5466}
+@media(max-width:1080px){.side button{font-size:13px}.dhead .caseid{display:block}.dhead h2{font-size:16px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){.gallery{grid-template-columns:minmax(0,1fr)}.mobile{max-width:65vw}.dhead .caseid{display:none}.dhead h2{margin-right:auto}.head{align-items:flex-start;flex-wrap:wrap;gap:10px}.head .topTools{display:flex}.head .btn{font-size:13px;padding:5px 10px;min-height:33px}.dhead button{padding:4px}.dots button{height:27px}.tabs{gap:19px}.tabs button{font-size:14px}.dhead .icon{width:16px}.look .act2{gap:6px}.tile .put{font-size:13px}.tile .tileTop{padding:10px 14px 2px}.tile .tileFoot{padding:8px 13px}.look .btn{font-size:13px;padding:6px 10px;min-height:33px}.canvas.big>svg{min-width:1000px}.dhead h2{max-width:60vw}.tools .dots{margin-left:0}.tabs{justify-content:space-between;width:100%}.strip .btn{font-size:13px}}
+</style></head><body>
+<header><div class="bar"><button class="logo" onclick="home()" aria-label="返回图例首页"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#006A63"/><path d="M8 30H32M9 9V30" stroke="white" stroke-width="1.7" fill="none"/><path d="M9 27C16 26 15 12 20 12S25 28 32 15" stroke="white" fill="none" stroke-width="2.4"/><circle cx="20" cy="12" r="3.2" fill="#FFC479" stroke="#006A63" stroke-width="1.3"/></svg><span>组会样页库</span></button>
+<nav class="tabs" id="tabs"></nav><label class="search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.7" cy="10.7" r="7.2"/><path d="M16 16l5 5"/></svg><input id="q" type="search" autocomplete="off" placeholder="搜索表征、版式或编号" aria-label="搜索图例"></label></div></header>
+<div class="main"><aside id="side" class="side"></aside><main id="content"></main></div>
+<dialog id="modal" aria-label="图例详情"></dialog>
+<div class="toast" role="status" id="toast"></div>
+<noscript>请允许这个本地页面运行脚本以浏览图例。所有示例均为程序生成。</noscript>
+<script>
+// examples.js
+// Deterministic teaching fixtures. No file or network inputs.
+const cats=[],pairs=[],charts=[];
+const E=Math.exp,L=Math.log10,P=Math.PI,S=Math.sin,C=Math.cos,sq=x=>x*x,G=(x,m,s)=>E(-.5*sq((x-m)/s)),bump=(x,m,w)=>1/(1+E((m-x)/w)),tau=(x,t)=>1-E(-x/t),N=(x,i=0)=>.5*S(x*7.71+i*32.79)+.3*S(17.9*x+1.3)+.2*C(x*12.37+i),R=(n,f)=>Array.from({length:n},(_,i)=>f(i)),seq=(l,h,n=151,lg=false)=>R(n,j=>lg?10**(L(l)+(L(h)-L(l))*j/(n-1)):l+(h-l)*j/(n-1)),names=s=>s?Array.isArray(s)?s:s.split('|'):[''],xy=(arr,fn)=>arr.map((x,i)=>[x,fn(x,i)]);
+const T='Temperature (°C)',Ti='Time (min)',ts='Time (s)',th='Time (h)',wt='Content (wt%)',st='Strain (%)',stress='Stress (MPa)',wav='Wavenumber (cm⁻¹)',abs='Absorbance (a.u.)',int='Intensity (a.u.)',fr='Frequency (Hz)',ang='Angular frequency (rad/s)',cyc='Cycle number',a='A|B|C',ab='A|B',pr='原样|修复后',no='0|1|2|3',lgy={ly:1},lgx={lx:1},ll={lx:1,ly:1},zero={zero:1};
+function cat(id,label,tags){cats.push({id,label,tags})}
+function pair(title,note,rule,...cs){
+ const cat=cats.at(-1).id, id=cat+String(pairs.filter(z=>z.cat===cat).length+1).padStart(2,'0'),p={id,cat,title,note,rule,items:[]};pairs.push(p);
+ cs.forEach((c,i)=>{let key=id+String.fromCharCode(97+i);Object.assign(c,{id:key,pid:id,cat});p.items.push(key);charts.push(c)})
+}
+function data(name,x,y,lab,ds,opt={}){return {name,x,y,labs:names(lab),ds,kind:'line',...opt}}
+function f(name,x,y,domain,lab,fun,opt={}){const xs=seq(...domain.slice(0,2),domain[2]||149,opt.lx);return data(name,x,y,lab,names(lab).map((_,i)=>xy(xs,(x,j)=>fun(x,i,j))),opt)}
+function pts(name,x,y,xv,lab,ys,opt={}){return data(name,x,y,lab,ys.map(ar=>xy(xv,(_,i)=>ar[i])),{kind:'points',...opt})}
+function bars(name,y,labs,ns,opt={}){return data(name,opt.xlabel||'Sample',y,'',[ns.map((v,i)=>[i,v])],{kind:'bars',cats:names(labs),...opt})}
+function rep(name,y,labs,ns,opt={}){return data(name,opt.xlabel||'Sample',y,'',[ns.flatMap((v,i)=>Array.isArray(v)?v.map(j=>[i,j]):[.957,1.008,1.035].map((r,q)=>[i,v*r+v*.014*S(i*4+q)]) )],{kind:'rep',cats:names(labs),...opt})}
+function field(name,x,y,z,xb,yb,fun,opt={}){let xx=seq(...xb),yy=seq(...yb);return data(name,x,y,z,[yy.flatMap((v,j)=>xx.map((u,i)=>[u,v,fun(u,v,i,j)]))],{kind:'map',z,...opt})}
+function spec(name,dom,peaks,lab,func=()=>1,opt={}){return f(name,wav,abs,dom,lab,(x,i,j)=>.04+(opt.stack??.47)*i+.007*N(j,i)+peaks.reduce((v,[m,s,h],k)=>v+h*G(x,m,s)*func(k,i),0),{hideY:1,...opt})}
+function loop(name,x,y,lab,ends,fn,opt={}){return data(name,x,y,lab,ends.map((v,i)=>[...xy(seq(0,v,101),x=>fn(x,i,0,v)),...xy(seq(v,0,101),x=>fn(x,i,1,v))]),opt)}
+const lim=(x,lo,hi)=>Math.min(Math.max(x,lo),hi);
+const T1='23 °C|50 °C|80 °C',T2='80 °C|100 °C|120 °C',R1='原样|第 1 次|第 3 次',strainf=(x,i)=>(.041*x+4.6*tau(x,24)+18*(x/600)**3.2)*(1+.12*i);
+const temps=[20,40,60,80,100],days=[0,1,3,7,14,21,28];
+cat('A','拉伸与断裂','力学 杨氏模量 伸长率 韧性 拉力机 UTM 万能试验机 stress strain');
+const elastic=(x,k)=>k*(.48*tau(x,12)+.25*x/240+.27*sq(x/240))/(.48*tau(240,12)+.52);
+pair('拉伸曲线与重复性','两组样品的峰值应力相差多少？','左图以各组的平均峰值绘制代表曲线。右图展示三次模拟测试的数值和均值。',
+f('工程应力与应变','Engineering strain (%)','Engineering stress (MPa)',[0,240],ab,(x,i)=>elastic(x,18+6*i),zero),
+rep('峰值应力与离散程度','Peak stress (MPa)',ab,[[17,18,19],[23,24,25]],{zero:1}));
+pair('强度与断裂伸长率','提高拉伸强度时，延展性如何变化？','同一批样品按相同顺序排列。断裂应变取断裂点，峰值应力取整条有效曲线的最大值。',
+rep('拉伸强度','Tensile strength (MPa)','A|B|C|D',[16,26,39,33]),rep('断裂伸长率','Elongation at break (%)','A|B|C|D',[873,724,534,452]));
+pair('小应变模量与韧性','初始刚度与断裂前吸能是否同步变化？','第一张图只展示初始区间。韧性由完整工程应力对无量纲工程应变积分，输入百分比应变须先除以 100。',
+f('初始拉伸区间',st,stress,[0,5],a,(x,i)=>(.18+.073*i)*x-.004*sq(x),zero),rep('拉伸韧性','Toughness (MJ/m³)','A|B|C',[81,127,99]));
+pair('拉伸速率与环境温度','固定另一个条件后，曲线形状如何变化？','横梁速度和应变率不是同一物理量。应记录标距、夹持方式和恒温时间，比较时统一应力定义。',
+data('不同拉伸速度',st,stress,'10 mm/min|50 mm/min|200 mm/min',[625,550,473].map((end,i)=>xy(seq(0,end),x=>strainf(x,0)*(1+.32*i))),zero),
+data('不同拉伸温度',st,stress,T1,[460,514,610].map((end,i)=>xy(seq(0,end),x=>strainf(x,0)*(1.2-.4*i))),zero));
+pair('缺口与撕裂性能','缺口如何改变破坏过程？','注明缺口长度、厚度和试样几何。裤形撕裂曲线的稳定段与拉伸强度分开报告。',
+data('缺口敏感性',st,stress,'无缺口|有缺口',[590,292].map((end,i)=>xy(seq(0,end),x=>strainf(x,0)*(1-.13*i))),zero),
+f('裤形撕裂','Displacement (mm)','Force (N)',[0,80,350],ab,(x,i,j)=>tau(x,3)*(10+4*i+3*G(x,9,2.4)+1.16*N(j,i)+.46*S(x)),zero));
+cat('B','循环与黏弹性','力学 疲劳 松弛 蠕变 滞回 压缩 回弹 fatigue creep 黏弹性 动态力学');
+pair('循环拉伸与耗散','改变最大应变后，加载和卸载路径如何分开？','加载、卸载按采集顺序连接，不能按应变重新排序。记录等待时间和卸载终点。',
+loop('阶梯循环拉伸',st,stress,'100%|200%|300%',[100,200,300],(x,i,d,m)=>(.034*x+2.6*tau(x,12))*(1-.08*i)*(d?.38+.62*(x/m)**1.2:1),zero),
+loop('定应变循环',st,stress,'第 1 圈|第 2 圈|第 10 圈',[250,250,250],(x,i,d,m)=>(.042*x+3*tau(x,14))*[1,.83,.76][i]*(d?.44+.56*(x/m)**.93:1),zero));
+pair('循环软化与残余应变','软化主要发生在哪几个循环？','从相同的峰值应变读取应力。在约定的零载荷时刻或恢复时间读取残余应变。',
+f('峰值应力衰减',cyc,'Peak stress (MPa)',[1,100,100],ab,(x,i)=>9+3*i+(5-2*i)*E(-(x-1)/6)-.006*x),
+f('残余应变累积',cyc,'Residual strain (%)',[1,100,100],ab,(x,i)=>2+(6+2*i)*tau(x,18)+.016*x,zero));
+pair('应力松弛与温度依赖','升温是否缩短特征松弛时间？','固定应变，归一化基准为加载结束时刻。示意采用单指数模型，横线为 1/e。检查线性区间后再拟合表观活化能。',
+f('归一化应力松弛',ts,'σ(t) / σ₀',[.1,1e4,201],T2,(x,i)=>E(-x/Math.exp(10200/(353.15+20*i)-22.3)),{lx:1,zero:1,ref:1/E(1),refName:'1/e'}),
+pts('Arrhenius 松弛图','1000 / T (K⁻¹)','ln(τ / s)',[80,90,100,110,120,130].map(x=>1000/(x+273.15)),'τ',[R(6,i=>10200/(353.15+10*i)-22.3)]));
+pair('蠕变与卸载恢复','恒载形变在卸载后能恢复多少？','用虚线指明卸载时间，报告载荷和恢复时长。短时残余变形不能直接当作永久变形。',
+f('蠕变恢复',Ti,st,[0,60,301],T1,(x,i)=>(1+.42*i)*(x<30?1.3+3*tau(x,7)+.03*x:.9+3*tau(30,7)*E(-(x-30)/9)),{vx:30,zero:1}),
+f('蠕变柔量',ts,'Compliance (MPa⁻¹)',[.1,1800],T1,(x,i)=>(.09+.039*i)*(1+.14*Math.log(1+x)+.00016*x),lgx));
+pair('压缩与疲劳寿命','哪些载荷区间出现压缩致密化或循环失效？','压缩应变用正值并标明方向。疲劳图仅包含达到失效终点的模拟点，未断样品需单独标记。',
+f('泡沫压缩','Compression (%)','Compressive stress (kPa)',[0,78],a,(x,i)=>(1+.55*i)*(42*tau(x,3)+x*.36+175*(x/78)**10),zero),
+pts('S–N 疲劳图','Cycles to failure','Stress amplitude (MPa)',[100,500,1e3,7e3,5e4,2e5,1e6],ab,[[13,10.3,9.4,7,5.7,5,4.1],[16,13,12.4,9.8,8.1,7.4,6.8]],lgx));
+cat('C','热分析与传热','热学 DSC 玻璃化转变 熔融 结晶 TG TGA DTG 热重 热失重 TMA 热膨胀 导热 固化');
+pair('熔融与冷却结晶','升温和降温时，热峰分别出现在哪里？','示例规定吸热向上，升降温速率和热史要一致。冷却曲线的采集方向由高温指向低温。',
+f('DSC 二次升温',T,'Heat flow (W/g) · Endo ↑',[-80,195,350],a,(x,i)=>.18*bump(x,-30+6*i,3)+.13*i+(.82+.09*i)*G(x,67+7*i,9)+.47*G(x,148+5*i,12)-.13*G(x,9,10)),
+f('DSC 冷却结晶',T,'Heat flow (W/g) · Endo ↑',[185,-60,304],a,(x,i)=>.0008*x+.18*i-1.18*G(x,42+7*i,10)-.25*G(x,110+i*8,11),{ascending:1}));
+pair('热失重与分解速率','质量损失的阶段与速率峰是否对得上？','同一升温条件下用相同温区。图中 DTG 为失重正方向的 −dm/dT，和左图来自同一模型。',
+f('TG / TGA 热重',T,'Mass remaining (%)',[25,720,351],a,(x,i)=>100-28*bump(x,285+i*15,14)-(66-4*i)*bump(x,395+i*18,19),{zero:1}),
+f('DTG 失重速率',T,'−dm/dT (%/°C)',[25,720,351],a,(x,i)=>{let l=bump(x,285+i*15,14),h=bump(x,395+i*18,19);return 2*l*(1-l)+(66-4*i)/19*h*(1-h)},zero));
+pair('玻璃化转变与热膨胀','热容台阶和长度变化的拐点分别在哪里？','分别记录 DSC 的取值规则和 TMA 探头载荷。不同测试定义的特征温度分别汇报。',
+f('DSC 热容台阶',T,'Heat capacity (J g⁻¹ K⁻¹)',[-80,55],ab,(x,i)=>1.15+.0009*x+.29*bump(x,-26+17*i,2.65)+.06*i),
+f('TMA 尺寸变化',T,'ΔL / L₀ (%)',[-80,80],ab,(x,i)=>.009*(x+80)+.015*Math.max(0,x+26-17*i),zero));
+pair('等温结晶动力学','不同恒温条件下，结晶进程有多快？','以相同的积分范围换算相对结晶度。标明诱导期起点，避免把半结晶时间和峰时混用。',
+f('等温放热峰',Ti,'Heat release rate (W/g)',[0,24,240],'20 °C|25 °C|30 °C',(x,i)=>{let t=4+3*i;return 18*x/(t*t)*E(-sq(x/t))},zero),
+f('相对结晶度',Ti,'Relative crystallinity (%)',[0,24],'20 °C|25 °C|30 °C',(x,i)=>100*(1-E(-sq(x/(4+3*i)))),{zero:1,ref:50,refName:'50%'}));
+pair('热传导与热扩散','加入填料后，导热与扩散是否同步变化？','填料为质量分数。标明测试方向、温度、密度及比热来源，保留测试方法和样品厚度。',
+pts('导热系数','Filler (wt%)','Conductivity (W m⁻¹ K⁻¹)',[0,5,10,15,20,25],'面内|厚度方向',[[.2,.31,.49,.82,1.26,1.83],[.2,.23,.3,.41,.55,.75]],zero),
+pts('热扩散系数','Filler (wt%)','Diffusivity (mm²/s)',[0,5,10,15,20,25],'面内|厚度方向',[[.11,.18,.27,.45,.66,.95],[.11,.13,.17,.23,.29,.39]],zero));
+cat('D','动态热机械','DMA DMTA E′ E″ tan δ 阻尼 损耗因子 温频谱 损耗模量 储能模量');
+function em(x,i){return 4+(1350+120*i)/(1+E((x+20-10*i)/7))+42/(1+E((x-108-10*i)/11))}
+function el(x,i){return em(x,i)*(.035+.71*G(x,-22+10*i,15)+.175*G(x,95+i*11,14))}
+pair('动态模量温度谱','升温过程中，储能与损耗模量有哪些转变？','E 表示拉伸模式，剪切模式使用 G。保留频率、应变振幅、升温速率和夹具类型。',
+f('DMA 储能模量',T,'E′ (MPa)',[-85,160],a,em,lgy),f('DMA 损耗模量',T,'E″ (MPa)',[-85,160],a,el,lgy));
+pair('阻尼峰与测试频率','同一材料的阻尼峰随频率怎样移动？','损耗因子按 E″/E′ 计算。以峰值温度作比较时统一升温速率和频率，不混用不同 Tg 判据。',
+f('损耗因子温度谱',T,'tan δ',[-85,160],a,(x,i)=>el(x,i)/em(x,i),zero),
+f('多频 DMA 温扫',T,'tan δ',[-65,45],'0.1 Hz|1 Hz|10 Hz',(x,i)=>.03+.73*G(x,-18+7*i,13.5),zero));
+pair('阻尼温域与模量保持','目标温区内能否同时维持模量和阻尼？','示例中的 0.3 仅为展示用的阻尼阈值。模量保持率按各自 20 °C 的储能模量归一。',
+f('阻尼温域',T,'tan δ',[-80,115],ab,(x,i)=>.06+(.71-i*.18)*G(x,-11+20*i,22+18*i),{zero:1,ref:.3,refName:'0.3'}),
+f('高温模量保持率',T,'E′ / E′₂₀ °C (%)',[20,150],ab,(x,i)=>100*em(x,i)/em(20,i),zero));
+cat('E','流变与加工','流变仪 rheology 流变学 复合黏度 旋转流变 时间扫描 振幅扫描 剪切速率 熔体黏度 粘度 触变 频率扫描 储能模量 损耗模量 凝胶点');
+const gg=x=>12000*sq(x*.33)/(1+sq(.33*x))+70*x**.6,gl=x=>12000*x*.33/(1+sq(.33*x))+30*x**.78;
+pair('振幅扫描与频率扫描','先找线性响应区，再比较不同时间尺度的模量。','左图固定角频率，右图固定小应变。G′ 与 G″ 交叉只表示该条件下两者相等。',
+f('振幅扫描','Shear strain (%)','Modulus (Pa)',[.01,1000],'G′|G″',(x,i)=>i?1700/(1+(x/136)**1.5)+1520*G(L(x),1.45,.48):9600/(1+(x/12)**1.45),ll),
+f('动态频率扫描',ang,'Modulus (Pa)',[.1,1000],'G′|G″',(x,i)=>i?gl(x):gg(x),ll));
+pair('稳态与振荡黏度','不同温度下，流动阻力如何随速率变化？','稳态剪切黏度与复数黏度来自不同实验，分别标注剪切速率和角频率。',
+f('剪切变稀','Shear rate (s⁻¹)','Viscosity (Pa·s)',[.01,1e3],'140 °C|160 °C|180 °C',(x,i)=>.3+4600/(3.2**i)/(1+(.93*x)**1.31)**.56,ll),
+f('复数黏度',ang,'|η*| (Pa·s)',[.1,1e3],'140 °C|160 °C|180 °C',(x,i)=>Math.hypot(gg(x),gl(x))/x/(2.45**i),ll));
+pair('熔体流动与纺丝温区','同一次升温中，模量交叉和黏度下降发生在哪段？','温扫固定频率为 1 Hz，右图由左图复模量除以 2πf 得到。实际加工窗口还需结合稳定性和试纺结果。',
+f('旋转流变温扫',T,'Modulus (Pa)',[65,200],'G′|G″',(x,i)=>i?77+6600/(1+E((x-163)/6.4)):12+88000/(1+E((x-122)/5.5)),lgy),
+f('黏温曲线',T,'|η*| (Pa·s)',[65,200],'1 Hz',x=>Math.hypot(77+6600/(1+E((x-163)/6.4)),12+88000/(1+E((x-122)/5.5)))/(2*P),lgy));
+pair('剪切破坏与结构恢复','高剪切结束后，黏度在多长时间内恢复？','注明低剪切、高剪切、再低剪切三个阶段及其持续时间。扫描回线要保留升降速顺序。',
+f('三段触变恢复 · 3ITT',ts,'Viscosity (Pa·s)',[0,360,361],ab,(x,i)=>x<90?96+12*i:x<150?5+2*i:8+(80+14*i)*tau(x-150,62-41*i),{zero:1,vx:[90,150]}),
+data('触变回线','Shear rate (s⁻¹)','Shear stress (Pa)','升速|降速',[xy(seq(0,100),x=>11*Math.sqrt(x)+20*tau(x,10)),xy(seq(100,0),x=>11*Math.sqrt(x)+.2*x)],zero));
+pair('固化过程与适用期','模量增长与施工黏度窗口如何对应？','时间零点取混合结束时刻。报告温度和剪切条件，固定频率下的交点不能单独证明临界凝胶点。',
+f('等温固化时间扫描',Ti,'Modulus (Pa)',[0,50],'G′|G″',(x,i)=>i?10**(1.3+2.05*bump(x,21,5)):10**(.15+5.3*bump(x,24,4)),lgy),
+f('适用期跟踪',Ti,'Viscosity (mPa·s)',[0,42],T1,(x,i)=>730+80*E(x/(12.5-i*2)),{zero:1,ref:2300,refName:'2300'}));
+pair('熔体挤出与拉伸流变','剪切与拉伸流动能否给出相同的加工排序？','记录负荷、口模尺寸和温度。拉伸流变标明 Hencky 应变率与断丝终点。',
+pts('熔体质量流动速率 MFR',T,'MFR (g/10 min)',[160,170,180,190,200],ab,[[1.2,2.8,5.4,11,21],[2,4.6,9.8,16,28]],zero),
+f('瞬态拉伸黏度',ts,'ηₑ⁺ (Pa·s)',[.02,8],'0.1 s⁻¹|0.3 s⁻¹|1.0 s⁻¹',(x,i)=>4e3*tau(x,.33)*(1+.18*((i+1)*x)**1.5),ll));
+cat('F','体积、密度与溶胀','体积 PVT 比容 自由体积 密度 吸液 吸水 收缩 凝胶分数 孔隙率 干燥 swelling 体积电阻率另见电学');
+pair('质量吸液与体积溶胀','同一浸泡过程，用质量和体积描述的增幅有何不同？','左图用 (mₜ−m₀)/m₀，右图用 Vₜ/V₀。记录初始干态、溶剂、温度和表面除液方式。',
+f('质量吸液率',th,'Mass uptake (%)',[0,48],a,(x,i)=>(55+38*i)*tau(x**.76,2.9+.8*i),zero),
+f('体积溶胀比',th,'Vₜ / V₀',[0,48],a,(x,i)=>1+(.48+.37*i)*tau(x**.69,3.5+.5*i)));
+pair('比容与体积压缩','压力和温度分别如何影响聚合物比容？','注明等压线和采集方向，区分比容、总体积和相对体积。右图以各等温线在零表压的体积为基准。',
+f('PVT 等压曲线',T,'Specific volume (cm³/g)',[20,230],'10 MPa|50 MPa|100 MPa',(x,i)=>.841+[0,-.019,-.041][i]+.00025*x+.00037*Math.max(0,x-85-10*i)),
+f('等温压缩','Pressure (MPa)','V / V₀',[0,175],'30 °C|100 °C|180 °C',(x,i)=>1-.087*Math.log(1+x/(213-57*i))));
+pair('密度与孔隙率','同一组泡沫的表观密度和总孔隙率是否匹配？','示意取骨架密度 1200 kg/m³，按 1−ρ表观/ρ骨架 估算总孔隙率。开孔率需单独测试。',
+bars('表观密度','Density (kg/m³)','F1|F2|F3|F4',[60,120,180,240]),bars('总体孔隙率','Porosity (%)','F1|F2|F3|F4',[95,90,85,80]));
+pair('固化收缩与凝胶分数','尺寸变化与不溶部分的变化是否同步？','体积收缩按 (V₀−Vₜ)/V₀ 计算。不溶物以充分萃取、干燥后的质量为准，含填料时扣除惰性部分。',
+f('体积收缩率',Ti,'Volume shrinkage (%)',[0,100],a,(x,i)=>(3+i)*tau(x**1.4,152+60*i),zero),
+rep('凝胶分数','Gel fraction (%)','A|B|C',[76,83,91],zero));
+pair('网络溶胀与干燥','改变交联条件后，平衡吸液和解吸过程如何变化？','平衡质量比为 m湿/m干，右图以脱溶前可去除的溶剂质量归一。标明溶剂和残留判据。',
+pts('平衡质量溶胀比','Crosslinker (mol%)','mₛ / m₀',[.5,1,1.5,2,3,4],'溶剂 1|溶剂 2',[[6.3,4.7,3.8,3,2.3,1.9],[4.6,3.1,2.7,2.4,1.9,1.65]]),
+f('溶剂解吸曲线',th,'Solvent remaining (%)',[0,18],T1,(x,i)=>100*E(-x/(5.1-1.75*i)),zero));
+cat('G','红外、核磁与分子量','表征 光谱 Fourier FTIR ATR 原位 红外 氢键 羰基分峰 Raman 拉曼 核磁 NMR GPC SEC 分子量 PDI SEC NCO 聚酯');
+const peaks=[[3330,83,.23],[2930,34,.21],[2858,24,.145],[2270,27,.28],[1728,29,.39],[1530,23,.17],[1242,32,.22],[1100,32,.33],[734,27,.12]];
+pair('反应进程与红外吸收','全谱中的特征区在反应过程中如何变化？','横轴按高波数至低波数显示。按同一路径校正基线和内标，错位全谱只用于看峰形。',
+spec('ATR-FTIR 全谱',[4000,550,900],peaks,'0 min|30 min|60 min',(k,i)=>k===3?1-.43*i:1+.05*i),
+spec('NCO 局部放大',[2390,2150,281],[[2270,16,.56]],'0 min|30 min|60 min',(k,i)=>1-.43*i,{stack:0}));
+pair('羰基峰与氢键变化','羰基带的拟合组分随温度如何变化？','拟合曲线与组分同时展示。峰位归属需有独立证据，分峰面积只在相同模型下比较。',
+f('羰基区分峰',wav,abs,[1780,1640,320],'合计|组分 1|组分 2',(x,i)=>{let u=.62*G(x,1727,12),v=.47*G(x,1699,14);return i===0?u+v:i===1?u:v},{dash:1,zero:1}),
+spec('变温 FTIR',[1780,1640,244],[[1727,12,.27],[1699,14,.38]],T1,(k,i)=>k===0?1+.24*i:1-.27*i,{stack:.16}));
+pair('核磁结构表征','两种核的化学位移区间分别呈现哪些信号？','化学位移由大到小排列。明确溶剂、参照峰和谱仪频率。峰形仅示意，不用于化学指认。',
+f('¹H NMR','δ (ppm)',int,[9,0,1125],'',x=>.006*C(31*x)+[7.26,6.38,4.21,4.16,4.1,3.67,2.32,2.29,1.63,1.57,1.31,.89].reduce((u,v,i)=>u+(.23+(i%5)*.13)/(1+sq((x-v)/.011)),0),{hideY:1}),
+f('¹³C NMR','δ (ppm)',int,[200,0,1401],'',x=>[173,156,136,129,77,69,64,43,34,31,29,25,18].reduce((u,v,i)=>u+(.27+(i%4)*.19)/(1+sq((x-v)/.21)),0),{hideY:1}));
+pair('分子量及其分布','峰位移动是否伴随分布展宽？','左图为 SEC 示差信号，右图为分子量分布示意。保留校准标样、淋洗液与温度，未做校正不能互换横轴。',
+f('GPC / SEC 洗脱曲线','Elution time (min)','RI response (a.u.)',[8,27],a,(x,i)=>G(x,19-i*2,1.14+.16*i)+.14*G(x,21.25-i*2,1.8),{hideY:1}),
+f('分子量分布','Molar mass (g/mol)','dw / dlog M',[1e2,1e7],a,(x,i)=>G(L(x),4.03+i*.39,.36+.055*i)/((.36+.055*i)*Math.sqrt(2*P)),{lx:1,zero:1}));
+pair('拉曼光谱与空间分布','局部谱峰的强度在样品表面是否均一？','采用同一激光波长、功率与基线方法。右图为数值生成的峰面积分布，未使用显微照片。',
+f('拉曼光谱','Raman shift (cm⁻¹)',int,[400,1850,590],ab,(x,i,j)=>.12+.26*i+.014*N(j,i)+.34*G(x,810,15)+.62*G(x,1306,27)+(.4+.38*i)*G(x,1592,21)+.16*G(x,1732,19),{hideY:1}),
+field('拉曼峰面积成像','x (µm)','y (µm)','Area (a.u.)',[0,30,54],[0,20,36],(x,y)=>.35+.46*G(x,12,5)*G(y,9,4)+.14*S(.56*x)*C(.49*y)+.05*N(x,y)));
+cat('H','衍射、散射与形貌','XRD WAXS X射线 X 射线衍射 SAXS AFM SEM TEM 形貌 相分离 结晶 取向 共聚焦 粗糙度 原子力 电子显微镜 泡孔');
+pair('广角衍射与小角散射','晶区有序性与微区周期分别怎样变化？','XRD 使用衍射角，SAXS 使用散射矢量。确认相关峰存在后再由 d = 2π/q* 估计周期。',
+f('XRD / WAXD','2θ (°)',int,[5,55,430],a,(x,i,j)=>.035+.52*i+.22*G(x,20,4.6)+(.21+i*.12)*G(x,21.4,.43)+(.18+.05*i)*G(x,23.8,.53)+.01*N(j,i),{hideY:1}),
+f('SAXS 一维散射','q (nm⁻¹)','I(q) (a.u.)',[.09,4.5],a,(x,i)=>.014/(x**2.15)+(.25+i*.21)*G(x,.54+.13*i,.108)+.002,ll));
+pair('二维散射与取向','拉伸前后，散射环的强度沿哪个方向集中？','二维图和方位角曲线来自同一个模拟强度函数。标注拉伸方向、角度零点和积分环范围。',
+field('二维 SAXS','qₓ (nm⁻¹)','qᵧ (nm⁻¹)','I (a.u.)',[-1.4,1.4,73],[-1.4,1.4,73],(x,y)=>{let r=Math.hypot(x,y);return r<.115?0:.025+.014*N(x,y)+G(r,.78,.085)*(.18+.82*sq(C(Math.atan2(y,x))))},{square:1,hot:1}),
+f('方位角积分','Azimuth (°)',int,[0,360,241],'原样|拉伸后',(x,i)=>i?.205+.82*sq(C(x*P/180)):.48+.03*C(x*P/90),{zero:1,xt:[0,90,180,270,360]}));
+const rough=(x,y)=>2.4*S(3*x)*C(2*y)+1.6*C(2*y+.93*x)+.48*N(x,y)+6*G(x,6,1.09)*G(y,5,2.4);
+pair('表面形貌与高度剖面','选定位置的起伏幅度有多大？','示例按 y = 5 µm 取截线，与右图一一对应。实测比较必须保留扫描面积、找平处理和相同高度色标。',
+field('AFM 高度图','x (µm)','y (µm)','Height (nm)',[0,10,81],[0,10,81],rough,{square:1,hot:1,guide:5}),
+f('AFM 高度剖面','x (µm)','Height (nm)',[0,10,81],'y = 5 µm',x=>rough(x,5)));
+pair('微区力学与相分离','相位变化与局部模量是否在相同区域出现？','两幅模拟图保持相同空间范围。实际判定需先配准，AFM 相位对比不能单独确定化学组成。',
+field('AFM 相位','x (µm)','y (µm)','Phase (°)',[0,3,75],[0,3,75],(x,y)=>10+16*bump(rough(x*4,y*5),1.5,.55),{square:1,hot:1}),
+field('AFM 模量映射','x (µm)','y (µm)','E (MPa)',[0,3,75],[0,3,75],(x,y)=>24+56*bump(rough(x*4,y*5),1.2,.61)+4*N(x*9,y*6),{square:1}));
+pair('泡孔尺寸与统计分布','泡孔尺寸主要集中在哪一段？','先看原始 SEM 图与比例尺。统一视场、截边规则和等效直径算法，多个视场不可当成多个独立批次。',
+bars('SEM 泡孔直径直方图','Count','50|100|150|200|250|300|350',[3,12,32,25,16,8,4],{xlabel:'Bin center (µm)',hist:1}),
+pts('泡孔累积分布','Diameter (µm)','Cumulative fraction (%)',[25,75,125,175,225,275,325,375],'',[[0,3,15,47,72,88,96,100]],zero));
+cat('I','表面能与分散体系','界面 XPS 光电子 元素 接触角 亲疏水性 WCA 水性聚氨酯 WPU 乳液 粒径 DLS PDI 润湿');
+pair('表面元素与化学态','全谱识别的元素，在窄区谱中有哪些组分？','结合能从高到低。注明校准、背景与峰宽约束，示例峰位和面积不构成真实化学指认。',
+f('XPS 全谱','Binding energy (eV)',int,[1100,0,1081],'',x=>.12+.00018*x+.63*G(x,532,6)+.25*G(x,400,5)+.93*G(x,285,5)+.15*G(x,981,15)+.007*N(x),{hideY:1}),
+f('C 1s 高分辨谱','Binding energy (eV)',int,[293,281,330],'总谱|C–C|C–O|C=O',(x,i)=>{let z=[.92*G(x,284.8,.56),.57*G(x,286.3,.58),.28*G(x,288.7,.59)];return i?z[i-1]:z.reduce((a,b)=>a+b)},{hideY:1,dash:1}));
+pair('润湿性与接触角','处理时间延长后，液滴铺展速度如何变化？','固定初始液滴体积、拍摄时刻和取样范围。对吸液表面还需区分铺展和渗透。',
+pts('初始水接触角','Treatment time (s)','Water contact angle (°)',[0,15,30,45,60],'',[[102,85,72,63,57]],zero),
+f('液滴铺展',ts,'Contact angle (°)',[0,120],'0 s|30 s|60 s',(x,i)=>[102,72,57][i]-20*tau(x,54-16*i),zero));
+pair('液滴滞后与表面能','同一表面在推进和后退过程中是否存在滞后？','表面能分量需要多种已知探针液和明确的计算方法，不能由单个水接触角直接确定。',
+pts('前进角与后退角','Sample','Contact angle (°)',[1,2,3,4],'前进角|后退角',[[74,86,92,108],[52,61,68,77]],{xt:[1,2,3,4],zero:1}),
+pts('表面能分量','Sample','Surface energy (mN/m)',[1,2,3,4],'色散项|极性项',[[27,29,23,25],[21,12,7,4]],{xt:[1,2,3,4],zero:1}));
+pair('乳液粒径与分散性','是否出现大粒径群体或分布展宽？','DLS 注明强度、数量或体积分布口径。累积法 PDI 与分子量分散系数分开记录。',
+f('DLS 强度分布','Diameter (nm)','Intensity (%)',[1,5000,260],a,(x,i)=>(19-3*i)*G(L(x),1.76+.19*i,.13+.038*i)+(i===2?4*G(L(x),2.88,.14):0),{lx:1,zero:1}),
+rep('DLS 多分散指数','PDI',a,[.09,.16,.27],zero));
+pair('乳液储存稳定性','存放期间的粒径和分散性是否同时变化？','同温度、同稀释方案进行连续追踪。记录冻融、沉降及分层现象，单一粒径均值无法覆盖全部稳定性。',
+pts('储存期平均粒径','Storage (d)','Z-average (nm)',days,ab,[[87,89,88,91,95,97,102],[95,99,108,137,183,233,317]],zero),
+pts('储存期分散性','Storage (d)','PDI',days,ab,[[.13,.14,.12,.14,.15,.18,.18],[.14,.18,.19,.23,.31,.4,.49]],zero));
+cat('J','胶黏剂与涂层','粘接 黏接 剪切 胶接 剥离 胶水 初粘 初黏 胶膜 可逆拆卸 潜伏 固化 胶层 表干 涂料 附着');
+pair('温度与搭接强度','升温后哪组样品仍有较高的搭接强度？','两图采用统一量程。各组使用相同基材和搭接面积，测试前需达到热平衡。',
+rep('低温搭接剪切','Lap shear at 10 °C (MPa)','A|B|C|D',[6,9,12,10],{ylim:[0,15]}),
+rep('高温搭接剪切','Lap shear at 60 °C (MPa)','A|B|C|D',[4,6,7,8],{ylim:[0,15]}));
+pair('剥离曲线与失效模式','稳定段剥离力和断面失效方式怎样对应？','以试片宽度归一剥离力，保留速度、剥离角与稳定区间。面积占比须由真实断面图分区统计。',
+f('T 型剥离','Peel distance (mm)','Peel force (N/mm)',[0,110,405],ab,(x,i,j)=>(2.7+i*1.4+.45*N(j,i)+.18*S(x))*tau(x,4)+1.2*G(x,9,3),zero),
+bars('内聚破坏面积','Cohesive failure (%)',ab,[26,74],zero));
+pair('热拆卸与重复粘接','加热后能否分离，重粘后承载能力如何？','分离温度与粘接固化温度分开记录。重粘保持率以首次粘接的强度为基准，条件须一致。',
+f('温控脱粘',T,'Peel strength (N/mm)',[20,170],ab,(x,i)=>.15+(4+i)/(1+E((x-110-18*i)/8)),zero),
+pts('重复粘接保持率','Rebonding cycles','Strength retention (%)',[0,1,2,3,4,5],ab,[[100,88,79,74,72,66],[100,94,92,90,86,84]],zero));
+pair('施胶黏度与热压固化','两组黏度相近的胶样，热压后强度差别有多大？','初始黏度在同一剪切条件下比较。热压过程中保持基材和压力一致，横轴从开始加压时算起。',
+rep('施胶初始黏度','Viscosity (Pa·s)','A|B|C|D',[3,5,5.2,7],zero),
+f('热压时间与强度','Press time (min)','Bond strength (MPa)',[0,40],'A|B|C|D',(x,i)=>[4,5,7,6][i]*tau(x,14-i*2),zero));
+pair('涂层硬度与耐磨性','基体硬度和磨损量是否同步变化？','邵氏 A 与 D 量表分开绘制。耐磨测试注明砂轮、载荷、转数以及试样厚度，不能只报终点质量。',
+rep('邵氏硬度 A','Hardness (Shore A)','A|B|C|D',[56,67,72,85],zero),
+f('磨耗质量损失','Abrasion cycles','Mass loss (mg)',[0,1000],a,(x,i)=>.012*x*(1-.27*i)+2*tau(x,125),zero));
+cat('K','自修复与耐久性','动态网络 自愈合 复原 修复效率 HE 伤口 划痕 再加工 回收 老化 耐溶剂 热冲击 压缩永久变形 形状记忆');
+pair('修复前后的拉伸性能','强度、伸长率和韧性的恢复程度是否相同？','各指标分别除以原样对应指标。示例对曲线积分计算韧性，三种恢复率不能互换。',
+data('切断修复拉伸',st,stress,pr,[600,534].map((end,i)=>xy(seq(0,end),x=>(1-.13*i)*strainf(600*x/end,0))),zero),
+bars('多指标恢复率','Recovery (%)','强度|伸长率|韧性',[87,89,77.43],{xlabel:'Metric'}));
+pair('修复时间与温度','温度改变后，达到同一恢复率需要多久？','两图使用同一示例函数。图中为强度恢复率，注明切口方式、贴合压力和恢复后的调湿时间。',
+f('等温修复动力学',th,'Strength recovery (%)',[0,24],'60 °C|80 °C|100 °C',(x,i)=>96*tau(x,14*E(-.8*i)),zero),
+field('修复条件分布图',th,T,'Recovery (%)',[0,24,67],[60,100,57],(x,y)=>96*tau(x,14*E(-.04*(y-60)))));
+pair('划痕闭合与功能恢复','表面划痕闭合后，导电性能能否同时恢复？','宽度取相同截线的图像测量值。导电恢复以电导率相对初始状态的比例表示，不替代拉伸复验。',
+f('划痕宽度随时间变化',Ti,'Scratch width (µm)',[0,90],T2,(x,i)=>32*E(-x/(36-11*i)),zero),
+f('电导率恢复',Ti,'σ / σ₀ (%)',[0,90],T2,(x,i)=>98*tau(x,54-15*i),zero));
+pair('多次回收再加工','重复热压后，强度与断裂伸长率如何变化？','以未回收样作为第 0 次。每轮记录粉碎方式、热压温度和时间，不把重复测试当成重复加工。',
+pts('再加工强度保持','Reprocessing cycles','Strength retention (%)',[0,1,2,3,4,5],ab,[[100,94,91,88,83,76],[100,98,96,93,91,89]],zero),
+pts('再加工断裂伸长率','Reprocessing cycles','Elongation at break (%)',[0,1,2,3,4,5],ab,[[603,590,558,531,509,498],[621,606,587,581,574,566]],zero));
+pair('热冲击与湿热老化','环境暴露后强度损失从何时开始？','热冲击保留冷热端温度和驻留时间，湿热记录相对湿度。老化样与未老化对照采用同一测试条件。',
+pts('冷热冲击保持率','Thermal cycles','Shear retention (%)',[0,5,10,20,30,50],ab,[[100,91,88,73,64,55],[100,96,94,91,87,79]],zero),
+f('湿热老化','Exposure time (h)','Strength retention (%)',[0,1000],ab,(x,i)=>100*E(-x/(1360+i*1750)),zero));
+pair('形状记忆与回复','编程后的固定形状能否在升温后恢复？','注明编程温度、冷却方式和卸载时刻。回复率与固定率采用同一套循环定义，不能替代强度修复率。',
+data('编程与回复路径',Ti,st,'',[[[0,0],[4,100],[13,100],[14,91],[18,91],[20,86],[22,62],[24,29],[26,12],[28,5],[32,4]]],zero),
+pts('形状固定率与回复率',cyc,'Ratio (%)',[1,2,3,4,5],'固定率|回复率',[[91,92,93,93,94],[95.6,96,97,97,97.5]],{xt:[1,2,3,4,5]}));
+cat('L','电位与表面电荷','电学 电势 Zeta ζ 电位 pH 动电位 等电点 电泳 表面电位 Kelvin 开尔文探针 KPFM CPD 功函数 电荷衰减 开路电位 OCP 腐蚀 Tafel');
+pair('乳液粒径与 ζ 电位','同一分散体系的粒径和电位分布能否同时读清？','粒径横轴用对数，电位保留正负号。注明稀释介质、电导率、pH、温度与模型。',
+f('水性聚氨酯粒径','Diameter (nm)','Intensity (%)',[1,3000,224],ab,(x,i)=>(15-3*i)*G(L(x),1.89+.24*i,.16+.04*i),{zero:1,lx:1}),
+f('Zeta 电位分布','ζ potential (mV)','Relative intensity (%)',[-85,25,218],ab,(x,i)=>(100-20*i)*G(x,-46+i*21,6.5+i*2),zero));
+pair('等电点与盐浓度','表面电荷在不同溶液条件下如何改变？','保留电位为零的参考线。pH 扫描对应的等电点是给定介质下的外推或内插结果，需有正负两侧数据。',
+pts('ζ 电位随 pH 变化','pH','ζ potential (mV)',[2,3,4,5,6,7,8,9,10,11,12],ab,[[34,27,14,4,-10,-28,-40,-44,-46,-49,-50],[22,13,3,-9,-19,-29,-33,-36,-38,-39,-41]],{ref:0}),
+pts('电解质浓度效应','NaCl (mmol/L)','ζ potential (mV)',[.1,.3,1,3,10,30,100],ab,[[-53,-51,-46,-38,-29,-20,-9],[-36,-33,-30,-24,-18,-13,-7]],{lx:1,zero:1}));
+const pot=(x,y)=>-85+21*S(2*y+x)*C(x*1.9)+125*bump(x,2.52,.18)+11*N(x,y);
+pair('表面电位与截线','两个表面区域的接触电势差相差多少？','两图共享 y = 2.5 µm 截线。KPFM 的接触电势差取决于探针参照与符号约定，不能直接当作绝对功函数。',
+field('KPFM 表面电位','x (µm)','y (µm)','CPD (mV)',[0,5,81],[0,5,81],pot,{square:1,guide:2.5,div:1}),
+f('接触电势差剖面','x (µm)','CPD (mV)',[0,5,81],'y = 2.5 µm',x=>pot(x,2.5),{ref:0}));
+pair('表面电位与电荷保持','预充电后的表面电位受环境湿度影响多大？','注明充电历史、探头高度和湿度平衡时间。右图使用电位幅值的相对值，不能视为直接测得的电荷密度。',
+f('表面电位衰减',Ti,'Surface potential (V)',[0,120],'20% RH|50% RH|80% RH',(x,i)=>-360*E(-x/[290,88,25][i]),zero),
+f('电位保持率',Ti,'|Vₜ / V₀| (%)',[0,120],'20% RH|50% RH|80% RH',(x,i)=>100*E(-x/[290,88,25][i]),zero));
+pair('开路电位与极化','涂层浸泡后，电极电位和极化行为有什么变化？','明确参比电极、电解质、面积和扫描速率。开路电位漂移不能直接换算成腐蚀速率。',
+f('OCP 开路电位',Ti,'E vs Ag/AgCl (V)',[0,60],'基底|涂层',(x,i,j)=>-.62+.23*i-(.115-.06*i)*E(-x/12)+.003*N(j,i)),
+data('动电位极化','|j| (A/cm²)','E vs Ag/AgCl (V)','基底|涂层',[0,1].map(i=>seq(-.27,.27,296).map(z=>[10**(-6.1-1.5*i)*Math.abs(10**(z/.118)-10**(-z/.172)),z-.62+.23*i])),lgx));
+cat('M','电导、介电与阻抗','电学 电性能 体积电阻率 介电常数 介电损耗 导电 电阻 EIS Bode Nyquist 电化学交流阻抗 电导率 击穿 电流 电压 循环伏安 CV');
+pair('介电常数与介电损耗','频率变化下，介电增强是否伴随损耗增加？','同一夹具、厚度和温度下比较。图中 ε′ 为相对介电常数实部，介电损耗与 DMA 的力学损耗分开。',
+f('介电常数频谱',fr,'Relative permittivity ε′',[1,1e7],a,(x,i)=>3.2+i*2+(4+i*3)/(1+(x/1e4)**.52),lgx),
+f('介电损耗频谱',fr,'tan δ',[1,1e7],a,(x,i)=>.02+.15/(x**.35)+(.12+i*.055)*G(L(x),4.1+.3*i,.8),{lx:1,zero:1}));
+pair('体积电阻率与电导率','导电填料的转变区间出现在何处？','左图为体积电阻率，单位 Ω·cm。右图在相同单位和几何校正下取倒数。方阻需另用 Ω/□。',
+f('体积电阻率','Filler (wt%)','Volume resistivity (Ω·cm)',[0,15],ab,(x,i)=>10**(11.7-14*bump(x,5+i*2,.83)),lgy),
+f('直流电导率','Filler (wt%)','Conductivity (S/cm)',[0,15],ab,(x,i)=>10**(-11.7+14*bump(x,5+i*2,.83)),lgy));
+const ez=(v,i)=>{let w=2*P*v,r=400+400*i,k=w*r*3e-6;return [24+r/(1+k*k),r*k/(1+k*k)]};
+pair('阻抗谱与频率响应','频率变化下，阻抗实部和虚部呈现什么轨迹？','左图纵轴为负虚部，按频率顺序连线。右图用相同复阻抗计算模值。示例为单时间常数等效电路。',
+data('Nyquist 阻抗谱','Z′ (Ω)','−Z″ (Ω)',ab,[0,1].map(i=>seq(1e5,.1,87,true).map(v=>ez(v,i))),{origin:1,zero:1,equal:1}),
+f('Bode 模值',fr,'|Z| (Ω)',[.1,1e5],ab,(x,i)=>Math.hypot(...ez(x,i)),ll));
+pair('离子电导与温度','电导随温度变化的趋势是否符合单一线性区间？','同一模拟数据使用两套坐标。温度倒数按开尔文计算，不假定实际体系一定满足 Arrhenius 关系。',
+f('离子电导率温谱',T,'Conductivity (S/cm)',[-10,85],a,(x,i)=>10**(2.1+.38*i-1860/(273.15+x)),lgy),
+f('电导率 Arrhenius 图','1000 / T (K⁻¹)','log₁₀ [σ / (S/cm)]',[2.81,3.79],a,(x,i)=>2.1+.38*i-1.86*x));
+pair('电流响应与伏安回线','正反向扫描时，电流是否具有相同的电压依赖？','左右分别为两端器件和三电极体系的绘图示例，注明电极形式。回扫数据保持原始顺序。',
+f('电流–电压特性','Bias voltage (V)','Current (mA)',[-2,2],a,(x,i)=>x*(.7+i*.85)+.12*x**3,{ref:0}),
+data('CV 循环伏安','E vs Ag/AgCl (V)','Current (mA)','10 mV/s|50 mV/s',[0,1].map(i=>seq(0,2*P,310).map(u=>{let x=.24-.55*C(u);return [x,(1+1.1*i)*(Math.tanh(8*S(u))*.19+.07*x+(S(u)>0?.62*G(x,.43,.07):-.54*G(x,.13,.085)))]})),{ref:0}));
+cat('N','摩擦电与柔性传感','TENG 静电 电荷 电压 电流 聚酯 纳米发电机 灵敏度 可穿戴 脉冲 波形 电信号 压力 电容 应变');
+const sig=(x,i)=>{let u=x%1;return (34+19*i)*(G(u,.24,.052)-.83*G(u,.73,.064))};
+pair('摩擦电输出波形','在同一接触条件下，正负峰和周期如何变化？','开路电压与短路电流分别采集，不能直接相乘求负载功率。记录面积、频率、压力和相对湿度。',
+f('开路电压 Voc',ts,'Open-circuit voltage (V)',[0,4,681],ab,sig,{ref:0}),
+f('短路电流 Isc',ts,'Short-circuit current (µA)',[0,4,681],ab,(x,i)=>{let u=x%1;return (3+2.6*i)*(G(u,.19,.026)-.78*G(u,.68,.034))},{ref:0}));
+pair('转移电荷与负载功率','转移电荷怎样随周期变化，哪一段负载接近功率峰？','左图为短路转移电荷，右图为纯电阻负载的周期平均功率密度。用有效值平方除以电阻和有效面积。',
+f('转移电荷 Qsc',ts,'Transferred charge (nC)',[0,4,550],ab,(x,i)=>{let u=x%1;return (48+26*i)*(bump(u,.19,.018)-bump(u,.68,.026))},zero),
+f('功率密度–负载曲线','Load resistance (Ω)','Power density (mW/m²)',[1e3,1e10],ab,(x,i)=>{let u=x/(1.2e7+i*2.7e7);return (88+45*i)*4*u/sq(1+u)},{lx:1,zero:1}));
+pair('接触频率与电输出','接触频率升高时，电压和电流的响应是否一致？','固定接触面积和载荷。分别测量开路电压与短路电流，并记录每个条件的稳定周期。',
+pts('频率与电压','Frequency (Hz)','Peak voltage (V)',[1,2,3,4,5],ab,[[22,25,27,28,28],[28,32,34,35,35]],zero),
+pts('频率与电流','Frequency (Hz)','Peak current (µA)',[1,2,3,4,5],ab,[[1,2,3,4,5],[1.4,2.8,4.2,5.6,7]],zero));
+pair('单周期波形与稳定性','抽取的周期能否代表整段测试？','单周期按接触事件对齐，保留原始极性。重复周期来自同一试样，不增加独立配方数。',
+f('周期相位对齐','Cycle phase (%)','Voltage (V)',[0,100,301],'第 1 圈|第 25 圈|第 50 圈',(x,i)=>sig((x/100+.013*i)%1,0)*(1-.073*i)),
+pts('逐周期峰值',cyc,'Peak voltage (V)',seq(1,50,50),'', [R(50,i=>34*(1-.146*(i/49))+.22*N(i))],{kind:'scatter'}));
+pair('应变传感与循环响应','电阻变化随拉伸幅度是否保持同一斜率？','相对电阻变化以零应变电阻归一。计算 GF 时要统一应变与电阻变化的百分比口径，并标明拟合范围。',
+f('应变灵敏度',st,'ΔR / R₀ (%)',[0,220],ab,(x,i)=>x*(1.3+i*.45)+.007*x*x,zero),
+f('可逆电阻响应',ts,'ΔR / R₀ (%)',[0,30,620],'',x=>{let t=Math.floor(x/10);return [.4,.9,1.45][Math.min(t,2)]*100*sq(S(x*P/2))},zero));
+pair('压力响应与循环寿命','传感器在低压区的分辨率和长期输出是否稳定？','电容变化相对于基准电容计算。长循环只绘制逐周期的峰值，另存原始时间序列。',
+f('电容压力响应','Pressure (kPa)','ΔC / C₀ (%)',[0,100],ab,(x,i)=>18*(1+i)*tau(x,9)+(.23+.12*i)*x,zero),
+f('传感循环重复性',cyc,'Peak ΔC / C₀ (%)',[1,10000,304],ab,(x,i,j)=>18.5+13*i-.0002*x+N(j,i),zero));
+cat('O','纺丝、纤维与聚酯','纺丝 牵伸 纤度 氨纶 化纤 断裂强度 线密度 筒重 均匀性 黏度 IV 端羧基 熔压 纺速 共混 缩聚 PET');
+pair('纤维强伸性能','各纺位的强度与伸长率是否一起波动？','力按线密度归一为 cN/dtex，不能当作材料应力。不同纺位对应同一生产批次时要保留层级。',
+pts('单丝断裂强度','Spinning position','Tenacity (cN/dtex)',[1,2,3,4,5,6,7,8],'调整前|调整后',[[1.2,1.43,1.07,1.33,1.26,1.49,1.15,1.29],[1.41,1.45,1.4,1.43,1.44,1.47,1.45,1.4]]),
+pts('纤维断裂伸长率','Spinning position','Elongation at break (%)',[1,2,3,4,5,6,7,8],'调整前|调整后',[[530,577,489,519,525,584,523,535],[551,540,552,559,548,540,545,561]]));
+pair('卷绕与均匀性','卷装质量变化是否伴随线密度差异？','按固定纺位顺序展示，克重、筒重和线密度须分别保留单位。空筒质量要先扣除。',
+pts('卷装净重','Package number','Package mass (kg)',seq(1,22,22),'调整前|调整后',[R(22,i=>3.17+.17*N(i,3)),R(22,i=>3.22+.047*N(i))]),
+rep('线密度分布','Linear density (dtex)','位置 1|位置 2|位置 3|位置 4',[[44,45,46],[40,42,44],[42,43,44],[44,45,45.5]]));
+pair('熔体压力与纺丝张力','提速过程是否伴随压力和张力的同步波动？','时间轴需对齐到同一个工况事件。保留纺速、泵供量和取样位置，避免把不同批次当连续曲线。',
+f('熔体压力监控',Ti,'Melt pressure (MPa)',[0,120,451],'泵前|泵后',(x,i,j)=>6+4*i+1.18*bump(x,54,2)+.11*N(j,i)+.46*G(x,59,3),{vx:54}),
+f('卷绕张力监控',Ti,'Tension (cN)',[0,120,451],'', (x,i,j)=>1.44+.42*bump(x,57,1.2)+.69*G(x,61,1.9)+.17*N(j,2),{vx:54}));
+pair('聚酯缩聚与分子增长','反应过程中端基与溶液黏度如何变化？','酸值按树脂质量归一。特性黏度注明溶剂和温度，除非有适用的标定关系，不直接换算为分子量。',
+f('缩聚酸值',th,'Acid value (mg KOH/g)',[0,12],ab,(x,i)=>6+132*E(-x/(2.8-i)),zero),
+f('特性黏度 IV',th,'[η] (dL/g)',[0,12],ab,(x,i)=>.12+.81*tau(x/(6-i*2),1),zero));
+pair('纤维取向与热收缩','牵伸倍率增加时，取向和热收缩如何变化？','牵伸倍率由出入辊线速度之比确定。统一热收缩测试的温度、时间和预张力。',
+pts('轴向取向因子','Draw ratio','Orientation factor',[1,2,3,4,5],ab,[[.10,.38,.55,.72,.81],[.12,.44,.67,.79,.89]],{ylim:[0,1]}),
+pts('热收缩率','Draw ratio','Thermal shrinkage (%)',[1,2,3,4,5],ab,[[3,5,7,9,10],[2,3,5,6,7]],zero));
+cat('P','光学、阻隔与阻燃','光学 UV-Vis 紫外 可见光 透过率 雾度 黄变 荧光 光致发光 PL 光泽度 氧指数 锥形量热 水蒸气透过 氧气透过 防水透湿 声学 隔声 吸声');
+pair('可见光透过与雾度','高透光样品是否仍存在散射？','使用同一膜厚和基线。雾度与总透过率的测试配置应分别记录。',
+f('UV–Vis 透射谱','Wavelength (nm)','Transmittance (%)',[200,850],a,(x,i)=>(92-9*i)*bump(x,347+16*i,15)-1.4*G(x,523,72),{ylim:[0,100]}),
+rep('薄膜雾度','Haze (%)',a,[2.7,6.5,12.4],zero));
+pair('吸收光谱与发光','吸收区间和发射峰分别在哪里？','注明激发波长、狭缝和浓度。示例发光强度经过归一，不能拿峰高比较绝对发光效率。',
+f('紫外可见吸收谱','Wavelength (nm)','Absorbance',[240,670],ab,(x,i)=>.045+.48*G(x,273,21)+(.61-.14*i)*G(x,392+21*i,42),zero),
+f('荧光发射谱 PL','Wavelength (nm)','Normalized intensity',[420,750],ab,(x,i)=>G(x,507+58*i,33+i*11),zero));
+pair('薄膜阻隔与透湿','膜厚增加后，水蒸气和氧气的透过速率如何改变？','注明温度、相对湿度差及氧气压差。透过率与渗透系数采用不同量纲，不能用膜厚抵消全部结构差异。',
+pts('水蒸气透过速率','Thickness (µm)','WVTR (g m⁻² d⁻¹)',[20,30,40,60,80,100],ab,[[970,671,509,345,266,203],[621,429,338,226,181,130]],zero),
+pts('氧气透过速率','Thickness (µm)','OTR (cm³ m⁻² d⁻¹)',[20,30,40,60,80,100],ab,[[384,267,204,135,100,79],[255,176,128,83,65,52]],zero));
+pair('氧指数与放热行为','在同一阻燃配方序列中，氧指数和热释放峰如何变化？','LOI 只代表规定试验下的氧浓度指标。锥形量热须记录辐照通量、试样厚度及点燃基准。',
+rep('极限氧指数 LOI','Oxygen index (vol%)',a,[20.5,24.8,29.3],zero),
+f('锥形量热 HRR',ts,'HRR (kW/m²)',[0,550,452],a,(x,i,j)=>Math.max(0,((463-105*i)*G(x,103+18*i,29)+(187-34*i)*G(x,215+32*i,71)+32*G(x,336,72))*(1+.045*N(j,i))*bump(x,41,3)),zero));
+pair('多孔材料声学响应','相同厚度下，吸声与传声损失的优势频段是否重合？','注明阻抗管直径、背腔深度和有效测试频段。两项指标不应放在同一纵轴。',
+f('吸声系数频谱',fr,'Absorption coefficient',[100,5000],ab,(x,i)=>.04+.83*G(L(x),3.24-.22*i,.32)+.22*G(L(x),3.67,.12),{lx:1,ylim:[0,1]}),
+f('传声损失',fr,'Transmission loss (dB)',[100,5000],ab,(x,i)=>8+13*L(x/100)+5*i-7*G(L(x),3.1+i*.18,.095),{lx:1,zero:1}));
+cat('Q','模型与配方筛选','机器学习 回归 泛化 偏差 预测 SHAP 可解释 相关性 EDA 主动学习 Pareto 模拟 分子动力学 MD 氢键 RDF MSD 残差 样本量');
+const truth=R(49,i=>4+.94*i),res=truth.map((x,i)=>(1+.13*x)*N(i,7)),hat=truth.map((v,i)=>v+res[i]);
+pair('预测误差与残差','高强度区是否存在系统偏差？','左图使用相同量程和等比例坐标。右图残差按预测值减实测值计算。正式评估应按配方或来源分组留出。',
+data('预测–实测一致性','Measured strength (MPa)','Predicted strength (MPa)','留出集',[xy(truth,(_,j)=>hat[j])],{kind:'scatter',diag:1,xlim:[0,60],ylim:[0,60],square:1}),
+data('残差分布','Measured strength (MPa)','Residual (MPa)','留出集',[xy(truth,(_,j)=>res[j])],{kind:'scatter',ref:0}));
+pair('样本覆盖与数据缺口','哪些关键字段仍会限制联合分析？','字段覆盖率为示例值。非空字段不等于确认有效，按配方独立性复核后再划分样本。',
+bars('力学字段覆盖率','Coverage (%)','强度|伸长率|模量|韧性',[94,88,56,39],{xlabel:'Target',ylim:[0,100]}),
+bars('工艺字段覆盖率','Coverage (%)','温度|速率|标距|厚度',[76,69,46,36],{xlabel:'Condition',ylim:[0,100]}));
+const frontX=seq(6,55,15),frontY=frontX.map(v=>99-.023*sq(v-5));
+pair('强度与修复的权衡','哪些配方位于双目标的非支配边界？','两个目标均为越大越好。右图给出历轮累积最优可行强度，先筛选再统计。此处为合成候选集。',
+data('Pareto 配方前沿','Strength (MPa)','Recovery (%)','候选|前沿',[R(76,i=>{let x=8+44*(i*23%77)/77;return [x,99-.023*sq(x-5)-8-(i*17%29)]}),xy(frontX,(_,j)=>frontY[j])],{kind:'mixed',ylim:[0,105]}),
+pts('可行配方迭代','Round','Best feasible strength (MPa)',[0,1,2,3,4,5,6],'恢复率 ≥ 80%',[[12.5,18,19.8,24.2,25.4,30,30.5]],zero));
+pair('特征贡献与方向','同一个特征对不同配方的模型输出影响是否一致？','示例 SHAP 数据是演示数列，不来自拟合模型。重要性为绝对贡献均值，不能解释为因果作用。',
+bars('平均绝对 SHAP','Mean |SHAP| (MPa)','硬段|软段|温度|时间',[R(75,i=>Math.abs(7*Math.tanh((i-38)/16)+1.9*N(i,2))).reduce((u,v)=>u+v)/75,3.1,1.73,.95],{xlabel:'Feature'}),
+data('SHAP 依赖关系','Hard segment (wt%)','SHAP value (MPa)','',[R(75,i=>[15+.6*i,7*Math.tanh((i-38)/16)+1.9*N(i,2)])],{kind:'scatter',ref:0}));
+pair('分子扩散与局部结构','不同模型的链段运动与局域配位如何变化？','分子动力学后处理示例。明确原子对、时间原点和周期性边界处理，仅在正常扩散区间计算扩散系数。',
+f('均方位移 MSD','Time (ps)','MSD (nm²)',[.1,1e4],a,(x,i)=>.007*(i+1)*(x**.49+.007*x),ll),
+f('径向分布 RDF','r (nm)','g(r)',[.15,1.55],a,(x,i)=>bump(x,.32,.014)*(1+(2.1+.7*i)*G(x,.344,.022)+.58*G(x,.586,.068)+.13*C(32*x)*E(-x)),zero));
+cat('R','环境耐受与服役','聚酯 降解 水解 吸水 耐候 耐光 老化 盐雾 腐蚀 冻融 耐水 耐化学品 体积变化率 涂膜');
+pair('聚酯水解与力学保持','质量损失和承载性能的变化是否同步？','按相同取样时间分组。冲洗后干燥至恒重再称样，拉伸采用独立试样并标记干态或湿态。',
+f('水解质量保持','Immersion (d)','Dry mass remaining (%)',[0,84],ab,(x,i)=>100*E(-(x**1.43)/(1130-535*i)),zero),
+f('水解强度保持','Immersion (d)','Strength retention (%)',[0,84],ab,(x,i)=>100*E(-(x**1.27)/(222-111*i)),zero));
+pair('耐介质性与尺寸稳定','接触不同介质后，体积变化和强度保持如何对应？','体积变化率以初始体积为分母，保留收缩的负号。测试前统一擦拭、平衡和测量程序。',
+bars('浸泡后体积变化','ΔV / V₀ (%)','水|乙醇|油|盐水',[4.3,12.2,-1.7,3.5],{xlabel:'Medium'}),
+rep('浸泡后强度保持','Strength retention (%)','水|乙醇|油|盐水',[92,68,87,90],{xlabel:'Medium',zero:1}));
+pair('涂层外观与耐候性','辐照后，黄变与光泽损失是否同时出现？','注明光源、累计辐照条件、测色背景与光泽仪入射角。变化量以每块涂膜自身的初值为参照。',
+f('黄度指数变化','Exposure (h)','ΔYI',[0,500],ab,(x,i)=>(8+10*i)*tau(x,300-90*i),zero),
+f('60° 光泽保持率','Exposure (h)','Gloss retention (%)',[0,500],ab,(x,i)=>100*E(-x/(1900-1050*i)),zero));
+pair('防护涂层浸泡响应','连续浸泡后，低频阻抗和缺陷面积如何变化？','固定阻抗频率并按暴露面积归一。图像统计用相同阈值和观察区域，报告独立试板数量。',
+pts('低频阻抗保持','Immersion (d)','|Z| at 0.01 Hz (Ω·cm²)',days,ab,[[1e9,8e8,2e8,5e7,7e6,3e6,5e5],[3e9,2e9,1.8e9,9e8,5e8,2e8,1e8]],lgy),
+pts('表面缺陷面积比','Immersion (d)','Defect area (%)',days,ab,[[0,.1,.3,.9,3.5,6.3,11.1],[0,0,.1,.2,.3,.6,1.1]],zero));
+cat('S','薄膜与表面处理','聚酯 薄膜 厚度 雾度 粗糙度 处理时间 摩擦系数 动摩擦 光泽 耐磨 静电 接触角 走膜');
+pair('膜厚与光学均匀性','横向膜厚波动和雾度高值是否在同一位置？','两图沿同一方向取样。以膜宽中心为零点，按横向位置配对比较。',
+f('薄膜横向厚度','Position (mm)','Thickness (µm)',[-40,40],ab,(x,i)=>40+(2.1-i)*C(x/8)+.18*S(x)),
+f('横向雾度','Position (mm)','Haze (%)',[-40,40],ab,(x,i)=>5+(1.25-.68*i)*C(x/8)+.12*S(x),zero));
+pair('处理时间与表面润湿','表面处理后，润湿性随放置时间如何变化？','左图的末点对应右图的起点。处理强度和时长分别控制，恢复阶段采用同一保存条件。',
+f('表面处理',ts,'Water contact angle (°)',[0,90],ab,(x,i)=>100-(42+15*i)*tau(x,23),zero),
+f('放置后的恢复',th,'Water contact angle (°)',[0,72],ab,(x,i)=>100-(42+15*i)*tau(90,23)+(15+4*i)*tau(x,20),zero));
+pair('薄膜摩擦与滑移','在接触载荷相同时，薄膜滑移阻力有何差别？','左图保留起始静摩擦峰。右图取各载荷下的稳定段均值计算动摩擦系数。',
+f('摩擦力轨迹','Distance (mm)','Friction force (N)',[0,60,350],ab,(x,i,j)=>tau(x,.42)*(1.44-.54*i+.58*G(x,2,.71)+.06*N(j,i)),zero),
+pts('载荷与动摩擦系数','Normal force (N)','Friction coefficient',[1,2,3,4,5],ab,[[.42,.39,.36,.34,.33],[.27,.25,.225,.21,.20]],zero));
+pair('走膜速度与张力','改变走膜速度后，张力需要多久恢复稳定？','以开始提速为时间零点。张力曲线与速度信号共用时间基准，保留提速前的稳态区。',
+f('走膜速度',ts,'Speed (m/min)',[-10,40],'',x=>20+15*tau(Math.max(0,x),2),{vx:0}),
+f('走膜张力',ts,'Tension (N)',[-10,40],ab,(x,i)=>{let v=Math.max(0,x);return 6+2*tau(v,2)+(4-2*i)*S(.65*v)*E(-v/(9-i*4))},{vx:0,zero:1}));
+pair('表面磨损与光泽保持','循环摩擦是否同时改变膜面粗糙度和光泽？','统一摩擦头、载荷以及测量区域。光泽保持率以初始值为基准，采用同一入射角。',
+f('表面粗糙度',cyc,'Roughness (nm)',[0,800],ab,(x,i)=>8+(1.2-.8*i)*Math.sqrt(x)),
+f('光泽保持率',cyc,'Gloss retention (%)',[0,800],ab,(x,i)=>100*E(-x/(900+1250*i)),{zero:1}));
+
+cat('T','预聚与水性分散','聚氨酯 预聚体 NCO 滴定 扩链 Ionic monomer 中和度 固含量 水性聚氨酯 乳液 乳化 合成分散 交联');
+pair('预聚反应进程','NCO 含量趋于稳定时，体系黏度还在变化吗？','两轴时间零点均为开始反应的时刻。NCO 含量需注明滴定或光谱校准方法，黏度比较需统一测量温度。',
+f('剩余 NCO 含量',Ti,'NCO content (wt%)',[0,150],ab,(x,i)=>3.2+5*E(-x/(31+i*13))),
+f('预聚体黏度',Ti,'Viscosity (Pa·s)',[0,150],ab,(x,i)=>1.2+8*tau(x**1.55,505+135*i),zero));
+pair('亲水单体与分子量','数均与重均分子量是否具有相同的变化幅度？','按亲水单体的质量分数比较。左图两个分子量采用同一校准标准，右图为两者之比。',
+pts('数均与重均分子量','Ionic monomer (wt%)','Molar mass (kg/mol)',[1,2,3,4],'Mw|Mn',[[75,60,48,32],[25,24,22,16]],zero),
+pts('分子量分散系数','Ionic monomer (wt%)','Đ = Mw / Mn',[1,2,3,4],'',[[75/25,60/24,48/22,32/16]]));
+pair('亲水单体与胶粒电性','粒径变化与带符号 ζ 电位的方向是否相同？','两幅图使用相同的横轴。注意负号，电位绝对值减小不等同于带符号的电位降低。',
+pts('亲水单体与粒径','Ionic monomer (wt%)','Diameter (nm)',[1,2,3,4],'',[[231,174,125,88]],zero),
+pts('亲水单体与电位','Ionic monomer (wt%)','ζ potential (mV)',[1,2,3,4],'',[[-16,-24,-30,-37]]));
+pair('中和度与分散状态','平均粒径最低时，分散性是否也最好？','中和度按中和剂与目标基团的摩尔比例计算。两图用同一批模拟分散体，PDI 为扩展示例。',
+pts('中和度与粒径','Neutralization (%)','Diameter (nm)',[80,90,100,110,120],'',[[191,129,96,141,181]],zero),
+pts('中和度与分散性','Neutralization (%)','PDI',[80,90,100,110,120],'',[[.24,.13,.17,.21,.25]],zero));
+pair('固含量与涂布流动性','固含量提高后，低剪切和高剪切黏度如何变化？','注明固含量为质量分数。实测干膜厚度受密度、铺展、基底和固化收缩影响，不能由质量分数直接换算。',
+f('不同固含量的黏度','Shear rate (s⁻¹)','Viscosity (Pa·s)',[.1,1e3],'25 wt%|35 wt%|45 wt%',(x,i)=>.04+.8*4**i/(1+(x/2)**.5),ll),
+pts('涂布后的干膜厚度','Wet film thickness (µm)','Dry film thickness (µm)',[30,60,90,120,150],'25 wt%|35 wt%|45 wt%',[[7,13,20,27,34],[9,19,28,38,47],[12,24,35,48,61]],zero));
+
+// insights.js
+const takeaways={
+A:['B 组的平均峰值应力比 A 组高 6 MPa。','C 组强度最高，A 组断裂伸长率最大。','C 的初始斜率最大，B 的拉伸韧性最高。','相同应变下，提速使应力升高，升温使应力降低。','缺口组更早断裂，B 组的稳定撕裂力更高。'],
+B:['最大应变增大时滞回环扩大，定幅加载的首圈应力最高。','峰值应力在最初几圈下降最快，残余应变逐渐累积。','升温加快松弛，达到初始应力 1/e 所需的时间缩短。','高温组的蠕变柔量更大，卸载后残余应变也更高。','高压缩区应力陡增，疲劳寿命随应力幅下降而延长。'],
+C:['三组样品的熔融峰和结晶峰均依次向高温移动。','两段失重各对应一个速率峰，C 组高温残余质量最高。','B 组的热容台阶和膨胀曲线转折均出现在较高温度。','20 °C 条件下，放热峰最早出现，结晶进程也最快。','同等填料含量下，面内导热系数和热扩散系数更高。'],
+D:['储能模量快速下降的温区内可见明显的损耗模量峰。','测试频率从 0.1 Hz 升至 10 Hz，阻尼峰向高温移动。','B 组阻尼峰较宽，高温下模量保持率也较高。'],
+E:['大应变下储能模量下降，频率扫描中两条模量曲线相交。','同一温度下，剪切速率和角频率增大，两类黏度均下降。','温度升高时，两条模量曲线发生交叉，复数黏度下降。','高剪切结束后，B 组的黏度恢复更快。','随着固化推进，储能模量超过损耗模量，黏度持续上升。','升温时熔体流动速率提高，高拉伸速率下黏度增长更快。'],
+F:['C 组的吸液增重和体积膨胀都最大。','同一温度下，压力越高，比容越小。','骨架密度相同时，表观密度越高，总孔隙率越低。','C 组的最终收缩率最高，萃取后凝胶分数也最大。','交联剂用量增加时，两种溶剂中的平衡溶胀比均下降。'],
+G:['反应持续 60 min 后，约 2270 cm⁻¹ 处的吸收峰明显减弱。','随温度升高，两个羰基组分的相对峰强发生变化。','氢谱信号集中在低化学位移区，碳谱覆盖范围更宽。','从 A 到 C，洗脱峰提前，示例分子量分布向高值移动。','B 在约 1590 cm⁻¹ 处的峰更强，面扫可见局部高值区。'],
+H:['广角峰强度发生变化，小角相关峰向高 q 移动。','散射环强度沿水平方向集中，方位角曲线出现两个主方向。','高度图中的隆起对应剖面上约 6 µm 处的峰。','两张图中部分高相位区域与高模量区域重合。','150 µm 组的泡孔最多，直径不超过 175 µm 的占 47%。'],
+I:['全谱显示多个元素峰，C 1s 窄区可分出三个示例组分。','延长处理时间后，初始水接触角降低，液滴铺展加快。','后退角均低于前进角，样品间的极性分量差异较大。','C 组出现大粒径肩峰，PDI 也最高。','储存 28 天后，B 组的平均粒径与 PDI 均明显上升。'],
+J:['10 °C 下 C 组的搭接强度最高，60 °C 下 D 组最高。','B 组的稳定段剥离力更高，内聚破坏面积占比也更大。','B 组在更高温度开始明显脱粘，重粘后强度保持率更高。','B 和 C 的初始黏度接近，C 组热压后的胶接强度更高。','D 的邵 A 硬度最高，耐磨对比中 C 的质量损失最小。'],
+K:['原样强度恢复了 87%，韧性恢复约 77%。','在相同修复时间下，高温组的强度恢复率更高。','划痕逐渐闭合，电导率随修复时间延长而恢复。','经过 5 次加工，B 组保留了更高的拉伸强度和断裂伸长率。','B 组经历热冲击和湿热暴露后的强度保持率都更高。','卸载后保留了大部分编程形变，升温后残余应变下降。'],
+L:['B 组的粒径峰更靠右，ζ 电位峰更接近零。','B 组的电位过零点出现在更低的 pH。','沿同一截线，左右两侧的接触电势差由负转正。','湿度越高，表面电位幅值衰减越快。','涂层组的开路电位更正，极化曲线整体移向低电流区。'],
+M:['频率升高时介电常数下降，损耗谱出现宽峰。','A 组的电导转变区出现在更低的填料含量。','B 组的阻抗弧更大，低频阻抗模值也更高。','三个样品的离子电导率均随升温而提高。','直流扫描中 C 的电流最大，较快的循环扫描具有更强的峰电流。'],
+N:['相同测试周期下，B 组的开路电压和短路电流峰值都更高。','B 组的转移电荷更高，最大功率对应的负载电阻也更大。','4 Hz 以上的峰值电压趋于稳定，峰值电流继续升高。','各周期峰位接近，峰值电压随循环次数增加而降低。','应变增大时，相对电阻的增幅逐步加快。','低压区电容响应增长较快，长循环中峰值缓慢下降。'],
+O:['调整后，不同纺位之间的强度与断裂伸长率差异缩小。','调整后卷装质量更集中，位置 2 的线密度仍有波动。','压力上升后，卷绕张力出现短时峰值并趋于稳定。','B 组的酸值下降更快，特性黏度也更早提高。','牵伸倍率升高时，两组纤维的取向因子和热收缩率都增加。'],
+P:['从 A 到 C，可见光透过率下降，雾度升高。','B 组的主要吸收峰和发射峰均移向长波方向。','膜厚增加时，水蒸气和氧气透过速率都下降。','C 组的极限氧指数最高，热释放速率峰值最低。','B 的主要吸声峰位于较低频率，传声损失整体较高。'],
+Q:['高强度区的预测点更分散，残差范围随之扩大。','模量和韧性缺失较多，标距和厚度也需要补录。','满足恢复率要求的配方中，最佳强度随迭代逐步提高。','硬段占比的平均绝对贡献最大，其贡献随占比上升由负转正。','C 的均方位移最大，径向分布的首峰也更高。'],
+R:['在同一浸泡时间下，强度保持率低于质量保持率。','乙醇浸泡后的体积增幅最大，强度保持率最低。','相同暴露时间下，A 组黄变较少，保留的光泽也更多。','B 组的低频阻抗下降较慢，缺陷面积也较小。']
+};
+takeaways.S=['两组膜厚和雾度的高值区均集中在膜宽中心附近。','处理后，两组水接触角均下降，放置期间出现部分回升。','B 组的滑移阻力和动摩擦系数都更低。','提速后，B 组的张力波动更小，恢复也更快。','B 组的粗糙度增幅较小，光泽保持率较高。'];
+takeaways.T=['随着反应推进，NCO 含量降低，预聚体黏度升高。','亲水单体 含量增加时，两种平均分子量下降，分散系数也减小。','亲水单体 含量增加时，粒径减小，ζ 电位变得更负。','粒径在中和度 100% 时最小，PDI 在 90% 时最低。','相同剪切速率下，高固含量组黏度更高，干膜也更厚。'];
+for(const p of pairs){p.insight=takeaways[p.cat][+p.id.slice(1)-1];}
+
+// charts.js
+const by=ls=>Object.fromEntries(ls.map(c=>[c.id,c])),CAT=by(cats),CH=by(charts),PA=by(pairs);
+const palettes=[['蓝红','#255B96','#B73536','#168781','#C47413'],['橙黑','#24272D','#DA641B','#276B87','#A73A5F'],['青橙','#047E7B','#D96919','#384D79','#A53747'],['靛紫','#324C91','#A23F77','#088E82','#DB8825'],['蓝金','#263F68','#BF8312','#45919D','#BE4448'],['墨绿','#253F49','#008365','#AA4664','#B7651E']];
+const ink='#141D28',grey='#576575',sans='Arial, Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif',chi='Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif';
+let palette=0,classic=false;
+const bfix=n=>+n.toFixed(2),xml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const rgb=x=>[1,3,5].map(t=>parseInt(x.slice(t,t+2),16)),grad=(p,k)=>{let f=lim(k,.000001,.999999)*(p.length-1),i=Math.floor(f);return '#'+rgb(p[i]).map((n,j)=>Math.round(n+(rgb(p[i+1])[j]-n)*(f-i)).toString(16).padStart(2,'0')).join('')};
+const heat=['#263964','#33619B','#398DAA','#74BFBE','#D7E8BD','#FCE194','#EC9753','#C44933','#87213D'],fire=['#241129','#571F39','#AB4222','#E78422','#FFCB68','#FFF2CC'],diverging=['#254E95','#519CD0','#B3DCE8','#F8F8F5','#F0C29B','#D5614A','#992F34'];
+const tx=(x,y,val,sz=19,b=0,align='middle',col=ink,rotate=0,ft='')=>'<text x="'+bfix(x)+'" y="'+bfix(y)+'" text-anchor="'+align+'" fill="'+col+'" font-family="'+(ft||(classic?'Times New Roman, Liberation Serif, Noto Serif CJK SC, serif':sans))+'" font-size="'+sz+'" font-weight="'+(b?700:400)+'"'+(rotate?' transform="rotate('+rotate+' '+bfix(x)+' '+bfix(y)+')"':'')+'>'+xml(val)+'</text>';
+const ln=(x,y,u,v,c=ink,w=1.8,d='')=>'<path d="M'+bfix(x)+' '+bfix(y)+'L'+bfix(u)+' '+bfix(v)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" '+(d?'stroke-dasharray="'+d+'"':'')+'/>';
+const box=(x,y,w,h,c,s='none',sw=0)=>'<rect x="'+bfix(x)+'" y="'+bfix(y)+'" width="'+bfix(w)+'" height="'+bfix(h)+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+sw+'"/>';
+function dot(x,y,c,j=0,r=5){return '<g transform="translate('+bfix(x)+' '+bfix(y)+')" fill="'+c+'" stroke="#fff" stroke-width="1.15">'+(j===0?'<circle r="'+r+'"/>':j===1?'<rect x="'+(-r)+'" y="'+(-r)+'" width="'+2*r+'" height="'+2*r+'"/>':j===2?'<path d="M0 -6.7L6 4.5L-6 4.5Z"/>':'<path d="M0 -7L6 0L0 7L-6 0Z"/>')+'</g>'}
+const svg=(w,h,content,name)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" role="img"><title>'+xml(name)+'</title>'+box(0,0,w,h,'#fff')+content+'</svg>';
+const expo=i=>'10'+String(i).split('').map(t=>t==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+t]).join('');
+const val=v=>String(Math.abs(v)<1e-10?0:+v.toPrecision(5)).replaceAll('-','−');
+function axislim(v,log,zero,force,ticks,border=false,n=5){
+ let mn=Math.min(...v),mx=Math.max(...v);
+ if(log){
+ let l=Math.floor(L(mn)+1e-8),h=Math.ceil(L(mx)-1e-8);if(l===h){l--;h++}
+ const step=Math.ceil((h-l)/6);let t=R(h-l+1,i=>10**(l+i)).filter((x,i)=>i%step===0);
+ return {l,h,t,q:L,lab:x=>expo(Math.round(L(x))),log:true}
+ }
+ if(zero){mn=Math.min(0,mn);mx=Math.max(0,mx)}
+ if(Math.abs(mx-mn)<1e-9){mn-=1;mx+=1}
+ let [l,h]=force||[mn,mx],raw=(h-l)/n,mag=10**Math.floor(L(raw)),step=mag*([1,1.5,2,2.5,3,4,5,6,10].find(m=>m>=raw/mag-1e-9)||10);
+ if(!force&&!border){const span=h-l;l=zero&&mn>=0?0:mn-span*.072;h=zero&&mx<=0?0:mx+span*.10;
+ if(mn>=0&&l<0)l=0;
+ if(mn<0&&mx<=0&&h>0)h=0;
+ }
+ let aa=ticks||R(1+Math.round((h-l)/step)+3,i=>+((Math.ceil(l/step-1e-6)+i)*step).toPrecision(8)).filter(x=>x>=l-1e-6&&x<=h+1e-6);
+ if(!ticks&&aa.length<3)aa=seq(l,h,5).map(v=>+v.toPrecision(3));
+ return {l,h,t:aa,q:x=>x,lab:val};
+}
+function widthText(s,size){return [...String(s)].reduce((m,t)=>m+(/[\u3400-\u9fff]/.test(t)?1:/[il\(\)· .⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(t)?.32:/[MWΩΔ]/.test(t)?.9:.57),0)*size}
+const chartW=620, chartH=470;
+function chart(c,uid='d',mark=false){
+ const ds=c.ds,cl=palettes[palette].slice(1),kk=c.kind,isMap=kk==='map',categories=c.cats,flat=ds.flat(),xv=flat.map(d=>d[0]),yv=flat.map(d=>d[1]);
+ const xx=axislim(xv,c.lx,c.origin,c.xlim,c.xt,!categories&&kk==='line'&&!c.padX||isMap,5),yy=axislim(yv,c.ly,c.zero||kk==='bars',c.ylim,c.yt,isMap,5);
+ if(categories){xx.l=-.5;xx.h=categories.length-.5;xx.t=categories.map((_,i)=>i);xx.lab=x=>categories[x]}
+ let flip=!c.ascending&&!categories&&!c.lx&&ds[0].at(-1)[0]<ds[0][0][0]&&kk==='line';
+ let x0=c.hideY?74:99,x1=isMap?494:586,y0=65,y1=388;
+ if(c.square){if(isMap){x0=118;x1=x0+y1-y0}else{x0=166;x1=x0+y1-y0}}
+ if(c.equal){xx.l=0;yy.l=0;let h=(x1-x0)*(yy.h-yy.l)/(xx.h-xx.l);if(h<323){y0=226-h/2;y1=226+h/2}}
+ let w=x1-x0,h=y1-y0,X=x=>flip?x1-w*(xx.q(x)-xx.l)/(xx.h-xx.l):x0+w*(xx.q(x)-xx.l)/(xx.h-xx.l),Y=y=>y1-h*(yy.q(y)-yy.l)/(yy.h-yy.l);let res='',ax='',art='',legend='',clip='g'+uid+c.id;
+ const clr=i=>cl[i%cl.length],  lineW=3.12;
+ let tickFs=19.5;
+ if(!categories&&!c.lx&&!c.xt&&/Spinning position|Rebonding cycles|Round|Reprocessing cycles|Cycle number|Sample|Package number/.test(c.x)&&Math.max(...xv)<=24){
+ let lo=Math.ceil(Math.min(...xv)),hi=Math.floor(Math.max(...xv)),step=Math.ceil((hi-lo)/8);if(step>0)xx.t=R(1+Math.floor((hi-lo)/step),j=>lo+j*step)
+ }
+ const xts=xx.t;for(let j=1;j<xts.length;j++){
+  let r=xts[j-1],q=xts[j],width= Math.abs(X(q)-X(r))-6,ww=(widthText(xx.lab(q),1)+widthText(xx.lab(r),1))/2;
+  tickFs=Math.min(tickFs,Math.max(15,Math.floor(width/ww)));
+ }
+ function ticks(axis,x){
+  let fun=x?X:Y;
+  for(let v of axis.t){
+   let z=fun(v),lab=axis.lab(v);if(!x&&c.hideY)continue;
+   if(x){ax+=ln(z,y1,z,y1-7)+tx(z,y1+28,lab,tickFs)}
+   else ax+=ln(x0,z,x0+7,z)+tx(x0-11,z+6.5,lab,19,0,'end');
+  }
+  if(axis.log)for(let l=axis.l;l<axis.h;l++)for(let k of [2,3,4,5,6,7,8,9]){let z=fun(k*10**l);ax+=x?ln(z,y1,z,y1-4,ink,1):ln(x0,z,x0+4,z,ink,1)}
+ }
+ ticks(xx,true);ticks(yy,false);
+ let yLabX=x0-(c.hideY?27:Math.max(60,Math.max(...yy.t.map(v=>widthText(yy.lab(v),19)))+28));yLabX=Math.max(yLabX,21);
+ ax+=tx((x0+x1)/2,y1+62,c.x,Math.min(23,Math.floor((w+34)/widthText(c.x,1))),1)+tx(yLabX,(y0+y1)/2,c.y,Math.min(22,Math.floor((h+67)/widthText(c.y,1))),1,'middle',ink,-90);
+ ax+=box(x0,y0,w,h,'none',ink,1.95);
+ if(c.vx!==undefined)for(let v of [c.vx].flat())art+=ln(X(v),y0,X(v),y1,'#7D8B9C',1.8,'6 5');
+ if(c.ref!==undefined){let pos=Y(c.ref);art+=ln(x0,pos,x1,pos,'#768496',1.7,'7 6');if(c.refName){let tw=widthText(c.refName,18)+8;art+=box(x0+7,pos-23,tw,20,'white')+tx(x0+11,pos-7,c.refName,18,0,'start',grey)}}
+ if(c.diag)art+=ln(x0,y1,x1,y0,'#607387',1.9,'7 5');
+ if(isMap){
+ const zs=flat.map(t=>t[2]),mn=Math.min(...zs),mx=Math.max(...zs),scaleMax=Math.max(-mn,mx),lo=c.div?-scaleMax:mn,hi=c.div?scaleMax:mx,ramp=c.div?diverging:c.hot?fire:heat;
+ const dx=w/(new Set(xv).size-1),dy=h/(new Set(yv).size-1),m=R(110,i=>''),pal=m.map((_,j)=>grad(ramp,j/109));
+ for(let [x,y,z] of flat){let i=Math.round(109*(z-lo)/(hi-lo||1));m[i]+='M'+bfix(X(x)-dx/2)+' '+bfix(Y(y)-dy/2)+'h'+bfix(dx+.45)+'v'+bfix(dy+.45)+'h-'+bfix(dx+.45)+'Z'}
+ art+=m.map((r,j)=>r?'<path d="'+r+'" fill="'+pal[j]+'"/>':'').join('');
+ if(c.guide!==undefined){art+=ln(x0,Y(c.guide),x1,Y(c.guide),'#17222E',3)+ln(x0,Y(c.guide),x1,Y(c.guide),'white',2,'9 6')}
+ let bar=x1+20;
+ pal.forEach((c,i)=>ax+=box(bar,y1-(i+1)*h/110,16,h/110+.43,c));ax+=box(bar,y0,16,h,'none',ink,1.2);
+ [0,.25,.5,.75,1].forEach(m=>ax+=tx(bar+24,y1-m*h+5.5,+((lo+(hi-lo)*m).toFixed(mx-mn>15?0:2)),17.5,0,'start'));
+ ax+=tx((x0+x1)/2,38,c.z,20,1);
+ }else if(kk==='bars'||kk==='rep'){
+ const gap=w/categories.length;for(let i=0;i<categories.length;i++){
+  const vs=flat.filter(d=>d[0]===i).map(d=>d[1]),avg=vs.reduce((s,v)=>s+v,0)/vs.length,mid=X(i),color=clr(i),sz=Math.min(gap*.52,93);
+  if(kk==='bars'){let wi=c.hist?gap*.997:sz;art+=box(mid-wi/2,Math.min(Y(0),Y(avg)),wi,Math.abs(Y(0)-Y(avg)),clr(c.hist?0:i),c.hist?'white':'none',c.hist?1:0)}
+  else{let q=vs.length,span=Math.min(42,sz*.68);
+   art+=ln(mid-sz*.49,Y(avg),mid+sz*.49,Y(avg),ink,3.1);
+   vs.forEach((v,j)=>art+=dot(mid+span*(q===1?0:(j/(q-1)-.5)),Y(v),color,i%3,6.4));
+  }
+ }
+ if(kk==='rep')legend=tx((x0+x1)/2,37,'散点为重复值，横线为均值',18.5,0,'middle',grey,0,chi);
+ }else{
+  ds.forEach((s,i)=>{
+    let color=clr(i),dotted=kk==='scatter'||kk==='mixed'&&i===0,marked=kk==='points'||kk==='mixed';
+    if(!dotted)art+='<path d="'+s.map(([u,v],j)=>(j?'L':'M')+bfix(X(u))+' '+bfix(Y(v))).join('')+'" fill="none" stroke="'+color+'" stroke-linejoin="round" stroke-linecap="round" stroke-width="'+lineW+'" '+(c.dash&&i?'stroke-dasharray="8 5"':'')+'/>';
+    if(marked||dotted)for(let [x,y] of s)art+=dot(X(x),Y(y),color,i,dotted?4.7:5.25)
+  });
+  const labs=c.labs.filter(Boolean),fs=Math.min(20,Math.floor(551/Math.max(.1,labs.reduce((p,l)=>p+widthText(l,1)+3.04,0)))),widths=labs.map(l=>widthText(l,fs)+fs*3.04);let xx0=315-widths.reduce((s,x)=>s+x,0)/2;
+  labs.forEach((l,i)=>{let m=xx0+17;if(kk!=='scatter'&&!(kk==='mixed'&&!i))legend+=ln(m-15,30,m+15,30,clr(i),lineW,c.dash&&i?'8 5':'');
+   if(['scatter','points','mixed'].includes(kk))legend+=dot(m,30,clr(i),i,5.4);
+   legend+=tx(xx0+40,37,l,fs,0,'start',ink);xx0+=widths[i]});
+ }
+ res+='<defs><clipPath id="'+clip+'">'+box(x0,y0,w,h,'white')+'</clipPath></defs>'+legend+'<g clip-path="url(#'+clip+')">'+art+'</g>'+ax;
+ if(mark)res+=tx(610,461,'模拟数据',14,0,'end',grey,0,chi);
+ return svg(chartW,chartH,res,c.name);
+}
+
+// layouts.js
+// Diagram bodies live between y = 110 and y = 620 on a 1280 × 720 canvas.
+// Header, disclosure and conclusion are separate from the rendered body.
+const layoutList=[], accent=()=>palettes[palette][1], alt=()=>palettes[palette][2];
+const groups={W:'多图布局',X:'三维图表',Y:'研究计划',Z:'表格与周报'};
+const titleText=(x,y,s,sz=25,align='middle',col=ink,w=1)=>tx(x,y,s,sz,w,align,col,0,chi);
+const lineColor='#c5ced6';
+function layout(key,title,label,note,rule,insight,render){
+  layoutList.push({id:key,cat:key[0],title,label,note,rule,insight,render,items:[]});
+}
+function place(c,uid,x,y,w,h){
+ const sc=Math.min(w/620,h/470),dx=x+(w-620*sc)/2,dy=y+(h-470*sc)/2;
+ return '<g transform="translate('+dx+' '+dy+') scale('+sc+')">'+chart(c,uid)+'</g>';
+}
+function plate(prefix,ids,slots,letters=true){
+ return ids.map((id,i)=>{
+  let [x,y,w,h]=slots[i];
+  return place(CH[id],prefix+i,x,y,w,h)+(letters?tx(x+8,y+26,'abcd'[i],25,1,'start'):'');
+ }).join('');
+}
+const dual=[[40,132,600,466],[640,132,600,466]], triple=R(3,i=>[32+407*i,199,398,315]);
+function body(p,uid){
+ if(p.render)return p.render(uid);
+ return plate(uid,p.items,dual);
+}
+function sampleSvg(p,conclusion=true,uid='sample'){
+ let a=titleText(58,77,p.title,44,'start');
+ a+=titleText(1222,73,'模拟示例',20,'end',grey,0);
+ a+=body(p,uid+p.id);
+ if(conclusion&&p.insight)a+=titleText(640,670,p.insight,Math.min(27,Math.floor(1140/Math.max(1,p.insight.length))),'middle',accent());
+ return svg(1280,720,a,p.title+' · 模拟示例');
+}
+layout('W01','薄膜拉伸行为','单图通栏','两种薄膜的应力如何随应变变化？','单图居中，保留两条完整曲线。峰值与终点按相同坐标读取。','在 240% 应变下，B 组应力比 A 组高 6 MPa。',u=>place(CH.A01a,u,220,108,840,510));
+layout('W02','拉伸峰值应力','单图配要点','重复测试的差异能否解释组间差距？','三次重复用散点呈现，均值用横线呈现。右侧只保留对比所需的数值。','两组模拟测试的峰值范围没有重叠。',u=>
+ place(CH.A01b,u,46,113,700,499)+titleText(830,252,'平均峰值应力',29,'start')+
+ titleText(830,342,'18 → 24 MPa',48,'start',accent())+titleText(830,420,'B 组比 A 组高 33.3%',27,'start',ink,0));
+layout('W03','热转变与热稳定性','三图等列','熔融、结晶和热分解分别出现在什么温区？','按热过程的顺序排图。升温与降温方向以图中横轴为准。','三组样品的熔融峰位置不同，热分解都分为两个阶段。',u=>plate(u,['C01a','C01b','C02a'],triple));
+layout('W04','粒径分布与分散稳定性','左主右双','分布较宽的样品在储存时有何变化？','左图显示三种分布。右侧分别追踪 A、B 的平均粒径和分散性。','储存期间，B 组平均粒径的增幅更大。',u=>plate(u,['I04a','I05a','I05b'],[[42,117,688,494],[793,104,400,250],[793,364,400,250]]));
+layout('W05','热分解与结晶行为','上主下双','哪组高温残余质量最高？','上图对比质量保持率。下方依次给出分解速率和结晶峰。','C 组在高温下的残余质量最高。',u=>plate(u,['C02a','C02b','C01b'],[[412,100,456,255],[164,358,420,258],[696,358,420,258]]));
+layout('W06','体积变化与密度','四图矩阵','怎样区分质量吸液、体积溶胀和体积压缩？','第一行共用时间轴。第二行分别按温度和压力展示体积变化。','C 组吸液增重和体积溶胀均最大，增压时比容下降。',u=>plate(u,['F01a','F01b','F02a','F02b'],[[163,100,419,252],[699,100,419,252],[163,359,419,252],[699,359,419,252]]));
+layout('W07','修复前后的性能恢复','左主右三','强度恢复程度能否代表韧性恢复程度？','左图显示两条拉伸曲线。右侧按原样为 100% 逐项归一。','修复后韧性恢复率低于强度和伸长率恢复率。',u=>{
+ let v=place(CH.K01a,u,42,120,680,484);
+ ['拉伸强度','断裂伸长率','拉伸韧性'].forEach((n,i)=>{
+  let y=205+i*139,r=CH.K01b.ds[0][i][1];
+  v+=titleText(786,y,n,26,'start')+titleText(1192,y,+r.toFixed(1)+'%',27,'end',accent())+box(786,y+23,406,16,'#e3e9ec')+box(786,y+23,r*4.06,16,i===2?alt():accent());
+ });return v;
+});
+layout('W08','介质浸泡后的强度保持','四图等列','不同介质中，哪种样品的强度损失更大？','每幅图表示一种浸泡介质，横线表示三次模拟测试的均值。纵轴统一为 0 到 100%。','乙醇浸泡后，强度保持率最低。',u=>['水','乙醇','油','盐水'].map((n,i)=>{
+ let x=96+i*291,avg=[92,68,87,90][i],v=titleText(x+117,177,n,27)+ln(x,212,x,523)+ln(x,523,x+214,523);
+ for(let j=0;j<=100;j+=25){let y=523-j*3.11;v+=ln(x,y,x+6,y)+tx(x-9,y+6,j+'%',18,0,'end')}
+ let y=523-avg*3.11;v+=ln(x+40,y,x+172,y,ink,3)+tx(x+106,567,avg+'%',25,1);
+ return v+[-3,0,3].map((r,j)=>dot(x+69+j*38,y-r*3.11,palettes[palette][i+1],i,7)).join('');
+}).join(''));
+// 3D plots use an orthographic projection and analytic coordinates.
+function plot3d(mode){
+ const project=(x,y,z)=>[512+424*x-307*y,357+128*x+94*y-225*z];
+ const segment=(p,q,col=ink,width=1.4)=>ln(...p,...q,col,width);
+ const poly=(ps,fill='none',col='none',sw=1)=>'<path d="M'+ps.map(p=>p.map(bfix).join(' ')).join(' L')+'Z" fill="'+fill+'" stroke="'+col+'" stroke-width="'+sw+'"/>';
+ const curve=(ps,col,w)=>'<path d="M'+ps.map(p=>p.map(bfix).join(' ')).join(' L')+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+ const [xlab,ylab,zlab,xmin,xmax,ymin,ymax,zmax]=[
+ ['Temperature (°C)','Time (min)','Strength (MPa)',40,120,0,60,50],
+ ['Strength (MPa)','Toughness (MJ/m³)','Recovery (%)',0,50,0,120,100],
+ ['2θ (°)','Temperature (°C)','Intensity (a.u.)',10,40,20,100,1],
+ ['Speed (mm/min)','Temperature (°C)','Modulus (MPa)',0,200,0,80,30],
+ ['x (µm)','y (µm)','Height (nm)',0,10,0,10,50],
+ ['x (mm)','y (mm)','Pressure (kPa)',0,20,0,20,100]
+ ][mode];
+ let v='',items=[];
+ for(let i=0;i<=4;i++){
+  let r=i/4;
+  v+=segment(project(r,0,0),project(r,1,0),lineColor)+segment(project(0,r,0),project(1,r,0),lineColor);
+  v+=segment(project(0,0,r),project(1,0,r),'#dce3e8')+segment(project(0,0,r),project(0,1,r),'#dce3e8');
+ }
+ if([0,4,5].includes(mode)){
+  let z=(x,y)=>mode===0?.12+.82*E(-5*sq(x-.65)-6.2*sq(y-.59)):mode===4?.57+.046*S(17*x+8*y)+.041*C(10*x-36*y)-.39*G(x-.09*S(5*y),.44,.055):.04+.77*G(x,.36,.17)*G(y,.38,.21)+.59*G(x,.72,.13)*G(y,.69,.15);
+  let n=mode===0?26:48;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+   let p=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([a,b])=>project(a/n,b/n,z(a/n,b/n)));
+   let shade=grad(['#224582','#2789A6','#76c2bf','#f4de98','#e5793b','#9c2739'],z((i+.5)/n,(j+.5)/n));
+   items.push([i+j,poly(p,shade,mode===0?'#fff':shade,mode===0?.54:.65)]);
+  }
+ }else if(mode===1){
+  for(let i=0;i<57;i++){
+   let k=i%3,x=.08+.83*((i*43)%59)/59,y=.12+.76*((i*17)%61)/61,z=.1+.2*k+.24*x+.12*y+.045*N(i);
+   items.push([x+y,dot(...project(x,y,z),palettes[palette][k+1],k,7)]);
+  }
+ }else if(mode===2){
+  for(let i=0;i<9;i++){
+   let y=i/8,points=seq(0,1,205).map(x=>project(x,y,.025+.015*C(x*86)+(.41+.49*y)*G(x,.34+.12*y,.035)+.28*G(x,.75,.065)));
+   let col=grad(['#283e7b','#379aa2','#d46127'],y);
+   items.push([y,poly([project(0,y,0),...points,project(1,y,0)],'#fff')+curve(points,col,2.7)]);
+  }
+ }else {
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+   let x=(i+.5)/4,y=(j+.5)/4,h=.19+.067*i+.168*(3-j),w=.069;
+   let up=[[x-w,y-w],[x+w,y-w],[x+w,y+w],[x-w,y+w]].map(([a,b])=>project(a,b,h));
+   let dn=[[x-w,y-w],[x+w,y-w],[x+w,y+w],[x-w,y+w]].map(([a,b])=>project(a,b,0));
+   let co=palettes[palette][j+1];
+   items.push([x+y,poly([up[1],up[2],dn[2],dn[1]],co,'#fff',1)+poly([up[2],up[3],dn[3],dn[2]],grad([co,'#161e32'],.25),'#fff',1)+poly(up,grad([co,'#ffffff'],.27),'#fff',1)]);
+  }
+ }
+ v+=items.sort((a,b)=>a[0]-b[0]).map(t=>t[1]).join('');
+ v+=segment(project(0,1,0),project(0,1,1))+segment(project(1,1,0),project(1,0,0))+segment(project(1,1,0),project(0,1,0));
+ for(let i=0;i<=4;i++){
+  let r=i/4,[x,y]=project(r,1,0),[a,b]=project(1,r,0),[m,n]=project(0,1,r);
+  v+=tx(x-9,y+26,(xmax-xmin)*r+xmin,18)+tx(a+19,b+18,(ymax-ymin)*r+ymin,18)+tx(m-12,n+6,+((r*zmax).toFixed(3)),18,0,'end');
+ }
+ v+=tx(399,595,xlab,20,1,'middle',ink,16.8)+tx(846,598,ylab,20,1,'middle',ink,-17.1)+tx(120,337,zlab,22,1,'middle',ink,-90);
+ if(mode===1){['A','B','C'].forEach((n,i)=>v+=dot(1033,235+i*47,palettes[palette][i+1],i,7)+tx(1060,242+i*47,n,22,1,'start'))}
+ if([0,4,5].includes(mode)){
+  const ramp=['#224582','#2789A6','#76c2bf','#f4de98','#e5793b','#9c2739'];
+  for(let i=0;i<120;i++)v+=box(1035,233+2*i,21,2.4,grad(ramp,1-i/119));
+  for(let j=0;j<=4;j++)v+=tx(1069,480-60*j,zmax*j/4,19,0,'start');
+  v+=tx(1045,209,zlab.match(/\((.*)\)/)[1],21,1);
+ }else if(mode===2)v+=tx(982,327,'20 → 100 °C',23,1,'start',accent());
+ return v;
+}
+[
+ ['温度、时间与拉伸强度','三维响应面','两个变量如何共同影响强度？','曲面采用连续函数模拟。颜色和高度共同表示强度。','强度峰位于中高温和中等时长的组合区域。'],
+ ['强度、韧性与恢复率','三维散点','不同样品的三项性能如何分布？','点形和颜色区分三组样品。三轴使用独立单位。','在相近的强度和韧性下，C 组的恢复率更高。'],
+ ['变温衍射谱','三维瀑布图','温度升高后，衍射峰如何移动？','沿温度轴排列九条谱线，使用相同强度标度。','温度升高时，主峰移向更大的衍射角。'],
+ ['温度、速度与拉伸模量','分组柱图','两个测试条件如何改变模量？','柱高表示模量。横轴为四档拉伸速度，纵深为四档温度。','同一温度下，模量随拉伸速度增加而升高。'],
+ ['表面划痕形貌','三维形貌','表面凹槽沿什么位置延伸？','由周期起伏与局部凹槽叠加生成，高度色标以纳米表示。','沟槽在表面中部沿 y 方向延伸。'],
+ ['接触压力分布','三维场图','高压力区如何分布？','由两个解析峰生成，展示通用场图的色标与坐标标注。','两个高压区分布在对角线附近。']
+].forEach((row,i)=>layout('X0'+(i+1),...row,()=>plot3d(i)));
+// Timelines, weekly reports and tables use only invented specimen labels.
+function table(x,y,w,h,rows,options={}){
+ const n=rows[0].length,weights=options.ratios||R(n,()=>1/n),dy=h/rows.length;
+ let text='',out=ln(x,y,x+w,y,ink,2.6)+ln(x,y+dy,x+w,y+dy,ink,1.6)+ln(x,y+h,x+w,y+h,ink,2.6);
+ rows.forEach((row,i)=>{
+  let left=x;
+  row.forEach((cell,j)=>{
+   let width=weights[j]*w,hi=options.focus===i,fs=Math.min(options.size||25,(width-14)/widthText(cell,1));
+   text+=titleText(left+width/2,y+dy*(i+.5)+fs*.35,cell,fs,'middle',hi?accent():ink,i===0||hi);left+=width;
+  });
+ });
+ return out+text;
+}
+function stages(a,columns=false){
+ let n=a.length,dx=1130/n,v='';
+ for(let i=0;i<n;i++){
+  let x=74+dx*i, [head,label,line]=a[i];
+  v+=titleText(x,252,head,27,'start',accent());
+  v+=ln(x,306,x+dx-(i===n-1?12:0),306,i===n-1?lineColor:accent(),4);
+  v+=dot(x,306,accent(),0,11)+titleText(x,380,label,32,'start')+titleText(x,443,line,23,'start',grey,0);
+  if(columns&&i<n-1)v+=ln(x+dx-44,290,x+dx-28,306,accent(),4)+ln(x+dx-44,322,x+dx-28,306,accent(),4);
+ }
+ return v;
+}
+layout('Y01','薄膜筛选历程','研究经历','样品如何从初筛走到复验？','按阶段记录样品数和保留条件。每步只写一次主要动作。','12 组样品中有 2 组进入复验。',()=>stages([['第 1 周','制备薄膜','12 组样品'],['第 2 周','筛查外观','保留 8 组'],['第 3 周','对比强度','保留 4 组'],['第 4 周','交叉复验','保留 2 组']]));
+layout('Y02','候选样品复验路线','研究路线','如何确认两组候选样品的差异？','按试样、测试、复核、结论依次推进。','优先复核批次差异，再决定是否扩大试验。',()=>stages([['01','独立制样','每组制备 3 批'],['02','统一调湿','记录厚度与温度'],['03','重复拉伸','比较批次均值'],['04','复核差异','核查异常断点']],true));
+layout('Y03','样品制备与测试排期','甘特图','哪些任务可以并行？','按周排期。条形的起点和终点分别对应开始周和结束周。','第 4 周同时开展力学和热学测试。',()=>{
+ let a='',labels=['样品制备','厚度与外观','拉伸测试','热分析','复验与归档'],bars=[[0,2],[1,2],[2,2],[3,2],[4,2]];
+ for(let i=0;i<6;i++)a+=titleText(380+i*150,168,'第 '+(i+1)+' 周',23);
+ for(let i=0;i<7;i++)a+=ln(305+i*150,197,305+i*150,591,lineColor,1.2);
+ for(let i=0;i<5;i++){
+  let y=197+i*79;
+  a+=titleText(70,y+49,labels[i],26,'start')+box(310+150*bars[i][0],y+22,bars[i][1]*150-10,35,i===3?alt():accent());
+ }
+ return a+ln(68,197,1205,197,ink,2)+ln(68,592,1205,592,ink,2);
+});
+layout('Y04','下周复验计划','时间轴','每个节点需要交付什么？','每个节点保留行动和交付物，日期按工作日顺序排列。','',()=>stages([['周一','确认样品','样品清单'],['周二至周三','复测拉伸','重复测试曲线'],['周四','复核差异','异常记录'],['周五','汇总结果','复验对照表']]));
+layout('Y05','下周测试安排','任务表','下一步需要核对哪些条件？','按日期排列，明确测试条件和交付物。','',()=>table(70,155,1140,420,[['日期','工作内容','核对项目','交付物'],['周一','裁切试片','厚度、方向','样品清单'],['周二','拉伸测试','速率、标距','应力应变曲线'],['周三','热分析','升温程序','热分析曲线'],['周四至周五','复测与汇总','异常值、批次','对照表']],{ratios:[.18,.26,.28,.28]}));
+const demoRows=[['试样','强度 (MPa)','伸长率 (%)','韧性 (MJ/m³)'],['A','18','240','23'],['B','24','240','31'],['C','27','180','26'],['D','21','290','36']];
+layout('Z01','拉伸性能汇总','单表','哪一项性能决定样品排序？','保留统一单位与有效位数，突出最高强度所在行。','C 组拉伸强度最高，D 组断裂伸长率最大。',()=>table(78,163,1124,406,demoRows,{focus:3,ratios:[.15,.25,.28,.32]}));
+layout('Z02','调湿前后性能对比','左右双表','调湿前后，强度和伸长率如何变化？','同一批样品在两表中采用相同的行序。','四组样品调湿后均出现强度降低和伸长率增加。',()=>['调湿前','调湿后'].map((t,i)=>{
+ let x=59+i*608;
+ return titleText(x+277,166,t,28,'middle',accent())+table(x,208,555,370,[['试样','强度 (MPa)','伸长率 (%)'],...demoRows.slice(1).map(([k,s,e])=>[k,+s-2*i,+e+20*i])],{ratios:[.22,.38,.40],size:23})
+}).join(''));
+layout('Z03','样品分项排名','三表并列','三项指标排序是否一致？','各列按本项指标降序排列，首行突出最高值。','C 组强度最高，D 组的伸长率和韧性均居首位。',()=>['拉伸强度','断裂伸长率','拉伸韧性'].map((n,i)=>{
+ let x=60+399*i;
+ return titleText(x+180,168,n,28)+table(x,210,359,365,[['试样',['MPa','%','MJ/m³'][i]],...demoRows.slice(1).sort((a,b)=>+b[i+1]-a[i+1]).map(r=>[r[0],r[i+1]])],{focus:1});
+}).join(''));
+layout('Z04','拉伸峰值对比','图表组合','哪些数值有必要在表中列出？','表格列出与曲线一致的峰值，并保留三次模拟测试范围。','B 组平均峰值应力比 A 组高 6 MPa。',u=>place(CH.A01a,u,42,130,636,465)+titleText(960,200,'峰值应力  (MPa)',26)+table(722,243,485,246,[['试样','均值','范围'],['A',18,'17–19'],['B',24,'23–25']],{focus:2,size:24}));
+const citation=(x,y,tag,num)=>titleText(x,y,'['+tag+']  作者占位',22,'start')+tx(x+151,y,'期刊名',22,0,'start',grey,0,chi)+titleText(x+239,y,'年份，卷（期），页码，图 '+num,21,'start',grey,0);
+layout('Z05','热分解表征','单篇引文','同一来源的两幅图怎样标注？','作者、刊名、年份、卷期、页码和图号均为格式占位。示意图由公式生成。','',u=>plate(u,['C02a','C02b'],[[56,121,555,416],[670,121,555,416]])+ln(58,557,1222,557,lineColor)+citation(60,605,'1','a–b'));
+layout('Z06','薄膜性能对比','双篇引文','两幅图如何与不同出处一一对应？','每图正下方独立放置引文格式占位，不填写虚构作者或 DOI。','',u=>plate(u,['S01a','S05b'],[[56,121,555,416],[670,121,555,416]])+ln(58,557,1222,557,lineColor)+citation(60,605,'1','a')+citation(663,605,'2','b'));
+layout('Z07','本周拉伸测试小结','单课题周报','本周有哪些结论，哪些问题仍待复核？','本页只汇报一项任务。以测试结果说明下周为何需要复测。','',u=>{
+ let v=place(CH.A01a,u,45,127,652,473);
+ [['本周完成','完成两组样品的重复拉伸。'],['主要结果','B 组峰值应力高出 6 MPa。'],['下周复验','更换批次，复核强度差异。']].forEach(([k,t],i)=>{let y=197+143*i;v+=titleText(763,y,k,26,'start',accent())+titleText(763,y+51,t,26,'start',ink,0)});
+ return v;
+});
+layout('Z08','本周进展与下周计划','多任务周报','多个任务如何并行推进？','一行一项任务，把观察结果与下一步分开。','',()=>table(58,165,1164,390,[['任务','本周完成','观察结果','下周计划'],['拉伸','两组样品复测','B 组强度较高','增加独立批次'],['热分析','三组热重测试','C 组残余质量较高','复核热史'],['薄膜','厚度与雾度测试','两项高值区接近','增加测点']],{ratios:[.16,.26,.32,.26],size:24}));
+const allPages=[...pairs,...layoutList],pageMap=by(allPages);
+
+// ui.js
+const $=i=>document.getElementById(i),ic=s=>'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+({save:'M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1Z',next:'M9 5l7 7-7 7',prev:'M15 5l-7 7 7 7',arrow:'M4 12h16m-7-7 7 7-7 7',close:'M5 5l14 14M5 19L19 5',down:'M12 3v12M6 9l6 6 6-6M3 16v5h18v-5',grid:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',expand:'M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6',back:'M4 12h16M11 5l-7 7 7 7'}[s])+'"/></svg>';
+const reorder=(a,ids)=>[...ids.map(k=>by(a)[k]),...a.filter(p=>!ids.includes(p.id))];
+const btn=(cmd,title,cls='',opts='')=>'<button class="'+cls+'" onclick="'+cmd+'" '+opts+'>'+title+'</button>',arg=v=>"'"+v+"'";
+function dots(){return '<div class="dots"><span>'+palettes[palette][0]+'</span>'+palettes.map(([n,c,l],i)=>btn('recolor('+i+')','<i style="background:'+c+'"></i><i style="background:'+l+'"></i>',i===palette?'on':'','title="'+n+'" aria-label="'+n+'"')).join('')+'</div>'}
+function flash(s){clearTimeout(toastTimer);$('toast').textContent=s;$('toast').className='toast visible';toastTimer=setTimeout(()=>{const t=$('toast');if(t)t.className='toast'},2400)}
+function qnorm(s){return String(s).toLowerCase().normalize('NFKC').replace(/[‐–—−.\-_/ 　·,，、()（）]/g,'').replace(/粘/g,'黏').replace(/ζ/g,'zeta').replace(/’/g,'′')}
+const starter=['A01','X01','L03','Y03','F01','E01','W06','Z03','W04','X03','Z05','Y02','C02','B01','S02','G02','Q03','N01','D01','O01'];
+const allSamples=reorder(allPages,starter);
+const lists={
+ '机械性能':['A01','A02','A03','B01','B02','B03','B04','D01','W07'],
+ '热分析与流变':['C01','C02','D01','E01','E02','E03','W03','W05'],
+ '薄膜与界面':['I01','I02','H03','S01','S02','S03','S04','S05','X05'],
+ '表面电性':['L01','L02','L03','L04','L05','M01','M02','N01','N02'],
+ '配方与模型':['A02','Q01','Q02','Q03','Q04','X01','X02','Z03'],
+ '测试排期与周报':['Y01','Y02','Y03','Y04','Y05','Z07','Z08']
+};
+let tab='samples',catId='',items=[],limit=12,toastTimer,activeBtn,opened='',sel='',showFoot=true,book=[],queryTimer;
+const storeKey='group-meeting.synthetic.ids.v1',single=()=>tab==='charts';
+function knownIds(values){
+ return Array.isArray(values)?[...new Set(values.filter(v=>typeof v==='string'&&Object.hasOwn(pageMap,v)))]:[];
+}
+try{book=knownIds(JSON.parse(localStorage.getItem(storeKey)||'[]'))}catch{}
+function remember(){try{localStorage.setItem(storeKey,JSON.stringify(book))}catch{}}
+function nav(){
+ $('tabs').innerHTML=[['samples','组会样页',allPages.length],['charts','表征单图',charts.length],['picked','已选样页',book.length]].map(([k,n,c])=>btn('setTab('+arg(k)+')',n+' <span class="count">'+c+'</span>',tab===k?'on':'')).join('');
+}
+function home(){setTab('samples')}
+function setTab(k){tab=k;setCat('')}
+function setCat(id){catId=id;$('q').value='';limit=12;build(true)}
+function recolor(i){palette=i;refreshStyle()}
+function refreshStyle(){build(false);if($('modal').open)showDetail()}
+function label(p){return p.label||CAT[p.cat].label}
+function normPage(ob){return ob.pid?pageMap[ob.pid]:ob}
+function lookup(id){return CH[id]||pageMap[id]}
+function inBook(id){return book.includes(id)}
+function mark(id){
+ return btn('togglePage('+arg(id)+')',ic('save')+(inBook(id)?(tab==='picked'?'移除':'已加入'):'加入样页'),'put '+(inBook(id)?'on':''),'data-save="'+id+'" aria-pressed="'+inBook(id)+'"');
+}
+function togglePage(id){
+ if(inBook(id))book=book.filter(k=>k!==id);else if(Object.hasOwn(pageMap,id))book.push(id);
+ remember();nav();
+ document.querySelectorAll('[data-save="'+id+'"]').forEach(n=>n.outerHTML=mark(id));
+ if(tab==='picked'){
+   build(false);
+   if($('modal').open){if(!items.length){$('modal').close();return}openDetail(items[0].id)}
+ }
+ if(!$('modal').open)flash((inBook(id)?'已加入':'已移除')+'，共 '+book.length+' 页');
+}
+function move(id,d){let i=book.indexOf(id);if(i<0||!book[i+d])return;[book[i],book[i+d]]=[book[i+d],book[i]];remember();build(false)}
+function pool(){
+ if(tab==='picked')return book.map(k=>pageMap[k]);
+ if(lists[catId])return lists[catId].map(k=>pageMap[k]);
+ let a=single()?charts:allSamples;
+ if(!catId)return a;
+ if(catId==='*')return pairs;
+ return a.filter(o=>o.cat===catId);
+}
+function matches(v,q,wide=false){
+ let p=normPage(v),a=v.pid?[v]:p.items.map(i=>CH[i]);
+ let line=qnorm([p.title,p.id,p.label,p.note,p.insight,p.rule,...a.flatMap(z=>[z.name,z.id,z.x,z.y,z.z,...z.labs]),wide?CAT[p.cat]?.label:'',wide?CAT[p.cat]?.tags:'',wide?groups[p.cat]:''].join(' '));
+ return q.every(k=>line.includes(k));
+}
+function opts(){
+ if(tab==='picked')return [];
+ let a=[['',single()?'全部单图':'全部样页',single()?charts.length:allPages.length]];
+ if(!single())a.push(['*','双图表征',pairs.length],...Object.entries(groups).map(([k,n])=>[k,n,layoutList.filter(x=>x.cat===k).length]));
+ return a.concat(cats.map(x=>[x.id,x.label,(single()?charts:pairs).filter(y=>y.cat===x.id).length]));
+}
+const orderButtons=id=>'<span class="arrows">'+btn('move('+arg(id)+',-1)','↑','','aria-label="前移" '+(id===book[0]?'disabled':''))+btn('move('+arg(id)+',1)','↓','','aria-label="后移" '+(id===book.at(-1)?'disabled':''))+'</span>';
+function tile(v){
+ let p=normPage(v),id=v.id,solo=!!v.pid,action='openDetail('+arg(id)+')';
+ let head='<div class="tileTop"><span class="kicker">'+xml(label(p))+'</span><i></i><span class="caseid">'+id+'</span>'+(tab==='picked'?orderButtons(id):'<span class="push"></span>')+'</div>';
+ let picture=solo?'<h2>'+xml(v.name)+'</h2><div class="pic">'+chart(v,'list',true)+'</div>':'<div class="slideArt">'+sampleSvg(p,showFoot,'list')+'</div>';
+ return '<article class="tile">'+head+btn(action,picture,'open','aria-label="查看'+xml(v.name||v.title)+'"')+'<div class="tileFoot">'+mark(p.id)+btn(action,(solo?'查看单图':'查看样页')+ic('arrow'),'openPart')+'</div></article>';
+}
+function updateLimit(from=0){
+ $('tiles').insertAdjacentHTML('beforeend',items.slice(from,limit).map(tile).join(''));
+ $('more').innerHTML=items.length>limit?btn('more()','再看 '+Math.min(items.length-limit,12)+' 项','btn')+'<p class="hint">'+limit+' / '+items.length+'</p>':'';
+}
+function more(){let start=limit;limit+=12;updateLimit(start)}
+function build(top=false){
+ nav();
+ const selected=tab==='picked',a=opts(),u=pool(),keys=$('q').value.trim().split(/\s+/).map(qnorm).filter(Boolean);
+ items=keys.length?[...u.filter(x=>matches(x,keys)),...u.filter(x=>!matches(x,keys)&&matches(x,keys,true))]:u;
+ const nm=selected?'已选样页':lists[catId]?catId:a.find(z=>z[0]===catId)?.[1]||'全部样页';
+ const title=selected?nm:catId?nm:single()?'材料表征单图':'科研组会样页';
+ const sub=selected?'按加入顺序排列。导出包含全部已选页。':(keys.length||catId)?'共 '+items.length+' 项，全部使用模拟示例。':single()?'20 类表征与分析，支持导出模拟数据和矢量图。':'<strong>100 组表征配图</strong>，另有 27 张版式示例。全部图形由程序生成。';
+ $('side').innerHTML=selected?'<h3>导出顺序</h3>'+book.map((k,j)=>btn('openDetail('+arg(k)+')','<span class="code">'+(j+1)+'</span>'+xml(pageMap[k].title))).join('')+'<div class="sidehr"></div><small>本机只记录样页编号。样例包内含提纲和配图，可接入组会生成器。</small>':'<h3>选择分类</h3>'+a.map(([id,n,count],i)=>(i===(single()?1:6)?'<div class="sidehr"></div>':'')+btn('setCat('+arg(id)+')',(i===0?ic('grid'):'<span class="code">'+(id==='*'?'':id)+'</span>')+n+'<span class="count">'+count+'</span>',id===catId?'on':'')).join('');
+ const mobile='<select class="listPick mobile" aria-label="选择分类" onchange="setCat(this.value)">'+a.map(([id,n,c])=>'<option value="'+id+'" '+(catId===id?'selected':'')+'>'+n+'　'+c+'</option>').join('')+'</select>';
+ const tracks='<select class="listPick tracks" aria-label="按用途选页" onchange="setCat(this.value)"><option value="">按用途选页</option>'+Object.keys(lists).map(n=>'<option '+(catId===n?'selected':'')+'>'+n+'</option>').join('')+'</select>';
+ const tool=selected&&book.length?btn('downloadPack(book)',ic('down')+'导出 '+book.length+' 页样例包','btn primary pack'):items.length?btn('openDetail('+arg(items[0].id)+')',ic('expand')+'逐页预览','btn'):'';
+ const cond=single()?'':check('页底结论','showFoot');
+ $('content').innerHTML='<div class="head"><div><h1>'+xml(title)+'</h1><p>'+sub+'</p></div><div class="flex topTools">'+tool+'</div></div><div class="tools">'+(selected?'':mobile)+(tab==='samples'?tracks:'')+cond+dots()+'</div><div id="tiles" class="gallery '+(single()?'single':'')+'"></div><div id="more" class="more"></div><footer class="footnote">16∶9 组会样页。示例中的曲线、数值和结论只用于演示排版。所有图形均在本机绘制。</footer>';
+ if(!items.length)$('tiles').innerHTML='<div class="empty"><h3>'+(selected&&!keys.length?'还没有选择样页':'没有匹配结果')+'</h3><p>'+(selected?'点击「加入样页」即可组合不同版式。':'可以搜索「流变」「甘特图」「三维」或样页编号。')+'</p>'+btn('home()','查看所有样页','btn')+'</div>';
+ updateLimit();if(top)window.scrollTo(0,0);
+}
+function check(name,varName){
+ return '<label class="check"><input type="checkbox" onchange="'+varName+'=this.checked;refreshStyle()" '+((varName==='classic'?classic:showFoot)?'checked':'')+'>'+name+'</label>';
+}
+function openDetail(id){
+ let v=lookup(id);if(!v)return;
+ opened=id;sel=v.pid?id:'page';
+ if(!$('modal').open){activeBtn=document.activeElement;document.body.classList.add('noscroll');$('modal').showModal()}
+ showDetail();$('modal').scrollTop=0;
+}
+function pick(id){sel=id;showDetail()}
+function step(d){let j=items.findIndex(v=>v.id===opened);if(items[j+d])openDetail(items[j+d].id)}
+function zoom(){
+ let c=$('canvas'),z=c.classList.toggle('big'),s=c.querySelector('svg');
+ s.style.minWidth=z?(sel==='page'?1152:760)+'px':'';s.style.maxHeight=z?'none':'';c.style.overflow='auto';
+}
+function showDetail(){
+ const p=normPage(lookup(opened)),nr=items.findIndex(v=>v.id===opened),on=sel==='page';
+ const jump=(d,tag,n)=>btn('step('+d+')',ic(tag),'tool','aria-label="'+n+'" '+(!items[nr+d]?'disabled':''));
+ const bar='<div class="dhead"><h2>'+xml(on?p.title:CH[sel].name)+'</h2><span class="caseid">'+(nr>=0?(nr+1)+' / '+items.length:'')+'</span>'+jump(-1,'prev','上一页')+jump(1,'next','下一页')+btn("document.getElementById('modal').close()",ic('close'),'tool','aria-label="关闭"')+'</div>';
+ const tabs=p.items.length?'<div class="seg">'+['page',...p.items].map((v,i)=>btn('pick('+arg(v)+')',['组会页','图 a','图 b'][i],sel===v?'on':'')).join('')+'</div>':'<span class="pill">'+label(p)+'</span>';
+ const graphic=on?sampleSvg(p,showFoot,'look'):chart(CH[sel],'look',true);
+ const action=ext=>btn('downloadArt('+arg(ext)+')',ic('down')+ext.toUpperCase(),'btn');
+ const out=action('png')+action('svg')+(p.items.length?action('csv'):'')+btn('downloadPack(['+arg(p.id)+'])',ic('down')+'导出样例包','btn primary pack');
+ const tools='<div class="actions">'+tabs+(on&&p.insight?check('页底结论','showFoot'):'')+btn('zoom()',ic('expand'),'tool ml','aria-label="放大图形"')+'</div>';
+ let text='<h4>'+p.id+'　'+xml(label(p))+'</h4><h3>'+xml(p.note)+'</h3><p>'+xml(p.rule)+'</p>';
+ if(p.items.length)text+='<h4>配图与坐标</h4>'+p.items.map((key,j)=>{let c=CH[key];return btn('pick('+arg(key)+')','ab'[j]+'　'+xml(c.name)+'<small>'+xml(c.x)+'　·　'+xml(c.y)+'</small>','refrow')}).join('');
+ text+='<div class="line"></div>'+mark(p.id)+'<div class="frameMeta">样例包包含本页提纲和配图。加入多页后，可在「已选样页」中调整顺序并一并导出。</div>';
+ $('modal').innerHTML=bar+'<div class="detail"><section class="look">'+tools+'<div class="canvas" id="canvas">'+graphic+'</div><div class="cols">'+dots()+check('衬线体坐标','classic')+'</div><div class="act2">'+out+'</div><div class="status" id="exportStatus">仅含模拟示例。'+(p.items.length?'CSV 包含当前视图的模拟数值。':'')+'</div></section><aside class="aside">'+text+'</aside></div>';
+}
+$('modal').addEventListener('close',()=>{if($('modal').open)return;document.body.classList.remove('noscroll');$('modal').innerHTML='';activeBtn?.focus({preventScroll:true})});
+$('modal').addEventListener('click',e=>{if(e.target!==$('modal'))return;const r=$('modal').getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)$('modal').close()});
+$('q').addEventListener('input',()=>{clearTimeout(queryTimer);queryTimer=setTimeout(()=>{limit=12;build(true)},135)});
+document.addEventListener('keydown',e=>{if(!$('modal').open||/SELECT|INPUT/.test(e.target.tagName))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+
+// export.js
+// Export exact sample IDs. Never serialize the DOM, storage or a loaded document.
+function saveLocal(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function rawSVG(s){return new Blob([s],{type:'image/svg+xml;charset=utf-8'})}
+async function png(svgText,w,h){
+ const im=new Image(),url=URL.createObjectURL(rawSVG(svgText));
+ try{
+  im.src=url;await im.decode();const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+  const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,w,h);ctx.drawImage(im,0,0,w,h);
+  const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));canvas.width=canvas.height=1;
+  if(!blob)throw Error('PNG');return blob;
+ }finally{URL.revokeObjectURL(url)}
+}
+function csvFor(ids){
+ const columns=['编号','图名','性质','系列','横轴','x','纵轴','y','色标','z'];
+ const lines=ids.flatMap(id=>{
+  const c=CH[id];return c.ds.flatMap((s,i)=>s.map(([x,y,z])=>[id,c.name,'模拟数据',c.labs[i]||'1',c.x,c.cats?c.cats[x]:+x.toPrecision(10),c.y,+y.toPrecision(10),c.z||'',z===undefined?'':+z.toPrecision(10)]));
+ });
+ return '\uFEFF'+[columns,...lines].map(row=>row.map(x=>typeof x==='number'?x:'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
+}
+function state(msg){
+ if($('modal').open&&$('exportStatus'))$('exportStatus').textContent=msg;else flash(msg);
+}
+async function downloadArt(ext){
+ const p=normPage(lookup(opened)),page=sel==='page',id=page?p.id:sel;
+ const name=(id+'_'+(page?p.title:CH[sel].name)).replace(/[\\/:*?"<>|]/g,'_')+'_模拟.'+ext;
+ try{
+  if(ext==='csv')return saveLocal(new Blob([csvFor(page?p.items:[sel])],{type:'text/csv;charset=utf-8'}),name);
+  let s=page?sampleSvg(p,showFoot,'save'):chart(CH[sel],'save',true);
+  saveLocal(ext==='svg'?rawSVG(s):await png(s,page?2560:1860,page?1440:1410),name);
+ }catch{state('导出遇到问题，请在本地浏览器打开后重试。')}
+}
+// Stored ZIP records. PNGs are already compressed. Use UTF-8 and a fixed timestamp.
+const byteText=v=>new TextEncoder().encode(v);
+const le16=v=>new Uint8Array([v,v>>>8]);
+const le32=v=>new Uint8Array([v,v>>>8,v>>>16,v>>>24]);
+const crctable=R(256,v=>{for(let i=0;i<8;i++)v=v&1?(v>>>1)^0xedb88320:v>>>1;return v>>>0});
+function crc32(bytes){let c=0xffffffff;for(let v of bytes)c=(c>>>8)^crctable[(c^v)&255];return (c^0xffffffff)>>>0}
+function zip(files){
+ const chunks=[],records=[];let offset=0,len=0;
+ for(let [path,bytes] of files){
+  const name=byteText(path),size=bytes.length;
+  const fields=[le16(20),le16(2048),le16(0),le16(0),le16(33),le32(crc32(bytes)),le32(size),le32(size),le16(name.length),le16(0)];
+  chunks.push(le32(0x04034b50),...fields,name,bytes);
+  records.push(le32(0x02014b50),le16(20),...fields,le16(0),le16(0),le16(0),le32(0),le32(offset),name);
+  offset+=30+name.length+size;len+=46+name.length;
+ }
+ return new Blob([...chunks,...records,le32(0x06054b50),le32(0),le16(files.length),le16(files.length),le32(len),le32(offset),le16(0)],{type:'application/zip'});
+}
+let busy=false;
+async function makeBundle(ids,tick=()=>{}){
+ const pages=knownIds(ids).map(i=>pageMap[i]);
+ if(!pages.length)throw Error('Empty selection');
+ const files=[],brief={meta:{title:'组会样页 · 模拟示例',sample_format:'synthetic-v1'},sections:[]};
+ const options={palette,classic,showFoot};
+ for(const [i,p] of pages.entries()){
+  tick(i+1,pages.length);
+  let bodySvg;
+  // Freeze styling for this export even if the user changes tabs or palettes.
+  const prev=[palette,classic];[palette,classic]=[options.palette,options.classic];
+  try{
+   bodySvg=svg(1280,520,'<g transform="translate(0 -100)">'+body(p,'fig'+p.id)+'</g>','模拟示例 '+p.id);
+  }finally{[palette,classic]=prev}
+  const image='figures/'+p.id+'-sim.png';
+  const bitmap=await png(bodySvg,2560,1040);
+  files.push([image,new Uint8Array(await bitmap.arrayBuffer())]);
+  const insight=options.showFoot?p.insight:'';
+  brief.sections.push({sample_label:'模拟示例',type:'figure',heading:p.title,image,caption:'模拟示例',sample_id:p.id,
+    sample_panels:p.items.length===2?2:1,sample_accent:palettes[options.palette][1],takeaways:insight?[insight]:[]});
+ }
+ // JSON is a subset of YAML and also readable with the standard library.
+ files.unshift(['brief.yaml',byteText(JSON.stringify(brief,null,2)+'\n')]);
+ return zip(files);
+}
+async function downloadPack(ids){
+ if(busy){state('正在制作样例包，请稍等。');return}
+ busy=true;
+ try{
+  const zipFile=await makeBundle(ids,(n,m)=>state('正在绘制第 '+n+' / '+m+' 页'));
+  saveLocal(zipFile,'meeting-samples-'+ids.length+'.zip');state('可将 ZIP 直接交给样页目录的 render.py。');
+ }catch(e){console.error('Sample export failed',e.name);state('导出未完成，请在本地浏览器重试或减少一次导出的页数。')}
+ finally{busy=false}
+}
+build();
+
+</script>
+</body></html>
