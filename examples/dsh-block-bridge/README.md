@@ -4,7 +4,9 @@
 
 ## 获取文件
 
-本示例随 `v0.1.4` 提供。可[下载 v0.1.4 源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.4.zip)、[下载 DSH 示例包](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.4/group-meeting-ppt-dsh-demos-v0.1.4.zip)，或按下表单独获取文件。
+使用当前分支时，在工作台首页的「试用模拟初稿」直接点「积木桥承重对比」即可打开。
+
+本示例也随 `v0.1.4` 提供。可[下载 v0.1.4 源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.4.zip)、[下载 DSH 示例包](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.4/group-meeting-ppt-dsh-demos-v0.1.4.zip)，或按下表单独获取文件。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -24,8 +26,8 @@
 
 在 DSH 中设置可用的默认模型，并按[模板配置](../../plugins/dsh-workbench/README.md#本机安装)将模板指向 `group-meeting.pptx`。在工作台导入 `materials` 文件夹，回查记录中 320 g 和 480 g 所在的第 3 段。接着启动 AI 梳理、确认要点、逐页选版并生成初稿。在线模型会收到用于梳理的文字与来源索引。
 
-## 界面预览
+## 旧版选版效果
 
-![DSH 工作台左侧列出已确认的要点，右侧预览第 4 页，积木桥承重对比图位于说明上方](dsh-preview.png)
+![v0.1.4 工作台左侧列出已确认的要点，右侧预览第 4 页，积木桥承重对比图位于说明上方](dsh-preview.png)
 
 模板和演示材料为本项目制作，可按[仓库 MIT 许可](../../LICENSE)使用。初稿由 DSH 工作台使用这些材料和预设的离线梳理结果生成。

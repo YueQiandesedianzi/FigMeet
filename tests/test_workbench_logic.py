@@ -19,6 +19,10 @@ class DisplayLabelsTests(unittest.TestCase):
         paths = [r"C:\a\same.yaml", r"D:\b\same.yaml"]
         self.assertEqual(wl.display_labels(paths), ["same.yaml（a）", "same.yaml（b）"])
 
+    def test_mixed_path_labels_distinguish_folders(self):
+        paths = [r"C:\sets\alpha\one.yaml", "/sets/beta/one.yaml", r"\\server\share\gamma\two.yaml"]
+        self.assertEqual(wl.display_labels(paths), ["one.yaml（alpha）", "one.yaml（beta）", "two.yaml"])
+
     def test_empty_input(self):
         self.assertEqual(wl.display_labels([]), [])
 

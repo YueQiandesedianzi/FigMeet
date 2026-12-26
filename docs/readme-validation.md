@@ -1,4 +1,6 @@
-# README 改造验收
+# v0.1.4 README 验收记录
+
+> 此文保留旧版验收结果。旧首页的封面、架构图和对照截图可在对应的历史提交查看。当前功能与安装入口见[项目首页](../README.md)。
 
 基线为 `main` 提交 `63a042242cedc6a17e9330b2c150e489d84344fe`。中文 README 的输入 blob 为 `5ce930ddb83b4b552f38824276652a93538a1e9e`，正式版本为 [v0.1.4](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4)。交付范围为双语 README、公开示例演示、社交预览候选和本文档。
 
@@ -19,7 +21,7 @@
 
 | 中文桌面首屏 | 英文手机首屏 |
 | --- | --- |
-| [查看截图](assets/readme-validation-zh.png) | [查看截图](assets/readme-validation-en.png) |
+| [查看截图](https://github.com/YueQiandesedianzi/Group-meeting-ppt/blob/2d9cc9c730f2d7d41eb200c38b5b96315de2d611/docs/assets/readme-validation-zh.png) | [查看截图](https://github.com/YueQiandesedianzi/Group-meeting-ppt/blob/2d9cc9c730f2d7d41eb200c38b5b96315de2d611/docs/assets/readme-validation-en.png) |
 
 ## 本地链接与公开下载
 
@@ -56,16 +58,16 @@
 
 | 文件 | 字节 | 来源和用途 |
 | --- | ---: | --- |
-| [assets/readme/hero.svg](../assets/readme/hero.svg) | 1,135 | 原有绿色 Banner，在可检索 H1 下方复用 |
-| [assets/readme/dsh-demo-cover.png](../assets/readme/dsh-demo-cover.png) | 129,975 | 原 34 秒演示的工作台封面，与短动图分开折叠 |
+| [assets/readme/hero.svg](https://github.com/YueQiandesedianzi/Group-meeting-ppt/blob/2d9cc9c730f2d7d41eb200c38b5b96315de2d611/assets/readme/hero.svg) | 1,135 | 原有绿色 Banner，在可检索 H1 下方复用 |
+| [assets/readme/dsh-demo-cover.png](https://github.com/YueQiandesedianzi/Group-meeting-ppt/blob/2d9cc9c730f2d7d41eb200c38b5b96315de2d611/assets/readme/dsh-demo-cover.png) | 129,975 | 原 34 秒演示的工作台封面，与短动图分开折叠 |
 | [assets/readme/evidence-demo.gif](../assets/readme/evidence-demo.gif) | 2,949,908 | 19.94 秒短演示，真实录屏和同一导出稿件的第 4 页及备注 |
-| [assets/readme/architecture.zh.svg](../assets/readme/architecture.zh.svg) | 4,444 | 中文架构图，区分 DSH 和独立生成器 |
-| [assets/readme/architecture.en.svg](../assets/readme/architecture.en.svg) | 4,435 | 英文架构图，区分 DSH 和独立生成器 |
+| [assets/readme/architecture.zh.svg](https://github.com/YueQiandesedianzi/Group-meeting-ppt/blob/2d9cc9c730f2d7d41eb200c38b5b96315de2d611/assets/readme/architecture.zh.svg) | 4,444 | 中文架构图，区分 DSH 和独立生成器 |
+| [assets/readme/architecture.en.svg](https://github.com/YueQiandesedianzi/Group-meeting-ppt/blob/2d9cc9c730f2d7d41eb200c38b5b96315de2d611/assets/readme/architecture.en.svg) | 4,435 | 英文架构图，区分 DSH 和独立生成器 |
 | [examples/dsh-block-bridge/dsh-preview.png](../examples/dsh-block-bridge/dsh-preview.png) | 131,176 | 虚构积木桥的实际 DSH 界面 |
 | [examples/dsh-materials-report/overview.png](../examples/dsh-materials-report/overview.png) | 227,067 | 已发布合成拉伸报告的四页渲染总览 |
 | [assets/readme/social-preview.png](../assets/readme/social-preview.png) | 99,365 | 1280 × 640 社交预览候选，同一模拟拉伸报告的证据卡和第 2 页 |
-| [docs/assets/readme-validation-zh.png](assets/readme-validation-zh.png) | 141,477 | GitHub 中文首屏，1440 px 视口，浅色 |
-| [docs/assets/readme-validation-en.png](assets/readme-validation-en.png) | 61,222 | GitHub 英文首屏，390 px 视口，深色 |
+| [docs/assets/readme-validation-zh.png](https://github.com/YueQiandesedianzi/Group-meeting-ppt/blob/2d9cc9c730f2d7d41eb200c38b5b96315de2d611/docs/assets/readme-validation-zh.png) | 141,477 | GitHub 中文首屏，1440 px 视口，浅色 |
+| [docs/assets/readme-validation-en.png](https://github.com/YueQiandesedianzi/Group-meeting-ppt/blob/2d9cc9c730f2d7d41eb200c38b5b96315de2d611/docs/assets/readme-validation-en.png) | 61,222 | GitHub 英文首屏，390 px 视口，深色 |
 
 ## 仓库元数据建议
 

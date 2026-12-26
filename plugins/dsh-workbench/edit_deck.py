@@ -126,7 +126,13 @@ def preview_picture(deck, slide, part):
         original.thumbnail((960, 540))
         buffer = BytesIO()
         original.save(buffer, format="PNG")
-    return {"box": shape_box(picture), "src": "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode()}
+    preview = {"box": shape_box(picture), "src": "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode()}
+    # Keep the public gallery's layout in the editor. Do not return arbitrary shape names.
+    meta = picture.find("p:nvPicPr/p:cNvPr", NS)
+    sample = re.fullmatch(r"模拟配图 ([A-TW-Z][0-9]{2})", meta.get("name", "")) if meta is not None else None
+    if sample:
+        preview["sampleId"] = sample[1]
+    return preview
 
 
 def inspect_page(deck, part, slide, shapes, number, preview=True):

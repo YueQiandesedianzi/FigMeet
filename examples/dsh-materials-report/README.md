@@ -10,7 +10,9 @@ Synthetic polymer tensile-testing example with source notes, a plot, and a four-
 
 ## 文件下载
 
-本示例随 `v0.1.4` 提供。可[下载 v0.1.4 源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.4.zip)、[下载 DSH 示例包](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.4/group-meeting-ppt-dsh-demos-v0.1.4.zip)，或按下表单独获取文件。
+使用当前分支时，在工作台首页的「试用模拟初稿」直接点「拉伸实验周报」即可打开。
+
+本示例也随 `v0.1.4` 提供。可[下载 v0.1.4 源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.4.zip)、[下载 DSH 示例包](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.4/group-meeting-ppt-dsh-demos-v0.1.4.zip)，或按下表单独获取文件。
 
 | 文件 | 用途 |
 | --- | --- |

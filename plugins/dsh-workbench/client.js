@@ -21,27 +21,25 @@ window.__ModuleLoader__.load({
 .gm-edit-object:is(button){display:flex;align-items:flex-start}.gm-edit-object:is(button)[data-role=chapter]{justify-content:center}
 .gm-import-form{display:grid;gap:8px}.gm-import-form details div{display:grid;gap:8px;margin-top:8px}.gm-native-table{width:100%;height:100%;border-collapse:collapse;font:inherit}.gm-native-table :is(th,td){border:1px solid #cbd2d9;text-align:center;padding:1px 3px}.gm-native-table th{color:#0000cc;background:#f4f7fa}.gm-bar-preview{display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:.45cqw;height:100%}.gm-bar-groups{display:flex;justify-content:space-around;align-items:stretch;border-bottom:1px solid #aab6bf;background:repeating-linear-gradient(to top,#fff 0,#fff calc(20% - 1px),#e2e8ee calc(20% - 1px),#e2e8ee 20%)}.gm-bar-group{display:flex;align-items:end;justify-content:center;gap:3%;flex:1}.gm-bar{position:relative;width:25%;min-height:1px}.gm-bar-value{position:absolute;bottom:100%;width:100%;text-align:center}.gm-bar-labels,.gm-bar-legend{display:flex;justify-content:space-around;text-align:center;gap:4px}.gm-bar-legend{justify-content:center;gap:1cqw}.gm-bar-key{display:inline-block;width:.85cqw;height:.85cqw;margin-right:.3cqw}
 .gm-diagram-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.gm-diagram-picker{width:min(900px,calc(100vw - 36px));max-height:calc(100vh - 48px);overflow:auto;color:inherit;background:var(--dsw-alias-bg-base,#fff);border:1px solid #bbcfc4;border-radius:10px;box-sizing:border-box;padding:16px;z-index:30}.gm-diagram-picker::backdrop{background:#152b23a0}.gm-diagram-picker-header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}.gm-diagram-picker-header h2{margin:0 auto 0 0}.gm-diagram-picker-header label{display:grid;gap:3px}.gm-source-canvas{display:block;width:100%;height:auto;background:white;border:1px solid #c4d5cb;box-sizing:border-box;touch-action:none;cursor:crosshair}.gm-diagram-picker .gm-actions{margin-top:10px}
-.gm-materials{
-  --gm-ink:#192d25;--gm-muted:#51655b;--gm-line:#dce6df;--gm-green:#14634a;
-  --gm-sheet:#fff;--gm-mint:#edf7f1;
-  box-sizing:border-box;background:#f4f7f5;color:var(--gm-ink);line-height:1.5;
-  padding:clamp(16px,3vw,42px);
+/* The workbench and the offline gallery share a light background and teal controls. */
+.gm-materials {
+  box-sizing:border-box;color:var(--gm-ink);line-height:1.5;--gm-sheet:#fff;
+  --gm-ink:#172639;--gm-muted:#55667a;--gm-line:#dbe3ea;--gm-green:#006a63;--gm-mint:#e3f3ef;
+  background:#f4f6f8;font-family:Inter,"Segoe UI",Arial,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  color-scheme:light;font-size:15px;padding:0 clamp(18px,3.35vw,56px) 30px;
 }
-.gm-materials .gm-head{
-  align-items:center;column-gap:24px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--gm-line);
+.gm-materials .gm-head {
+  background:white;margin:0 clamp(-56px,-3.35vw,-18px) 26px;padding:17px clamp(18px,3.35vw,56px);
+  min-height:72px;box-sizing:border-box;gap:12px 22px;border-bottom:1px solid var(--gm-line);
 }
-.gm-materials .gm-head h1{font-size:clamp(24px,2.6vw,34px);line-height:1.22;letter-spacing:-.025em}
-.gm-materials .gm-head p{margin:5px 0 0;color:var(--gm-muted)}
-.gm-materials .gm-card{background:var(--gm-sheet);border-color:var(--gm-line);border-radius:14px;padding:20px}
+.gm-materials .gm-card{background:var(--gm-sheet);border-color:var(--gm-line);border-radius:12px;padding:20px}
 .gm-materials :is(button,textarea,input,select,summary):focus-visible{outline:2px solid #228564;outline-offset:2px}
 .gm-materials .gm-button{min-height:36px;padding:6px 12px;border-radius:8px;border-color:var(--gm-line);background:var(--gm-sheet)}
 .gm-materials .gm-button:hover:not(:disabled){border-color:#70a28b;background:#f4faf6}
 .gm-materials .gm-primary{background:var(--gm-green);border-color:var(--gm-green);color:#fff;font-weight:650}
-.gm-materials .gm-primary:hover:not(:disabled){background:#104d3a;color:#fff}
+.gm-materials .gm-primary:hover:not(:disabled){background:#005750;color:#fff}
 .gm-materials .gm-notice:not(:empty){margin-bottom:14px;padding:8px 12px;border-left:3px solid #70a28b;background:var(--gm-mint)}
 .gm-materials .gm-workspace{grid-template-columns:minmax(230px,.95fr) minmax(0,1.3fr);gap:16px;align-items:start}
-.gm-materials .gm-workspace[data-empty=true]{grid-template-columns:minmax(0,1fr)}
-.gm-materials .gm-import-empty{min-height:150px;display:grid;align-content:center;justify-items:start}
 .gm-materials :is(.gm-workspace,.gm-question,.gm-evidence) h2{font-size:18px;font-weight:680;overflow-wrap:anywhere}
 .gm-materials .gm-material-count{color:var(--gm-muted);font-size:13px;margin-top:-8px}
 .gm-materials .gm-material-file{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding:10px}
@@ -55,10 +53,10 @@ window.__ModuleLoader__.load({
 .gm-materials .gm-question-note{color:var(--gm-muted)}
 .gm-materials .gm-question .gm-actions,.gm-materials .gm-question .gm-primary{margin-top:10px}
 .gm-materials .gm-review{align-items:start;grid-template-columns:minmax(0,1fr) minmax(215px,.36fr)}
-.gm-materials .gm-graph{padding:20px;border-radius:14px;background:var(--gm-sheet);border-color:var(--gm-line)}
+.gm-materials .gm-graph{padding:20px;border-radius:12px;background:var(--gm-sheet);border-color:var(--gm-line)}
 .gm-materials .gm-graph-head{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
 .gm-materials .gm-graph-head h2{font-size:18px;margin:0}
-.gm-materials .gm-root{color:#195e44;background:var(--gm-mint);padding:5px 9px;font-size:13px}
+.gm-materials .gm-root{color:#135950;background:var(--gm-mint);padding:5px 9px;font-size:13px}
 .gm-materials .gm-branches{margin-left:7px;padding-left:14px;border-color:#aacbbb;gap:10px}
 .gm-materials .gm-node{padding:12px;border-color:var(--gm-line);background:var(--gm-sheet);border-radius:10px}
 .gm-materials .gm-node:before{left:-15px;width:14px;border-color:#aacbbb}
@@ -92,14 +90,14 @@ window.__ModuleLoader__.load({
 .gm-deck-page .gm-actions{gap:10px 13px}
 .gm-deck-page .gm-layout-control{font-size:13px;font-weight:600}
 .gm-layout-control select,.gm-editor-tools label :is(select,input){background:var(--gm-sheet);border-color:#c8d8cf;min-height:36px;border-radius:8px;box-sizing:border-box}
-.gm-deck-page .gm-recommendation{margin:0;padding:8px 11px;border-radius:8px;background:var(--gm-mint);color:#2e5543;font-size:13px;line-height:1.5}
+.gm-deck-page .gm-recommendation{margin:0;padding:8px 11px;border-radius:8px;background:var(--gm-mint);color:#135950;font-size:13px;line-height:1.5}
 .gm-recommendation strong{font-weight:650}
 .gm-materials .gm-draft-status{margin-bottom:16px;padding:12px 16px;background:var(--gm-mint)}
 .gm-draft-status strong{display:block;color:var(--gm-ink)}
 .gm-draft-status p{margin:3px 0 0;color:var(--gm-muted);font-size:13px}
 .gm-draft-status .gm-actions{margin-top:9px}
-.gm-layout-stage{padding:clamp(11px,2vw,24px);background:#edf3ef;border-color:#d8e4dc;border-radius:10px}
-.gm-paper{box-sizing:border-box;border:1px solid #d5e1d8;box-shadow:0 6px 16px #16352318}
+.gm-layout-stage{padding:clamp(11px,2vw,24px);background:#eef2f6;border-color:var(--gm-line);border-radius:10px}
+.gm-paper{box-sizing:border-box;border:1px solid var(--gm-line);box-shadow:0 6px 16px #16352318}
 .gm-materials .gm-canvas-card{padding:14px}
 .gm-canvas-card .gm-page-heading{margin-bottom:10px}
 .gm-canvas-card .gm-edit-stage{padding:clamp(8px,1.2vw,16px)}
@@ -121,6 +119,92 @@ window.__ModuleLoader__.load({
   .gm-materials .gm-page-nav .gm-rows{display:flex;overflow-x:auto;padding:2px 2px 5px}
   .gm-materials .gm-page-row{flex:0 0 min(160px,78%);width:auto}
   .gm-editor-tools{grid-column:auto}
+}
+.gm-materials .gm-brand,.gm-materials .gm-brand h1,.gm-materials .gm-flow,
+.gm-materials .gm-launch,.gm-materials .gm-collection-title,.gm-materials .gm-link,.gm-materials .gm-example,
+.gm-materials .gm-gallery-top {display:flex;align-items:center}
+.gm-brand{gap:18px;flex-wrap:wrap}
+.gm-materials .gm-brand h1{font-size:22px;font-weight:720;line-height:1.3;margin:0;gap:11px;letter-spacing:0}
+.gm-brand small{border-left:1px solid var(--gm-line);padding-left:18px;color:var(--gm-muted);font-size:15px}
+.gm-icon{display:inline-block;width:18px;height:18px;flex:none;vertical-align:-.18em}
+.gm-mark{width:36px;height:36px;padding:5px;border-radius:9px;color:white;box-sizing:border-box;background:var(--gm-green)}
+.gm-flow{list-style:none;margin:0;padding:0;gap:16px;color:var(--gm-muted);font-size:14px}
+.gm-flow li{display:flex;align-items:center;gap:8px}
+.gm-flow li+li:before{content:"";background:var(--gm-line);height:1px;width:clamp(12px,2vw,38px);margin-right:8px}
+.gm-flow b{border:1px solid var(--gm-line);font:600 12px/22px Arial;width:22px;text-align:center;border-radius:50%}
+.gm-flow [aria-current]{color:var(--gm-green);font-weight:650}
+.gm-flow [aria-current] b{background:var(--gm-green);color:white;border-color:var(--gm-green)}
+.gm-materials .gm-start{max-width:1470px;margin:auto;container-type:inline-size}
+.gm-materials .gm-launch{box-sizing:border-box;padding:clamp(22px,3.1cqw,42px);gap:3.5%;justify-content:space-between}
+.gm-materials .gm-launch h2{margin:0 0 10px;font-size:clamp(24px,2.6cqw,34px);letter-spacing:-.02em;line-height:1.25}
+.gm-materials .gm-launch p{color:var(--gm-muted);font-size:15px;margin:0 0 24px;line-height:1.65}
+.gm-materials .gm-launch .gm-actions{gap:12px}
+.gm-materials .gm-launch .gm-actions button{min-height:43px;font-weight:620;padding:8px 16px}
+.gm-launch .gm-actions svg,.gm-head .gm-actions svg{margin-right:8px}
+.gm-materials .gm-starters{width:35%;min-width:285px;box-sizing:border-box;border-left:1px solid var(--gm-line);padding-left:3.5%}
+.gm-materials .gm-starters h3{font-weight:600;font-size:14px;margin:0 0 6px;color:var(--gm-muted)}
+.gm-materials .gm-example,.gm-materials .gm-link,.gm-materials .gm-filter button {
+  cursor:pointer;color:var(--gm-green);font:inherit;border:0;background:transparent;gap:8px;
+}
+.gm-materials .gm-example{gap:11px;padding:11px 2px;text-align:left;width:100%;color:var(--gm-ink);font-size:15px;font-weight:640}
+.gm-example+.gm-example{border-top:1px solid #edf0f3}
+.gm-example .gm-icon:first-child{color:var(--gm-green);width:21px;height:21px}
+.gm-example:last-child .gm-icon:first-child{color:#b45224}
+.gm-example small{font-size:13px;color:var(--gm-muted);margin-left:auto;font-weight:400}
+.gm-example .gm-icon:last-child{color:var(--gm-muted);width:16px}
+.gm-materials .gm-example:hover,.gm-materials .gm-link:hover{color:var(--gm-green);text-decoration:underline}
+.gm-materials .gm-collection-title{justify-content:space-between;gap:12px;flex-wrap:wrap;margin:32px 0 14px}
+.gm-materials .gm-collection-title h2{font-size:23px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;line-height:1.4;margin:0}
+.gm-collection-title small{font-size:14px;color:var(--gm-muted);font-weight:400}
+.gm-materials .gm-link{padding:5px 0;font-size:15px;font-weight:650}
+.gm-materials .gm-filter{display:flex;gap:26px;border-bottom:1px solid var(--gm-line);margin-bottom:20px;overflow:auto;scrollbar-width:thin}
+.gm-materials .gm-filter button{white-space:nowrap;font-size:15px;padding:8px 1px 12px;color:var(--gm-muted);border-bottom:3px solid transparent}
+.gm-materials .gm-filter button:focus-visible{outline-offset:-2px}
+.gm-materials .gm-filter button[aria-pressed=true]{border-color:currentColor;font-weight:650;color:var(--gm-green)}
+.gm-materials .gm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.65cqw,25px)}
+.gm-materials .gm-thumb{border:1px solid var(--gm-line);border-radius:11px;background:#fff;overflow:hidden;position:relative}
+.gm-thumb iframe{display:block;border:0;width:100%;aspect-ratio:16/9;pointer-events:none}
+.gm-materials .gm-thumb button{display:flex;align-items:center;gap:12px;width:100%;border:none;border-top:1px solid #e8edf1;background:none;
+  padding:13px 16px;color:inherit;line-height:1.4;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600}
+.gm-thumb button:before{content:"";position:absolute;inset:0}
+.gm-thumb button span{color:var(--gm-muted);font:500 13px Arial;letter-spacing:.035em}
+.gm-thumb button svg{margin-left:auto;color:var(--gm-green)}
+.gm-materials .gm-thumb:is(:hover,:focus-within){border-color:var(--gm-green);box-shadow:0 4px 15px #1029360b}
+.gm-materials .gm-thumb button:focus-visible{outline-offset:-3px}
+.gm-materials .gm-local-note{margin:18px 0 0;display:flex;align-items:flex-start;gap:7px;color:var(--gm-muted);font-size:13px}
+.gm-local-note .gm-icon{width:16px;margin-top:1px}
+.gm-materials .gm-gallery{box-sizing:border-box;padding:0;color:var(--gm-ink);background:white;width:97vw;height:96dvh;
+  border:1px solid var(--gm-line);border-radius:12px;max-width:1760px;max-height:96dvh}
+.gm-materials .gm-gallery[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.gm-gallery::backdrop{background:#122439aa}
+.gm-gallery-top{padding:9px 18px;gap:8px 14px;justify-content:space-between;font-size:13px;flex-wrap:wrap;border-bottom:1px solid var(--gm-line)}
+.gm-gallery-top span{color:var(--gm-muted)}
+.gm-gallery iframe{display:block;width:100%;height:100%;border:0}
+.gm-materials .gm-actions{align-items:center}
+.gm-materials .gm-row[aria-current=true]{background:var(--gm-mint)}
+.gm-materials .gm-material-file .gm-file-type{color:#35516c;background:#edf3f7}
+@container(max-width:850px){
+  .gm-materials .gm-launch{display:block}
+  .gm-materials .gm-starters{border:0;border-top:1px solid var(--gm-line);margin-top:20px;padding:16px 0 0;width:100%;min-width:0}
+  .gm-materials .gm-thumb button{padding:10px;gap:6px;font-size:13px}
+}
+@container(max-width:580px){
+  .gm-materials .gm-grid{grid-template-columns:minmax(0,1fr)}
+  .gm-materials .gm-thumb button{font-size:14px;padding:12px 16px}
+  .gm-materials .gm-collection-title{margin-top:24px}
+  .gm-materials .gm-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px}
+  .gm-materials .gm-filter button{padding-block:6px;font-size:14px}
+  .gm-materials .gm-filter button[aria-pressed=true]{border-color:transparent;border-radius:6px;background:var(--gm-mint)}
+  .gm-materials .gm-launch .gm-actions button{padding:8px 10px;flex:auto}
+  .gm-materials .gm-launch{padding:18px}
+}
+@media(max-width:910px){.gm-materials .gm-flow{display:none}}
+@media(max-width:620px){
+  .gm-materials .gm-head{margin-bottom:16px;padding-block:12px}
+  .gm-materials .gm-brand h1{font-size:19px}
+  .gm-materials .gm-gallery{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}
+  .gm-materials .gm-gallery-top{padding:6px 12px}
+  .gm-gallery-top span{display:none}
 }
 `;
 
@@ -144,6 +228,61 @@ window.__ModuleLoader__.load({
     const referenceFormats = { original: '沿用初稿', numeric: '顺序编码 [1]', parenthetical: '括号式（文档名，位置）' };
     function control(text, onClick, disabled = false, extra = {}) {
       return h('button', { type: 'button', className: 'gm-button', onClick, disabled, ...extra }, text);
+    }
+
+    const glyphs = {
+      chart: 'M3 3v18h18 M6 16l5-8 5 5 5-8',
+      folder: 'M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v2H6L3 19z M3 19h16l3-8',
+      slide: 'M3 4h18v13H3z M12 17v4m-4 0h8 M7 13V9m4 4V7m4 6v-3',
+      file: 'M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8m-8 4h6',
+      arrow: 'M4 12h16m-6-6 6 6-6 6',
+      next: 'm9 5 7 7-7 7',
+      grid: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+      shield: 'M12 2 3 6v6q1 7 9 10 8-3 9-10V6z M8 12l3 3 5-6',
+    };
+    function glyph(name, cls = '') {
+      return h('svg', { className: 'gm-icon ' + cls, viewBox: '0 0 24 24', fill: 'none',
+        stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
+        h('path', { d: glyphs[name] }));
+    }
+    const collections = {
+      精选: [['A01', '拉伸与断裂'], ['X01', '三维响应面'], ['Y03', '甘特图']],
+      材料表征: [['C02', '热分析'], ['E01', '流变与加工'], ['L03', '表面电位']],
+      多图布局: [['W01', '单图'], ['W03', '三图'], ['W06', '四图']],
+      三维图表: [['X02', '三维散点'], ['X03', '变温衍射谱'], ['X05', '表面形貌']],
+      研究计划: [['Y01', '研究历程'], ['Y02', '复验路线'], ['Y04', '下周计划']],
+      表格与周报: [['Z02', '双表对照'], ['Z03', '三表对照'], ['Z08', '周报']],
+    };
+    function SampleShelf({ html, unavailable, browse }) {
+      const [collection, setCollection] = React.useState('精选');
+      if (!html) return h('p', { className: 'gm-local-note' }, unavailable || '正在加载本地样页…');
+      return h('section', { 'aria-label': '组会样页库' },
+        h('div', { className: 'gm-collection-title' },
+          h('h2', null, '组会样页库', h('small', null, '127 张模拟样页 · 200 张表征单图')),
+          control(h(React.Fragment, null, '浏览全部样页', glyph('arrow')), () => browse(), false, { className: 'gm-link' })),
+        h('div', { className: 'gm-filter', role: 'group', 'aria-label': '样页分类' },
+          Object.keys(collections).map(name => control(name, () => setCollection(name), false,
+            { key: name, className: '', 'aria-pressed': name === collection }))),
+        h('div', { className: 'gm-grid' }, collections[collection].map(([key, title]) =>
+          h('article', { key, className: 'gm-thumb' },
+            h('iframe', { srcDoc: html, name: 'gm-preview-' + key, title, tabIndex: -1,
+              sandbox: 'allow-scripts', referrerPolicy: 'no-referrer', 'aria-hidden': true }),
+            control(h(React.Fragment, null, h('span', null, key), title, glyph('arrow')),
+              () => browse(key), false, { className: '', 'aria-label': '查看' + title + '样页' })))),
+        h('p', { className: 'gm-local-note' }, glyph('shield'), '样页使用模拟数据，不读取你的材料。'));
+    }
+
+    function Start({ actions, openExample, busy, html, unavailable, browse }) {
+      const entry = (name, label, icon) => control(h(React.Fragment, null, glyph(icon), label,
+        h('small', null, '4 页'), glyph('next')), () => openExample(name), Boolean(busy), { className: 'gm-example' });
+      return h('div', { className: 'gm-start' },
+        h('section', { className: 'gm-card gm-launch' },
+          h('div', null, h('h2', null, '从本周材料开始'),
+            h('p', null, '选择包含 Word、PDF、笔记或图片的文件夹，核对要点后生成初稿。'),
+            actions),
+          !unavailable && h('aside', { className: 'gm-starters' }, h('h3', null, '试用模拟初稿'),
+            entry('tensile', '拉伸实验周报', 'chart'), entry('bridge', '积木桥承重对比', 'slide'))),
+        h(SampleShelf, { html, unavailable, browse }));
     }
 
     function download(blob, filename) {
@@ -313,6 +452,7 @@ window.__ModuleLoader__.load({
       const [typing, setTyping] = React.useState(false);
       const [showDiagramPicker, setShowDiagramPicker] = React.useState(false);
       const page = draft.pages[number - 1];
+      const sample = page.picture?.sampleId;
       const current = changes[number] ?? {};
       const format = current.format ?? 'original';
       const active = role && { ...page.fields[role], ...current.fields?.[role] };
@@ -353,9 +493,14 @@ window.__ModuleLoader__.load({
         const delta = current.fields?.[field];
         const value = delta?.text ?? original.text;
         const fonts = delta?.font ? `"${delta.font}"` : `"${original.latin}", "${original.font}"`;
+        const rightAligned = field === 'topic' || (field === 'body' && original.box[1] < 100);
         const props = { key: field, className: 'gm-edit-object', 'data-role': field,
           'aria-label': roles[field], disabled: Boolean(busy),
-          style: { ...position(original.box), color: delta?.color ?? original.color,
+          style: { ...position(original.box),
+            ...(sample && { alignItems: 'center', paddingTop: 0, lineHeight: 1.15,
+              textAlign: field === 'chapter' ? 'left' : rightAligned ? 'right' : 'center',
+              justifyContent: field === 'chapter' ? 'flex-start' : rightAligned ? 'flex-end' : 'center' }),
+            color: delta?.color ?? original.color,
             fontFamily: `${fonts}, sans-serif`, fontWeight: original.bold ? 700 : 400,
             fontSize: `${original.size / 9.6}cqw` } };
         if (typing && role === field) return h('textarea', { ...props, autoFocus: true, value, maxLength: 1000,
@@ -374,8 +519,10 @@ window.__ModuleLoader__.load({
           h('div', { className: 'gm-rows' }, draft.pages.map(entry => {
             const change = changes[entry.number];
             return pageRow({
-              number: entry.number, topic: change?.fields?.topic?.text ?? entry.fields.topic.text,
-              detail: change ? '已修改' : entry.fields.chapter.text, selected: entry.number === number,
+              number: entry.number,
+              topic: entry.picture?.sampleId ? change?.fields?.chapter?.text ?? entry.fields.chapter.text
+                : change?.fields?.topic?.text ?? entry.fields.topic.text,
+              detail: change ? '已修改' : entry.picture?.sampleId || entry.fields.chapter.text, selected: entry.number === number,
               busy, edited: Boolean(change),
               onClick: () => { setNumber(entry.number); setRole(null); setTyping(false); },
             });
@@ -383,8 +530,8 @@ window.__ModuleLoader__.load({
         h('section', { className: 'gm-card gm-canvas-card', 'aria-label': `第 ${number} 页画布` },
           h('div', { className: 'gm-page-heading' }, h('h2', null, '画布'), h('span', null, `第 ${number} / ${draft.pages.length} 页`)),
           h('div', { className: 'gm-layout-stage gm-edit-stage' },
-            h('article', { className: 'gm-paper gm-edit-paper' },
-              h('div', { className: 'gm-edit-rule' }),
+            h('article', { className: 'gm-paper gm-edit-paper', 'data-sample': sample },
+              !sample && h('div', { className: 'gm-edit-rule' }),
               page.diagram.length > 0 && h(VectorPreview, { objects: page.diagram, size: [1280, 720], overlay: true }),
               page.picture && h('img', { className: 'gm-edit-object', style: position(page.picture.box), src: page.picture.src, alt: '原图' }),
               page.graphics.map((graphic, index) => h(NativeEvidencePreview, { key: index, graphic })),
@@ -394,7 +541,9 @@ window.__ModuleLoader__.load({
               cap && visualNote(cap.text, cap.box, { color: '#0000cc', fontWeight: 700, fontSize: '2.5cqw' }),
               lines && visualNote(format === 'original' && page.citations.bullets ? lines.split('\n').map(line => `• ${line}`).join('\n') : lines,
                 page.citations.box, { fontSize: page.citations.footer ? '1.67cqw' : '1.875cqw' }))),
-          h('span', { className: 'gm-caption gm-edit-caption' }, '点击画布上的标题、副标题或正文进行编辑。')),
+          h('span', { className: 'gm-caption gm-edit-caption' }, sample
+            ? '点击文字即可编辑。图区为合成图片，图内样式可在组会样页库调整。'
+            : '点击画布上的标题、副标题或正文进行编辑。')),
         h('aside', { className: 'gm-card gm-editor-tools', 'aria-label': '编辑此页' },
           h('h2', null, `编辑第 ${number} 页`),
           active ? h(React.Fragment, null,
@@ -406,7 +555,7 @@ window.__ModuleLoader__.load({
               onChange: event => update(role, 'color', event.target.value) })),
             current.fields?.[role] && control('恢复当前字段', clearField, Boolean(busy)))
             : h('span', { className: 'gm-caption' }, '点击页面文字后可调整字体和颜色。'),
-          Object.keys(page.citations.styles).length > 0 && h('label', null, '参考文献格式', h('select', { value: format, disabled: Boolean(busy), onChange: event => setFormat(event.target.value) },
+          !sample && Object.keys(page.citations.styles).length > 0 && h('label', null, '参考文献格式', h('select', { value: format, disabled: Boolean(busy), onChange: event => setFormat(event.target.value) },
             Object.entries(referenceFormats).filter(([key]) => key === 'original' || page.citations.styles[key])
               .map(([key, name]) => h('option', { key, value: key }, name)))),
           !page.picture && !page.graphics.length && !page.diagram.length && h(React.Fragment, null,
@@ -569,6 +718,26 @@ window.__ModuleLoader__.load({
       const [error, setError] = React.useState('');
       const active = React.useRef(null);
       const draftPicker = React.useRef(null);
+      const gallery = React.useRef(null);
+      const sampleFrame = React.useRef(null);
+      const pendingPage = React.useRef(null);
+      const [sampleHTML, setSampleHTML] = React.useState('');
+      const [sampleError, setSampleError] = React.useState('');
+      const [opened, setOpened] = React.useState(false);
+      const starting = stage === 'materials' && !group;
+      // Frames have opaque origins. Never pass import paths, draft state or credentials.
+      function jumpToSample() {
+        if (!pendingPage.current || !sampleFrame.current) return;
+        sampleFrame.current.focus();
+        sampleFrame.current.contentWindow.postMessage({ type: 'gm-sample', id: pendingPage.current }, '*');
+        pendingPage.current = null;
+      }
+      function browse(id) {
+        pendingPage.current = id;
+        gallery.current.showModal();
+        if (opened) jumpToSample();
+        else setOpened(true);
+      }
       const hasEdits = Boolean(editDraft && (editDraft.imported || Object.keys(changes).length));
       const hasUnexportedEdits = hasEdits && !editedExported;
       const draftMatches = Boolean(generated && handoff && generated.revision === review?.revision &&
@@ -578,6 +747,9 @@ window.__ModuleLoader__.load({
       React.useEffect(() => () => active.current?.abort(), []);
       React.useEffect(() => {
         const controller = new AbortController();
+        post({ action: 'examples/read', example: 'gallery' }, controller.signal)
+          .then(result => { if (!controller.signal.aborted) setSampleHTML(result.html); })
+          .catch(reason => { if (!controller.signal.aborted) setSampleError(reason.message); });
         post({ action: 'materials/default' }, controller.signal)
           .then(result => { if (!controller.signal.aborted) setPredefined(result.available); })
           .catch(() => {});
@@ -669,12 +841,16 @@ window.__ModuleLoader__.load({
         });
       }
 
-      function openDraft(file, returnStage, pageIds = null) {
+      function openDraft(file, returnStage, pageIds = null, example = null) {
         if (hasUnexportedEdits && editDraft.file !== file) {
           setError('当前微调稿有未导出的修改。请先导出，再打开另一份初稿。');
           return;
         }
         return operate('正在读取 PPT 初稿', async signal => {
+          if (example) {
+            file = await post({ action: 'examples/read', example }, signal, true);
+            if (signal.aborted) return;
+          }
           if (file.size > 26 * 1024 * 1024) throw new Error('请选择不超过 26 MB 的工作台 PPT 初稿。');
           if (editDraft?.file !== file) {
             const encoded = await encodeDraft(file);
@@ -809,20 +985,29 @@ window.__ModuleLoader__.load({
         return `${file.id}:${document.version}:${source.id}`;
       }
 
+      const importActions = stage === 'materials' && h('div', { className: 'gm-actions' },
+        control(h(React.Fragment, null, glyph('folder'), '选择材料文件夹'), () => pick(), Boolean(busy),
+          { className: group || predefined ? 'gm-button' : 'gm-button gm-primary' }),
+        predefined && !group && control('导入指定材料', () => pick(true), Boolean(busy), { className: 'gm-button gm-primary' }),
+        h('input', { ref: draftPicker, type: 'file', accept: '.pptx', hidden: true, 'aria-label': '选取工作台初稿', onChange: event => {
+          const chosen = event.target.files[0];
+          event.target.value = '';
+          if (chosen) void openDraft(chosen, 'materials');
+        } }),
+        control(h(React.Fragment, null, glyph('file'), '打开 PPT 初稿'), () => draftPicker.current.click(), Boolean(busy)),
+        editDraft && control('继续微调', () => setStage('edit'), Boolean(busy), { className: 'gm-button gm-primary' }));
+
       return h('main', { className: 'gm-materials', 'data-stage': stage },
         h('style', null, css),
         h('header', { className: 'gm-head' },
-          h('div', null, h('h1', null, '组会 PPT 工作台'), h('p', null, { materials: '本周材料', review: '梳理与确认要点', layouts: '选择版式', edit: '手动微调' }[stage])),
+          h('div', { className: 'gm-brand' }, h('h1', null, glyph('chart', 'gm-mark'), '组会 PPT 工作台'),
+            !starting && h('small', null, { materials: '本周材料', review: '梳理与确认要点', layouts: '选择版式', edit: '手动微调' }[stage])),
+          starting ? h('ol', { className: 'gm-flow', 'aria-label': '制作流程' },
+            ['导入材料', '确认要点', '逐页选版', '微调导出'].map((label, i) =>
+              h('li', { key: label, 'aria-current': i === 0 ? 'step' : undefined }, h('b', null, i + 1), label))) :
           h('div', { className: 'gm-actions' },
-            stage === 'materials' && control('选择材料文件夹', () => pick(), Boolean(busy), { className: group || predefined ? 'gm-button' : 'gm-button gm-primary' }),
-            stage === 'materials' && predefined && !group && control('导入指定材料', () => pick(true), Boolean(busy), { className: 'gm-button gm-primary' }),
-            stage === 'materials' && h('input', { ref: draftPicker, type: 'file', accept: '.pptx', hidden: true, 'aria-label': '选取工作台初稿', onChange: event => {
-              const chosen = event.target.files[0];
-              event.target.value = '';
-              if (chosen) void openDraft(chosen, 'materials');
-            } }),
-            stage === 'materials' && control('打开 PPT 初稿', () => draftPicker.current.click(), Boolean(busy)),
-            stage === 'materials' && editDraft && control('继续微调', () => setStage('edit'), Boolean(busy)),
+            sampleHTML && control(h(React.Fragment, null, glyph('grid'), '组会样页库'), () => browse(), Boolean(busy)),
+            importActions,
             stage === 'materials' && group && control(review ? '继续确认要点' : 'AI 梳理本周材料',
               () => reviewAction('start', { transcriptions }), Boolean(busy), { className: 'gm-button gm-primary' }),
             stage === 'review' && control('查看本周材料', () => { setDraftItem(null); setAnchor(null); setPreview(null); setStage('materials'); }, Boolean(busy || draftItem)),
@@ -839,6 +1024,13 @@ window.__ModuleLoader__.load({
               control('移除全稿来源', stripSources, Boolean(busy)),
             stage === 'edit' && control('导出可编辑 PPT', exportEdits, Boolean(busy) || !hasEdits,
               { className: 'gm-button gm-primary' }))),
+        h('dialog', { className: 'gm-gallery', ref: gallery, 'aria-label': '组会样页库' },
+          h('div', { className: 'gm-gallery-top' },
+            control('返回工作台', () => gallery.current.close()),
+            h('span', null, '仅含模拟示例。关闭窗口可保留本次选页，刷新工作台将清空。'),
+            control('保存离线版', () => download(new Blob([sampleHTML], { type: 'text/html;charset=utf-8' }), 'meeting-gallery.html'))),
+          opened && h('iframe', { name: 'gm-gallery', title: '模拟样页浏览与导出', ref: sampleFrame, onLoad: jumpToSample,
+            sandbox: 'allow-scripts allow-downloads', referrerPolicy: 'no-referrer', srcDoc: sampleHTML })),
         h('div', { className: 'gm-notice', role: 'status' }, busy),
         error && h('p', { className: 'gm-error', role: 'alert' }, error),
         stage === 'review' && h(ReviewMap, { review, busy, update: reviewAction, openEvidence, evidence, preview, draftItem, setDraftItem }),
@@ -859,11 +1051,13 @@ window.__ModuleLoader__.load({
           setChanges(update);
         } }),
         stage === 'edit' && editedExported && h('p', { className: 'gm-edit-caption', role: 'status' }, '微调稿已导出，请在浏览器下载列表中打开。'),
-        stage === 'materials' && h('div', { className: 'gm-workspace', 'data-empty': !group },
-          h('section', { className: group ? 'gm-card' : 'gm-card gm-import-empty' },
-            h('h2', null, group ? group.folder : '导入本周材料'),
-            group && h('p', { className: 'gm-material-count' }, `${group.files.length} 份材料`),
-            group ? h('div', { className: 'gm-rows' }, group.files.map(entry =>
+        starting && h(Start, { actions: importActions, busy, browse, html: sampleHTML, unavailable: sampleError,
+          openExample: name => openDraft(null, 'materials', null, name) }),
+        stage === 'materials' && group && h('div', { className: 'gm-workspace' },
+          h('section', { className: 'gm-card' },
+            h('h2', null, group.folder),
+            h('p', { className: 'gm-material-count' }, `${group.files.length} 份材料`),
+            h('div', { className: 'gm-rows' }, group.files.map(entry =>
               h('button', {
                 key: entry.id, className: 'gm-button gm-row gm-material-file', type: 'button',
                 'aria-current': file?.id === entry.id, disabled: !entry.supported || Boolean(busy),
@@ -871,10 +1065,9 @@ window.__ModuleLoader__.load({
               }, h('span', { className: 'gm-file-type', 'aria-hidden': true }, entry.extension.toUpperCase() || '文件'),
               h('span', { className: 'gm-file-name' }, entry.relative),
               h('span', { className: 'gm-file-status', 'data-read': read.includes(entry.id) },
-                !entry.supported ? '暂不支持' : read.includes(entry.id) ? '已读取' : '可读取'))))
-              : h('p', null, '选择包含实验图、笔记、Word 或 PDF 的文件夹。'),
-            group?.files.length === 0 && h('p', null, '所选文件夹没有材料。')),
-          group && h('section', { className: 'gm-card' }, h('h2', null, file?.relative ?? '材料定位'),
+                !entry.supported ? '暂不支持' : read.includes(entry.id) ? '已读取' : '可读取')))),
+            group.files.length === 0 && h('p', null, '所选文件夹没有材料。')),
+          h('section', { className: 'gm-card' }, h('h2', null, file?.relative ?? '材料定位'),
             !file && h('p', null, '选择一份材料，查看原段落、表格位置或 PDF 页码。'),
             document && h('div', { className: 'gm-rows' }, document.anchors.map(source =>
               h('button', { key: source.id, type: 'button', className: 'gm-button gm-row',

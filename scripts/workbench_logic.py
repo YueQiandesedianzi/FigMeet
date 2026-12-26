@@ -7,6 +7,8 @@
 generate_ppt.validate 负责；本模块只产出“不阻塞生成但建议处理”的提醒。
 """
 import os
+from collections import Counter
+from pathlib import PurePath, PureWindowsPath
 
 MAX_POINTS = 6
 MAX_TITLE = 20
@@ -17,18 +19,17 @@ LONG_POINT = 40
 
 def display_labels(paths):
     """最近文件在左栏的显示名：默认只给文件名，重名时补上级目录。"""
-    names = [os.path.basename(p) for p in paths]
-    seen = {}
-    for n in names:
-        seen[n] = seen.get(n, 0) + 1
-    labels = []
-    for path, name in zip(paths, names):
-        if seen[name] > 1:
-            parent = os.path.basename(os.path.dirname(os.path.normpath(path)))
-            labels.append(f"{name}（{parent}）" if parent else name)
-        else:
-            labels.append(name)
-    return labels
+    # 只解析显示名，兼容从 Windows 带来的盘符和 UNC 路径，不改写实际路径。
+    entries = []
+    for path in paths:
+        win_path = PureWindowsPath(path)
+        entries.append(win_path if win_path.drive else PurePath(path))
+    counts = Counter(entry.name for entry in entries)
+    return [
+        f"{entry.name}（{entry.parent.name}）"
+        if counts[entry.name] > 1 and entry.parent.name else entry.name
+        for entry in entries
+    ]
 
 
 def estimate_pages(brief):

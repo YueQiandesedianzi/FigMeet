@@ -9,6 +9,21 @@ import template_wizard as tw
 import workbench as wb
 
 
+class GalleryEntryTests(unittest.TestCase):
+    def test_opens_only_bundled_gallery(self):
+        with patch.object(wb, "open_path") as launch:
+            wb.Workbench.open_gallery(SimpleNamespace())
+        expected = os.path.abspath(os.path.join(wb.SCRIPT_DIR, "..", "examples", "synthetic-gallery", "index.html"))
+        launch.assert_called_once_with(expected)
+
+    def test_missing_gallery_leaves_workbench_open(self):
+        with patch.object(wb.os.path, "isfile", return_value=False), patch.object(wb, "open_path") as launch, \
+                patch.object(wb.messagebox, "showwarning") as warning:
+            wb.Workbench.open_gallery(SimpleNamespace())
+        launch.assert_not_called()
+        warning.assert_called_once()
+
+
 class WorkbenchSaveTests(unittest.TestCase):
     def test_failed_save_stops_generation(self):
         obj = SimpleNamespace(brief_path="existing.yaml", save_brief=Mock(return_value=False))
