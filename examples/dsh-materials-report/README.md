@@ -1,5 +1,7 @@
 # 模拟拉伸实验周报
 
+更多图页见[组会样页库](../synthetic-gallery/README.md)。可以选取模拟拉伸、热分析、流变、表面电性等样页组合成新稿。
+
 用一份聚合物试样拉伸周报练习核对材料、选版和导出。配方 A、配方 B 和全部曲线均为合成示例。4 页初稿由 DSH 工作台使用预设的离线梳理结果生成，演讲者备注保留对应的材料行号。
 
 Synthetic polymer tensile-testing example with source notes, a plot, and a four-slide editable DSH draft.

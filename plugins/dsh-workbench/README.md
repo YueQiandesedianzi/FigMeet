@@ -2,7 +2,7 @@
 
 工作台在本机 DeepSeek Harness（DSH）的 Web 界面中运行。它把 Word 段落、表格单元格、PDF 原页和实验图片整理成可回查的汇报材料。经确认的要点按导图顺序生成幻灯片，可逐页选版、微调，并下载为可编辑的 PowerPoint。每页的完整来源位置写入演讲者备注。
 
-[观看演示视频](../../README.md#演示视频) · [本机安装](#本机安装) · [试用示例](../../examples/dsh-block-bridge/README.md) · [操作流程](#操作流程) · [排查与验证](#排查与验证)
+[观看演示视频](../../README.md#演示视频) · [本机安装](#本机安装) · [试用示例](../../examples/dsh-block-bridge/README.md) · [组会样页库](../../examples/synthetic-gallery/README.md) · [操作流程](#操作流程) · [排查与验证](#排查与验证)
 
 ## 本机安装
 
