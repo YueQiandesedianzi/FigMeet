@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>FigMeet 科研组会工作台</strong> · <a href="README.en.md">English</a> · <a href="LICENSE">MIT</a>
+  <strong>FigMeet · 科研组会工作台</strong> · <a href="README.en.md">English</a> · <a href="LICENSE">MIT</a>
 </p>
 
 <p align="center">
@@ -33,6 +33,24 @@
 | 直接在浏览器里做 PPT，可单独配置模型 | 复用 DSH 的模型和会话，边看稿边讨论 |
 
 两版共用一套制稿界面，**任选一种安装**。克隆本仓库，或用 **Code → Download ZIP** 解压完整源码。请在仓库根目录运行命令。旧版 v0.1.4 安装包不含当前工作台。
+
+```sh
+git clone https://github.com/YueQiandesedianzi/FigMeet.git
+cd FigMeet
+```
+
+<details>
+<summary>已安装旧版，如何更新仓库地址？</summary>
+
+保留本地目录，尤其是已通过 `link:` 安装 DSH 插件的目录。先用 `git remote -v` 查看地址。若 `origin` 直接指向本项目的 HTTPS 地址，在原目录运行下方命令。若你使用的是 fork，保留自己的 `origin`，只更新指向本项目的上游远程地址。
+
+```sh
+git remote set-url origin https://github.com/YueQiandesedianzi/FigMeet.git
+```
+
+使用 SSH 时，地址填 `git@github.com:YueQiandesedianzi/FigMeet.git`。原有插件标识、配置项和历史记录继续有效，无需迁移。
+
+</details>
 
 <a name="standalone"></a>
 
@@ -64,7 +82,7 @@ dsh plugin --profile web add "link:$bundle"
 dsh web --host 127.0.0.1
 ```
 
-打开终端显示的地址，在侧栏选「组会 PPT 工作台」。请保留 `link:` 引用的源码目录。更新源码后重启 DSH 并刷新页面。[环境要求与排错](plugins/dsh-workbench/README.md#本机安装)
+打开终端显示的地址，在侧栏选「FigMeet · 组会 PPT」。请保留 `link:` 引用的源码目录。更新源码后重启 DSH 并刷新页面。[环境要求与排错](plugins/dsh-workbench/README.md#本机安装)
 
 </details>
 
@@ -176,6 +194,6 @@ python scripts/generate_ppt.py assets/demo_brief.yaml -o out/demo.pptx --templat
 
 ## 项目与支持
 
-[图文操作手册](docs/guide.md) · [本地测试](docs/guide.md#开发与测试) · [对象编辑实验](v2/README.md) · [反馈问题](https://github.com/YueQiandesedianzi/Group-meeting-ppt/issues) · [MIT 许可](LICENSE)
+[图文操作手册](docs/guide.md) · [本地测试](docs/guide.md#开发与测试) · [对象编辑实验](v2/README.md) · [反馈问题](https://github.com/YueQiandesedianzi/FigMeet/issues) · [MIT 许可](LICENSE)
 
 反馈时请附操作系统、版本和复现步骤，仅使用脱敏的最小示例。感谢玻尔（Bohrium）提供调试与验证的模型服务，感谢各开源依赖的贡献者。

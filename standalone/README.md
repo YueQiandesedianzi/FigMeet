@@ -1,4 +1,4 @@
-# FigMeet · 独立版组会工作台
+# FigMeet · 独立版科研组会工作台
 
 如果只需要整理材料、选版和导出，请直接运行本机 Web 版。它使用与 [DSH 插件](../plugins/dsh-workbench/README.md)相同的页面和制稿工具。独立版不连接 DSH 会话。
 

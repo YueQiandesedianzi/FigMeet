@@ -17,7 +17,7 @@ const headers = { 'cache-control': 'no-store', 'x-content-type-options': 'nosnif
 // The optional gallery belongs to the checkout, outside the installed plugin.
 // No workspace selection, file path, or model request is used to fetch a sample.
 const samples = new Map([
-  ['gallery', ['synthetic-gallery/index.html', 'fee6f3261ad51278f8cf734cbe896bf53df903adb7cb3a63e858bb0d92bf10ed']],
+  ['gallery', ['synthetic-gallery/index.html', '3b992182428c3fa8ba4b86ba67b0f46c36e94530f86c517dc4f2523d60836da7']],
   ['tensile', ['dsh-materials-report/tensile-weekly-starter.pptx', '4a80324f96c501522816945e75ae9d02e298b986d513dca90420d46aabce184a']],
   ['bridge', ['dsh-block-bridge/block-bridge-starter.pptx', '43575e308a476b0dd1d23ec4d86ac28cd575e2dc0d334278d189524d373b302f']],
 ]);

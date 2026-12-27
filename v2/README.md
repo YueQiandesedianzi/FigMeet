@@ -1,6 +1,6 @@
 # PowerPoint 对象编辑实验（M0）
 
-本目录用于验证 PowerPoint 对象身份、定向编辑和文件部件保留。组会制作请从 [DSH 工作台](../plugins/dsh-workbench/README.md) 开始。
+本目录用于验证 PowerPoint 对象身份、定向编辑和文件部件保留。制作组会汇报可从 [FigMeet 工作台](../README.md#安装工作台) 开始，支持独立版和 DSH 插件版。
 
 ## 回归测试
 
@@ -25,6 +25,6 @@ python v2/tools/tags_probe.py --input out/v2/reference-template.pptx --outdir ou
 
 ## 实验记录
 
-[M0 结论](reports/M0-preliminary.md) · [v0.1.1 原始 JSON 报告](https://github.com/YueQiandesedianzi/Group-meeting-ppt/tree/v0.1.1/v2/reports)
+[M0 结论](reports/M0-preliminary.md) · [v0.1.1 原始 JSON 报告](https://github.com/YueQiandesedianzi/FigMeet/tree/v0.1.1/v2/reports)
 
 这些结果来自合成样例和 LibreOffice Kit。PowerPoint 中的兼容性仍需在目标客户端复核。

@@ -1,5 +1,5 @@
 {
-  "name": "group-meeting-ppt-standalone",
+  "name": "figmeet-standalone",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },

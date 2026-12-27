@@ -3,6 +3,7 @@ window.__ModuleLoader__.load({
   factory(require) {
     const React = require('react');
     const h = React.createElement;
+    // DSH persists this key across upgrades. The visible product name is independent.
     const id = 'group-meeting-ppt-workbench';
     const briefCommand = '/ppt-grill-me';
     const api = '/api/group-meeting-materials';
@@ -433,8 +434,9 @@ window.__ModuleLoader__.load({
         h('path', { d: glyphs[name] }));
     }
     // Keep the mark inline so the standalone and DSH bundles need no external assets.
-    function brandMark() {
-      return h('svg', { className: 'gm-mark', viewBox: '0 0 48 48', 'aria-hidden': true },
+    function brandMark(sidebar = false) {
+      const size = sidebar ? 18 : 36;
+      return h('svg', { width: size, height: size, className: sidebar ? undefined : 'gm-mark', viewBox: '0 0 48 48', 'aria-hidden': true },
         h('rect', { width: 48, height: 48, rx: 12, fill: '#08665E' }),
         h('path', { d: 'M11 37V15a4 4 0 0 1 4-4h13v6H17v6h14v6H17v8H11Z', fill: '#fff' }),
         h('circle', { cx: 35, cy: 14, r: 4, fill: '#FFB174' }));
@@ -2031,8 +2033,8 @@ window.__ModuleLoader__.load({
           onDragLeave:e=>e.currentTarget.classList.remove('gm-drop-on')}) },
         h('style', null, css),
         h('header', { className: 'gm-head' },
-          h('div', { className: 'gm-brand' }, h('h1', { 'aria-label': 'FigMeet 组会 PPT 工作台' },
-            brandMark(), 'FigMeet', starting && h('span', null, '组会 PPT 工作台')),
+          h('div', { className: 'gm-brand' }, h('h1', { 'aria-label': 'FigMeet · 科研组会工作台' },
+            brandMark(), 'FigMeet', starting && h('span', null, '科研组会工作台')),
             !starting && h('small', null, { materials: '本周材料', review: '梳理与确认要点', layouts: '选择版式', edit: '手动微调' }[stage]), chatToggle),
           starting ? h('ol', { className: 'gm-flow', 'aria-label': '制作流程' },
             ['导入材料', '确认要点', '逐页选版', '微调导出'].map((label, i) =>
@@ -2413,7 +2415,7 @@ window.__ModuleLoader__.load({
         }));
     }
 
-    const icon = () => h('span', { 'aria-hidden': true }, '▤');
+    const icon = () => brandMark(true);
     return {
       inject: ['slots'],
       apply(ctx) {
@@ -2427,7 +2429,7 @@ window.__ModuleLoader__.load({
         } else {
           ctx.slots.register({ name: 'main', key: id }, () => h(Workbench));
         }
-        ctx.slots.register({ name: 'sidebar.panellist', id, order: 50, label: '组会 PPT 工作台' }, icon);
+        ctx.slots.register({ name: 'sidebar.panellist', id, order: 50, label: 'FigMeet · 组会 PPT' }, icon);
       },
     };
   },

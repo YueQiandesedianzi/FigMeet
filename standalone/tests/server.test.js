@@ -53,6 +53,7 @@ test('serve the plugin client from loopback and reject unrelated pages and reque
   const { origin, send } = await setup(t);
   const client = await readFile(new URL('../../plugins/dsh-workbench/client.js', import.meta.url), 'utf8');
   assert.equal(await (await fetch(origin + '/workbench.js')).text(), client);
+  assert.match(await (await fetch(origin + '/')).text(), /<title>FigMeet · 科研组会工作台<\/title>/);
   assert.equal((await fetch(origin + '/server.js')).status, 404);
   for (const asset of ['/', '/mount.js', '/react.js', '/react-dom.js']) {
     assert.equal((await fetch(origin + asset)).status, 200);

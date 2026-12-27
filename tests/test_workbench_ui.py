@@ -147,6 +147,7 @@ class WorkbenchUITests(unittest.TestCase):
         self.app.update()
         self.assertTrue(self.app._dirty)
         self.assertIn("●", self.app.title())
+        self.assertIn("FigMeet", self.app.title())
 
         self.assertTrue(self.app.save_brief())
         self.assertFalse(self.app._dirty)

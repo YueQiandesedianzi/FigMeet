@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""组会 PPT 生成脚本：读 brief.yaml → 校验 → 按模板渲染 .pptx。
+"""FigMeet · 组会 PPT 生成脚本：读 brief.yaml → 校验 → 按模板渲染 .pptx。
 
 用法：
     python generate_ppt.py <input.yaml> -o <out.pptx> [--template <name>]
@@ -52,6 +52,7 @@ REQUIRED = {
 ALLOWED_TYPES = set(REQUIRED)
 
 SNAPSHOT_FORMAT_VERSION = 1
+# Persisted format identifier shared with pre-rename snapshots.
 SNAPSHOT_SKILL = "group-meeting-ppt"
 MX = 0.6  # 左右边距（英寸）
 
@@ -268,7 +269,7 @@ def read_snapshot_manifest(version_dir):
     except (OSError, ValueError) as e:
         raise ValueError(f"无法读取历史清单 {path}：{e}") from e
     if not isinstance(manifest, dict) or manifest.get("skill") != SNAPSHOT_SKILL:
-        raise ValueError(f"不是 {SNAPSHOT_SKILL} 的历史清单：{path}")
+        raise ValueError(f"无法识别为 FigMeet 历史清单：{path}")
     if manifest.get("format_version") != SNAPSHOT_FORMAT_VERSION:
         raise ValueError(f"不支持的历史格式版本：{manifest.get('format_version')!r}")
     return manifest
@@ -730,7 +731,11 @@ def render_preview(brief, th, out_png):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
+    # Some Linux font collections expose only their first face (CJK JP).
+    plt.rcParams["font.sans-serif"] = [
+        "Microsoft YaHei", "SimHei", "PingFang SC", "Noto Sans CJK SC",
+        "Source Han Sans SC", "WenQuanYi Micro Hei", "Noto Sans CJK JP", "DejaVu Sans",
+    ]
     plt.rcParams["axes.unicode_minus"] = False
 
     secs = brief["sections"]
@@ -748,7 +753,7 @@ def render_preview(brief, th, out_png):
         t = sec.get("type", "")
         title = sec.get("heading") or sec.get("title") or t
         ax.text(0.8, 8.3, f"[{t}] {title}", fontsize=11, color="#1F3864",
-                fontweight="bold", va="top")
+                fontweight="bold", va="top", clip_on=True)
         lines = []
         for k, pre in (("points", "• "), ("items", "- ")):
             for x in sec.get(k, [])[:5]:
@@ -773,21 +778,21 @@ def render_preview(brief, th, out_png):
                 lines.append(f"{s.get('time', '')} {s.get('title', '')}")
         if t == "table":
             lines.append("列: " + str(sec.get("columns", [])))
-        y = 7.2
-        for ln in lines:
-            ax.text(0.8, y, str(ln)[:28], fontsize=9, color="#333333", va="top")
-            y -= 0.55
-        if t == "figure":
-            ax.add_patch(plt.Rectangle((0.8, 1.0), 7.6, 5.5, fill=True,
-                                       facecolor="#D6E4F0", edgecolor="#2E74B5"))
-            ax.text(4.6, 3.7, "image", ha="center", va="center", fontsize=9, color="#2E74B5")
+        # Let the font determine line spacing. The first line already names the
+        # figure, so a separate placeholder would cover the text in the preview.
+        if lines:
+            body = "\n".join(" ".join(str(ln).split())[:28] for ln in lines[:5])
+            if len(lines) > 5:
+                body += "…"
+            ax.text(0.8, 6.7, body, fontsize=9, color="#333333", va="top",
+                    linespacing=1.3, clip_on=True)
 
     for i, ax in enumerate(axs):
         if i < n:
             one(ax, secs[i])
         else:
             ax.axis("off")
-    fig.suptitle("组会 PPT 轻量预览（内容结构，非逐像素还原）", fontsize=13, color="#1F3864")
+    fig.suptitle("FigMeet · 组会 PPT 结构预览", fontsize=13, color="#1F3864")
     plt.tight_layout(rect=(0, 0, 1, 0.97))
     plt.savefig(out_png, dpi=130, facecolor="white")
     plt.close(fig)
@@ -950,7 +955,7 @@ def build(brief, th, args, base_dir):
 
 
 def main(argv):
-    ap = argparse.ArgumentParser(description="组会 PPT 生成脚本")
+    ap = argparse.ArgumentParser(description="FigMeet · 组会 PPT 生成器")
     ap.add_argument("input", help="brief.yaml 路径")
     ap.add_argument("-o", "--output", required=True, help="输出 .pptx 路径")
     ap.add_argument("--template", default=None,

@@ -8,7 +8,7 @@
 
 <a name="演示视频"></a>
 
-[![六个工作台画面依次展示导入、原文核对、选版、导出、原生图表和样页库。点击打开中文字幕视频。](../assets/readme/guide/preview.gif)](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/90a9d58139f324613c4ad975c9484b8ba6004d51/assets/readme/guide/tour.mp4)
+[![六个工作台画面依次展示导入、原文核对、选版、导出、原生图表和样页库。点击打开中文字幕视频。](../assets/readme/guide/preview.gif)](https://raw.githubusercontent.com/YueQiandesedianzi/FigMeet/main/assets/readme/guide/tour.mp4)
 
 [MP4 文件页](../assets/readme/guide/tour.mp4) · [当前独立版首页](../assets/readme/guide/standalone.png)
 
@@ -78,7 +78,7 @@
 | 从记录、图片生成周报 | [按原文确认要点](#从自己的材料开始) | 任一版工作台、模型和模板 |
 | 已经写好 YAML 提纲 | [Python 生成器](#用-python-生成第一份-ppt) | Python 和根目录依赖 |
 
-**获取当前版本**　用 GitHub 的 **Code → Download ZIP** 下载当前分支并解压，或克隆仓库。请保留 `standalone/`、`examples/`、`plugins/` 和 `scripts/` 的相对位置。[v0.1.4](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4) 的安装包早于本版工作台和样页库。
+**获取当前版本**　用 GitHub 的 **Code → Download ZIP** 下载当前分支并解压，或克隆仓库。请保留 `standalone/`、`examples/`、`plugins/` 和 `scripts/` 的相对位置。[v0.1.4](https://github.com/YueQiandesedianzi/FigMeet/releases/tag/v0.1.4) 的安装包早于本版工作台和样页库。
 
 <a name="科研汇报示例"></a>
 
@@ -90,8 +90,8 @@
 
 | 内置模拟稿 | 适合练习 | 可编辑文件 |
 | --- | --- | --- |
-| [拉伸实验周报](../examples/dsh-materials-report/README.md) | 对照代表曲线与周报中的平均值 | [拉伸周报 · 4 页](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-materials-report/tensile-weekly-starter.pptx) |
-| [积木桥承重对比](../examples/dsh-block-bridge/README.md) | 从第 4 页回查 Word 第 3 段 | [积木桥 · 4 页](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-block-bridge/block-bridge-starter.pptx) |
+| [拉伸实验周报](../examples/dsh-materials-report/README.md) | 对照代表曲线与周报中的平均值 | [拉伸周报 · 4 页](https://raw.githubusercontent.com/YueQiandesedianzi/FigMeet/v0.1.4/examples/dsh-materials-report/tensile-weekly-starter.pptx) |
+| [积木桥承重对比](../examples/dsh-block-bridge/README.md) | 从第 4 页回查 Word 第 3 段 | [积木桥 · 4 页](https://raw.githubusercontent.com/YueQiandesedianzi/FigMeet/v0.1.4/examples/dsh-block-bridge/block-bridge-starter.pptx) |
 
 <a name="brief"></a>
 
@@ -241,11 +241,18 @@ python examples/synthetic-gallery/render.py meeting-samples-3.zip --out out/samp
 
 ## 安装工作台
 
+<details>
+<summary>改名后，已安装的插件和历史记录怎么办？</summary>
+
+按[安装说明](../README.md#安装工作台)更新 Git 远程地址即可，无需移动本地目录。DSH 的 `link:` 仍指向原目录。插件注册名 `@local/group-meeting-ppt-workbench`、技能与快照标识 `group-meeting-ppt`、`GROUP_MEETING_PPT_*` 环境变量都保持兼容。历史版本附件也沿用发布时的文件名。
+
+</details>
+
 **两种方式选一种。** 两版共用同一套工作台，导入材料、确认要点、逐页选版和微调导出的位置相同。下图是两种安装方式的实际启动界面，点图可放大。
 
 | [独立安装](#standalone) | [装进 DeepSeek Harness](#dsh) |
 | :---: | :---: |
-| [![独立版首页，包含材料入口、两份模拟稿和样页库](../assets/readme/guide/standalone.png)](../assets/readme/guide/standalone.png) | [![DSH 左侧选中组会 PPT 工作台，右侧为同一首页](../assets/readme/guide/dsh-installed.png)](../assets/readme/guide/dsh-installed.png) |
+| [![独立版首页，包含材料入口、两份模拟稿和样页库](../assets/readme/guide/standalone.png)](../assets/readme/guide/standalone.png) | [![DSH 左侧选中FigMeet · 组会 PPT，右侧为同一首页](../assets/readme/guide/dsh-installed.png)](../assets/readme/guide/dsh-installed.png) |
 | 在浏览器直接做 PPT，无需安装 DSH | 保留 DSH 侧栏，可在改稿时继续原对话 |
 
 在完整仓库的根目录打开终端。以下命令使用 Windows PowerShell，两种方式都需要 Python 3。先试「拉伸实验周报」时无需模型。
@@ -279,11 +286,11 @@ dsh plugin --profile web add "link:$bundle"
 dsh web --host 127.0.0.1
 ```
 
-打开终端显示的完整地址，点击左侧「组会 PPT 工作台」。`link:` 会引用当前源码目录，请保留该目录。已有链接的用户更新源码后，重启 DSH 并刷新页面即可。从材料生成周报时，在 DSH 中设置默认模型。[安装与排错](../plugins/dsh-workbench/README.md#本机安装)
+打开终端显示的完整地址，点击左侧「FigMeet · 组会 PPT」。`link:` 会引用当前源码目录，请保留该目录。已有链接的用户更新源码后，重启 DSH 并刷新页面即可。从材料生成周报时，在 DSH 中设置默认模型。[安装与排错](../plugins/dsh-workbench/README.md#本机安装)
 
 ### 边改 PPT 边对话
 
-先在 DSH 左侧打开一条会话，再进入「组会 PPT 工作台」，点页顶的 **当前对话**。在第 2 页询问「这页结论能否更短」，就可以在普通聊天里接着问「下一步怎么验证」。两边共用一条会话。收起面板会保留正在编辑的内容，切换主页面前请先导出草稿。
+先在 DSH 左侧打开一条会话，再进入「FigMeet · 组会 PPT」，点页顶的 **当前对话**。在第 2 页询问「这页结论能否更短」，就可以在普通聊天里接着问「下一步怎么验证」。两边共用一条会话。收起面板会保留正在编辑的内容，切换主页面前请先导出草稿。
 
 ![第 2 页旁保留原会话，可选择梳理需求或附加当前页](../assets/readme/guide/dsh-chat.png)
 
@@ -304,7 +311,7 @@ dsh web --host 127.0.0.1
 <details>
 <summary>已有 YAML 提纲时，继续使用原有的命令行或桌面工具</summary>
 
-已有提纲时可以独立运行 Python 生成器。用[示例提纲](../assets/demo_brief.yaml)和 `lab` 模板生成 12 页演示稿，或[直接查看 12 页示例文件](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.4/group-meeting-ppt-demo-12-slides.pptx)。
+已有提纲时可以独立运行 Python 生成器。用[示例提纲](../assets/demo_brief.yaml)和 `lab` 模板生成 12 页演示稿，或[直接查看 12 页示例文件](https://github.com/YueQiandesedianzi/FigMeet/releases/download/v0.1.4/group-meeting-ppt-demo-12-slides.pptx)。
 
 ```sh
 python -m pip install -r requirements.txt
@@ -350,7 +357,7 @@ Tkinter 界面测试需要图形显示环境。v2 的可选往返测试需要 Of
 
 ## 反馈与许可
 
-[提交问题](https://github.com/YueQiandesedianzi/Group-meeting-ppt/issues) · [更新记录](../CHANGELOG.md) · [MIT 许可](../LICENSE)
+[提交问题](https://github.com/YueQiandesedianzi/FigMeet/issues) · [更新记录](../CHANGELOG.md) · [MIT 许可](../LICENSE)
 
 请附操作系统、工具版本、复现步骤和必要报错。涉及研究材料时，只提供脱敏的最小示例。
 
