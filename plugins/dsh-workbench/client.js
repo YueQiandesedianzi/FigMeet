@@ -4,34 +4,109 @@ window.__ModuleLoader__.load({
     const React = require('react');
     const h = React.createElement;
     const id = 'group-meeting-ppt-workbench';
+    const briefCommand = '/ppt-grill-me';
     const api = '/api/group-meeting-materials';
     const css = `
+.gm-layout{display:flex;min-width:0;height:100%;width:100%;position:relative;container:gm-layout / inline-size}
+.gm-view{flex:1;min-width:0;height:100%;container:gm-view / inline-size}
+.gm-chat{box-sizing:border-box;display:flex;flex-direction:column;flex:0 0 clamp(380px,34cqw,560px);min-width:0;min-height:0;
+  border-left:1px solid var(--dsw-alias-border-l3,#dbe3ea);background:var(--dsw-alias-bg-base,#fff)}
+.gm-chat{position:relative}
+.gm-chat:has(.gm-share) :is(.gm-chat-body,.gm-chat-heading,.gm-attach-button,.gm-attach>span){visibility:hidden}
+.gm-attach{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 20px 14px;font-size:13px;line-height:1.5}
+.gm-attach>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.7}
+.gm-attach>span[data-different=true]{color:#a55516;opacity:1;font-weight:600}
+.gm-attach button{display:inline-flex;justify-content:center;align-items:center;gap:6px;cursor:pointer;color:inherit;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600}
+.gm-attach button:disabled{opacity:.48;cursor:default}
+.gm-attach .gm-attach-button{color:#006a63;background:#e5f4ef;white-space:nowrap}
+.gm-attach .gm-attach-button:hover{background:#d5eee6}
+.gm-attach>span{max-width:100%;min-width:0}
+.gm-attach .gm-attach-button[aria-pressed=true]{background:#006a63;color:white}
+.gm-attach>span[role=alert]{color:#9e341a;white-space:normal;opacity:1}
+.gm-attach .gm-hint{color:#315d58;opacity:1;white-space:normal;font-weight:500}
+.gm-share{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;background:#fff;color:#172639;--edge:#dbe3ea;color-scheme:light}
+.gm-share *{box-sizing:border-box}
+.gm-share-head,.gm-share-footer{display:flex;align-items:center;gap:12px;padding:16px 22px}
+.gm-share-head{border-bottom:1px solid var(--edge);font-size:17px}
+.gm-share-head span{font-size:14px;color:#55667a}
+.gm-share-head button{margin-left:auto;background:transparent;padding:0 8px;font-size:22px;font-weight:400}
+.gm-share-scroll{flex:1;min-height:0;overflow:auto;padding:16px 22px;overscroll-behavior:contain}
+.gm-share-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gm-share-options label{cursor:pointer;display:grid;grid-template-columns:17px auto;align-items:center;gap:3px 8px;padding:12px;border:1px solid var(--edge);border-radius:10px;font-size:14px;font-weight:650}
+.gm-share-options label[data-on=true]{border-color:#188277;background:#f1faf7;color:#006a63}
+.gm-share-options input{accent-color:#006a63;margin:0;width:16px;height:16px}
+.gm-share-options small{grid-column:2;color:#55667a;font-weight:400;font-size:12px}
+.gm-share-help{color:#55667a;margin-top:26px}
+.gm-share h3{margin:17px 0 10px;font-size:15px}
+.gm-share-preview{margin-bottom:17px;line-height:1.65;font-size:14px}
+.gm-share-preview img{display:block;width:100%;border:1px solid var(--edge);border-radius:5px}
+.gm-share-copy{margin-top:4px;color:#34465c;white-space:pre-wrap;overflow-wrap:anywhere}
+.gm-share-preview textarea{resize:vertical;width:100%;background:#f8fafb;border:1px solid var(--edge);border-radius:8px;padding:10px 12px;color:inherit;font:inherit;margin-top:6px}
+.gm-share-footer{justify-content:space-between;flex-wrap:wrap;color:#55667a;border-top:1px solid var(--edge)}
+.gm-share-footer button{color:white;background:#006a63;padding:9px 16px;font-size:14px}
+.gm-share [role=alert]{color:#ad3218;flex-basis:100%;margin:0}
+@container gm-layout (max-width:378px){.gm-share-options{grid-template-columns:1fr}.gm-share-scroll{padding:12px}}
+.gm-chat-heading{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 18px 6px}
+.gm-chat-heading strong{font-size:15px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.gm-chat-heading button{cursor:pointer;background:transparent;border:none;color:inherit;font-size:24px;width:32px;height:32px}
+.gm-chat-body{isolation:isolate;display:flex;flex:1;min-height:0;min-width:0}
+.gm-materials .gm-chat-toggle[aria-expanded=true]{color:var(--gm-green);background:var(--gm-mint)}
+@container gm-layout (max-width:940px){
+ .gm-chat{position:absolute;inset:0 0 0 auto;width:min(100%,440px);z-index:5;box-shadow:-8px 0 22px #17263914}
+}
+
 .gm-materials{height:100%;overflow:auto;padding:28px;color:var(--dsw-alias-label-primary,#212f29);background:var(--dsw-alias-bg-base,#fafcfb);font:inherit}
 .gm-materials h1{margin:0 0 6px;font-size:24px}.gm-materials h2{font-size:15px;margin:0 0 12px}.gm-materials p{margin:0 0 12px}.gm-head{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}.gm-workspace{display:grid;grid-template-columns:minmax(200px,290px) minmax(0,1fr);gap:16px}.gm-card{min-width:0;border:1px solid var(--dsw-alias-border-l1,#dce5df);border-radius:10px;padding:15px;background:var(--dsw-alias-bg-layer-1,#fff)}.gm-button{font:inherit;padding:7px 10px;border:1px solid var(--dsw-alias-border-l1,#dce5df);border-radius:7px;color:inherit;background:transparent;cursor:pointer}.gm-primary{background:#176348;color:white;border-color:#176348}.gm-button:disabled{opacity:.55;cursor:default}.gm-rows{display:grid;gap:6px}.gm-row{text-align:left;width:100%;overflow-wrap:anywhere}.gm-row[aria-current=true]{background:#17634818;border-color:#388567}.gm-caption{display:block;opacity:.78;font-size:12px;margin-top:2px}.gm-notice{padding:10px 0}.gm-notice:empty{display:none}.gm-anchor-body{white-space:pre-wrap;overflow-wrap:anywhere;background:#17634810;border-radius:7px;padding:12px;margin-top:10px}.gm-preview{margin-top:12px;max-width:100%;max-height:590px;object-fit:contain;border:1px solid var(--dsw-alias-border-l1,#dce5df);border-radius:6px}.gm-detail{margin-top:17px}.gm-detail h3{margin:0 0 5px;font-size:16px}.gm-error{color:var(--dsw-alias-label-danger,#b53b2f)}
 .gm-transcription{display:grid;gap:6px;margin-top:10px}.gm-transcription textarea{font:inherit;color:inherit;background:transparent;border:1px solid var(--dsw-alias-border-l1,#dce5df);border-radius:6px;padding:8px;resize:vertical}
 .gm-actions{display:flex;flex-wrap:wrap;gap:8px}.gm-review{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,315px);gap:18px}.gm-graph{padding:16px;display:grid;gap:12px;background:var(--dsw-alias-bg-layer-1,#edf4f0);border:1px solid var(--dsw-alias-border-l1,#dce5df);border-radius:10px}.gm-root{justify-self:start;padding:8px 13px;border-radius:7px;background:#176348;color:white;font-weight:650}.gm-branches{margin-left:12px;border-left:1px solid #86ab98;padding-left:18px;display:grid;gap:8px}.gm-node{position:relative;padding:10px;border:1px solid var(--dsw-alias-border-l1,#dce5df);border-radius:8px;background:var(--dsw-alias-bg-base,#fff)}.gm-node:before{position:absolute;left:-19px;top:22px;border-top:1px solid #86ab98;width:18px;content:''}.gm-node[aria-current=true]{border-color:#388567;background:#17634812}.gm-node-head{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-bottom:5px}.gm-handle{cursor:grab;font-size:16px}.gm-pill{font-size:12px;background:#17634818;border-radius:20px;padding:2px 7px}.gm-node-title{background:transparent;border:0;color:inherit;font:inherit;text-align:left;padding:2px 0;cursor:pointer}.gm-node .gm-actions{margin-top:7px}.gm-review textarea{width:100%;min-height:56px;padding:7px;border:1px solid #86ab98;border-radius:6px;background:var(--dsw-alias-bg-base,#fff);color:inherit;font:inherit;resize:vertical}.gm-question{margin-bottom:16px;border-left:3px solid #a67a35}.gm-question p{margin-bottom:6px}.gm-evidence .gm-rows{margin-bottom:8px}.gm-layouts{display:grid;gap:9px}.gm-preview-small{max-height:380px}
-@media(max-width:850px){.gm-review{grid-template-columns:1fr}}
+@container gm-view (max-width:850px){.gm-review{grid-template-columns:1fr}}
 .gm-review textarea{box-sizing:border-box}
-@media(max-width:650px){.gm-workspace{grid-template-columns:1fr}.gm-materials{padding:15px}}
+@container gm-view (max-width:650px){.gm-workspace{grid-template-columns:1fr}.gm-materials{padding:15px}}
 .gm-deck{display:grid;grid-template-columns:minmax(200px,245px) minmax(0,1fr);gap:18px;align-items:start}.gm-deck-page{display:grid;gap:14px}.gm-deck-page .gm-actions{align-items:center}.gm-layout-control{display:flex;gap:9px;align-items:center}.gm-layout-control select{padding:6px 10px;border:1px solid #89a89a;border-radius:7px;background:var(--dsw-alias-bg-base,#fff);color:inherit;font:inherit}.gm-layout-stage{display:grid;place-items:center;padding:16px;background:var(--dsw-alias-bg-base,#eef3f0);border:1px solid var(--dsw-alias-border-l1,#dce5df);border-radius:8px}.gm-paper{width:min(100%,960px);aspect-ratio:16/9;display:flex;flex-direction:column;background:#fff;color:#111;border:1px solid #d6dfd8;box-shadow:0 6px 18px #142c2010;container-type:inline-size;overflow:hidden}.gm-paper-title{text-align:center;padding:1.25% 0 1.05%;font:700 4.1cqw 'Microsoft YaHei',sans-serif;border-bottom:3px solid #800000}.gm-paper-body{display:grid;grid-template-columns:minmax(0,1fr);gap:1cqw 3cqw;min-height:0;flex:1;padding:2.2% 4.5% 4%;font:400 2.55cqw/1.45 'Microsoft YaHei',sans-serif;align-content:start}.gm-paper-topic{font-weight:700;color:#0000cc;margin-bottom:1.35cqw}.gm-paper-point{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto}.gm-paper-body.gm-evidence-layout{grid-template-columns:1.35fr 1fr}.gm-paper-body.gm-evidence-layout .gm-paper-point{max-height:33cqw}.gm-paper-evidence{font-size:1.85cqw;overflow:auto;max-height:33cqw}.gm-paper-evidence ul{padding-left:1.3em;margin:0;overflow-wrap:anywhere}.gm-paper-figure{min-width:0;min-height:0;display:grid;place-items:center}.gm-paper-figure img{width:100%;height:100%;object-fit:contain;min-height:0}.gm-paper-body.gm-figure-side{grid-template-columns:1.5fr 1fr;grid-template-rows:auto minmax(0,1fr);align-content:stretch}.gm-figure-side .gm-paper-topic,.gm-figure-wide .gm-paper-topic{margin-bottom:.2cqw}.gm-paper-body.gm-figure-wide{grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch}.gm-figure-wide .gm-paper-point{max-height:7cqw}.gm-download-status:empty{display:none}
 /* Reserve the first row for the topic wrapper so the figure sits left of the point. */
 .gm-figure-side > :first-child{grid-column:1/-1}
-@media(max-width:850px){.gm-deck{grid-template-columns:1fr}}
+@container gm-view (max-width:850px){.gm-deck{grid-template-columns:1fr}}
 .gm-edit-area{display:grid;grid-template-columns:minmax(155px,200px) minmax(0,1fr) minmax(175px,220px);gap:16px;align-items:start}.gm-edit-paper{position:relative}.gm-edit-rule{position:absolute;top:13.9%;left:0;width:100%;border-top:3px solid #800000;box-shadow:0 2px 2px #0003;pointer-events:none}.gm-edit-object{position:absolute;box-sizing:border-box;display:block;min-width:0;padding:0;border:0;background:transparent;color:inherit;text-align:left;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;line-height:1.3}.gm-edit-object[data-role=chapter]{text-align:center;line-height:1.22}.gm-edit-object[data-role=chapter]:is(button,textarea){padding-top:.5cqw}.gm-edit-object:is(button,textarea){outline:0;cursor:text;border-radius:2px}.gm-edit-object:is(button,textarea):is(:hover,:focus-visible,[aria-pressed=true]){outline:1px solid #248b64;outline-offset:4px}.gm-edit-object textarea,.gm-edit-object:is(textarea){resize:none}.gm-edit-object[role=note]{pointer-events:none}.gm-edit-object:where(img){object-fit:contain}.gm-editor-tools{display:grid;gap:13px}.gm-editor-tools label{display:grid;gap:5px}.gm-editor-tools label :is(select,input){max-width:100%;padding:6px;border:1px solid #89a89a;border-radius:6px;color:inherit;background:var(--dsw-alias-bg-base,#fff);font:inherit}.gm-editor-tools input[type=color]{width:100%;height:34px;padding:3px}.gm-edit-stage{padding:12px}.gm-edit-caption{margin-top:8px}.gm-edit-file input{display:none}
-@media(max-width:1100px){.gm-edit-area{grid-template-columns:minmax(145px,180px) minmax(0,1fr)}.gm-editor-tools{grid-column:2}}
-@media(max-width:680px){.gm-edit-area{grid-template-columns:1fr}.gm-editor-tools{grid-column:auto}}
+@container gm-view (max-width:1100px){.gm-edit-area{grid-template-columns:minmax(145px,180px) minmax(0,1fr)}.gm-editor-tools{grid-column:2}}
+@container gm-view (max-width:680px){.gm-edit-area{grid-template-columns:1fr}.gm-editor-tools{grid-column:auto}}
 .gm-edit-object:is(button){display:flex;align-items:flex-start}.gm-edit-object:is(button)[data-role=chapter]{justify-content:center}
 .gm-import-form{display:grid;gap:8px}.gm-import-form details div{display:grid;gap:8px;margin-top:8px}.gm-native-table{width:100%;height:100%;border-collapse:collapse;font:inherit}.gm-native-table :is(th,td){border:1px solid #cbd2d9;text-align:center;padding:1px 3px}.gm-native-table th{color:#0000cc;background:#f4f7fa}.gm-bar-preview{display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:.45cqw;height:100%}.gm-bar-groups{display:flex;justify-content:space-around;align-items:stretch;border-bottom:1px solid #aab6bf;background:repeating-linear-gradient(to top,#fff 0,#fff calc(20% - 1px),#e2e8ee calc(20% - 1px),#e2e8ee 20%)}.gm-bar-group{display:flex;align-items:end;justify-content:center;gap:3%;flex:1}.gm-bar{position:relative;width:25%;min-height:1px}.gm-bar-value{position:absolute;bottom:100%;width:100%;text-align:center}.gm-bar-labels,.gm-bar-legend{display:flex;justify-content:space-around;text-align:center;gap:4px}.gm-bar-legend{justify-content:center;gap:1cqw}.gm-bar-key{display:inline-block;width:.85cqw;height:.85cqw;margin-right:.3cqw}
 .gm-diagram-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.gm-diagram-picker{width:min(900px,calc(100vw - 36px));max-height:calc(100vh - 48px);overflow:auto;color:inherit;background:var(--dsw-alias-bg-base,#fff);border:1px solid #bbcfc4;border-radius:10px;box-sizing:border-box;padding:16px;z-index:30}.gm-diagram-picker::backdrop{background:#152b23a0}.gm-diagram-picker-header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}.gm-diagram-picker-header h2{margin:0 auto 0 0}.gm-diagram-picker-header label{display:grid;gap:3px}.gm-source-canvas{display:block;width:100%;height:auto;background:white;border:1px solid #c4d5cb;box-sizing:border-box;touch-action:none;cursor:crosshair}.gm-diagram-picker .gm-actions{margin-top:10px}
+
+.gm-instruction{font-size:15px;margin-bottom:18px;background:white;border-radius:10px;border:1px solid var(--gm-line);padding:12px 18px}
+.gm-instruction summary,.gm-brief summary{font-weight:650;cursor:pointer;color:#006a63}
+.gm-instruction summary small{color:#56677b;margin-left:10px;font-weight:400}
+.gm-instruction p{font-size:14px;color:var(--gm-muted);margin:10px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.gm-brief{font:15px/1.6 Arial,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#172639;background:#fff}
+.gm-brief .gm-chat-heading{height:69px;border-bottom:1px solid #dbe3ea;padding:0 22px;flex:none}
+.gm-brief .gm-chat-heading strong{font-size:18px}
+.gm-brief-scroll{display:flex;flex-direction:column;gap:16px;padding:22px;min-height:0;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.gm-brief-scroll p{font-size:14px;color:#526377;margin:0}
+.gm-brief-scroll [role=alert]{color:#a23518}
+.gm-brief-scroll label{font-weight:650}
+.gm-brief-scroll details{font-size:14px}
+.gm-brief-scroll details p{margin-top:10px}
+.gm-brief-scroll textarea,.gm-instruction textarea{font-family:inherit;font-size:15px;font-weight:400;line-height:1.6;color:#172639;
+ display:block;resize:vertical;width:100%;box-sizing:border-box;border:1px solid #c9d6df;border-radius:8px;background:white;padding:10px 12px;margin-top:8px}
+.gm-brief-scroll textarea[readonly]{background:#f6f8fa;border-color:#e5ebef}
+.gm-brief-scroll .gm-button{font:600 14px/1.5 Arial,"Microsoft YaHei",sans-serif;cursor:pointer;border-radius:8px;padding:8px 14px;
+ border:1px solid #dbe3ea;background:white;color:#172639;align-self:flex-start}
+.gm-brief-scroll .gm-button:disabled{opacity:.55;cursor:default}
+.gm-brief-scroll .gm-primary{background:#006a63;border-color:#006a63;color:white}
+.gm-brief-scroll :is(textarea,button):focus-visible{outline:2px solid #188978;outline-offset:2px}
+.gm-clarify{border-radius:10px;background:#e9f5f2;padding:16px}
+.gm-clarify small{font-size:13px;color:#006a63;font-weight:650}
+.gm-clarify h2{font-size:18px;line-height:1.45;margin:5px 0 9px}
+.gm-clarify textarea,.gm-clarify .gm-actions{margin-top:14px}
 /* The workbench and the offline gallery share a light background and teal controls. */
 .gm-materials {
   box-sizing:border-box;color:var(--gm-ink);line-height:1.5;--gm-sheet:#fff;
   --gm-ink:#172639;--gm-muted:#55667a;--gm-line:#dbe3ea;--gm-green:#006a63;--gm-mint:#e3f3ef;
   background:#f4f6f8;font-family:Inter,"Segoe UI",Arial,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;
-  color-scheme:light;font-size:15px;padding:0 clamp(18px,3.35vw,56px) 30px;
+  color-scheme:light;font-size:15px;padding:0 clamp(18px,3.35cqw,56px) 30px;
 }
 .gm-materials .gm-head {
-  background:white;margin:0 clamp(-56px,-3.35vw,-18px) 26px;padding:17px clamp(18px,3.35vw,56px);
+  background:white;margin:0 clamp(-56px,-3.35cqw,-18px) 26px;padding:17px clamp(18px,3.35cqw,56px);
   min-height:72px;box-sizing:border-box;gap:12px 22px;border-bottom:1px solid var(--gm-line);
 }
 .gm-materials .gm-card{background:var(--gm-sheet);border-color:var(--gm-line);border-radius:12px;padding:20px}
@@ -51,7 +126,7 @@ window.__ModuleLoader__.load({
 .gm-materials .gm-file-name{font-weight:570;overflow-wrap:anywhere}
 .gm-materials[data-stage=review] .gm-question{background:var(--gm-mint);border:1px solid #cce5d7;margin-bottom:18px}
 .gm-materials .gm-question h2{color:var(--gm-green);margin-bottom:7px}
-.gm-materials .gm-question-text{font-size:clamp(17px,2vw,23px);font-weight:680;line-height:1.35}
+.gm-materials .gm-question-text{font-size:clamp(17px,2cqw,23px);font-weight:680;line-height:1.35}
 .gm-materials .gm-question-note{color:var(--gm-muted)}
 .gm-materials .gm-question .gm-actions,.gm-materials .gm-question .gm-primary{margin-top:10px}
 .gm-materials .gm-review{align-items:start;grid-template-columns:minmax(0,1fr) minmax(215px,.36fr)}
@@ -98,11 +173,11 @@ window.__ModuleLoader__.load({
 .gm-draft-status strong{display:block;color:var(--gm-ink)}
 .gm-draft-status p{margin:3px 0 0;color:var(--gm-muted);font-size:13px}
 .gm-draft-status .gm-actions{margin-top:9px}
-.gm-layout-stage{padding:clamp(11px,2vw,24px);background:#eef2f6;border-color:var(--gm-line);border-radius:10px}
+.gm-layout-stage{padding:clamp(11px,2cqw,24px);background:#eef2f6;border-color:var(--gm-line);border-radius:10px}
 .gm-paper{box-sizing:border-box;border:1px solid var(--gm-line);box-shadow:0 6px 16px #16352318}
 .gm-materials .gm-canvas-card{padding:14px}
 .gm-canvas-card .gm-page-heading{margin-bottom:10px}
-.gm-canvas-card .gm-edit-stage{padding:clamp(8px,1.2vw,16px)}
+.gm-canvas-card .gm-edit-stage{padding:clamp(8px,1.2cqw,16px)}
 .gm-canvas-card .gm-edit-caption{margin:10px 1px 0;color:var(--gm-muted);opacity:1}
 .gm-editor-tools{gap:10px}
 .gm-editor-tools label{min-width:0;font-size:13px;font-weight:600}
@@ -112,11 +187,11 @@ window.__ModuleLoader__.load({
 }
 .gm-editor-tools .gm-import-form summary{cursor:pointer;color:var(--gm-green);font-size:13px;font-weight:650}
 .gm-materials .gm-diagram-picker{background:var(--gm-sheet);border-color:var(--gm-line);border-radius:14px}
-@media(max-width:1220px){
+@container gm-view (max-width:1220px){
   .gm-edit-area{grid-template-columns:minmax(142px,180px) minmax(0,1fr)}
   .gm-editor-tools{grid-column:2}
 }
-@media(max-width:850px){
+@container gm-view (max-width:850px){
   .gm-materials :is(.gm-workspace,.gm-review,.gm-deck,.gm-edit-area){grid-template-columns:minmax(0,1fr)}
   .gm-materials .gm-page-nav .gm-rows{display:flex;overflow-x:auto;padding:2px 2px 5px}
   .gm-materials .gm-page-row{flex:0 0 min(160px,78%);width:auto}
@@ -132,7 +207,7 @@ window.__ModuleLoader__.load({
 .gm-mark{width:36px;height:36px;padding:5px;border-radius:9px;color:white;box-sizing:border-box;background:var(--gm-green)}
 .gm-flow{list-style:none;margin:0;padding:0;gap:16px;color:var(--gm-muted);font-size:14px}
 .gm-flow li{display:flex;align-items:center;gap:8px}
-.gm-flow li+li:before{content:"";background:var(--gm-line);height:1px;width:clamp(12px,2vw,38px);margin-right:8px}
+.gm-flow li+li:before{content:"";background:var(--gm-line);height:1px;width:clamp(12px,2cqw,38px);margin-right:8px}
 .gm-flow b{border:1px solid var(--gm-line);font:600 12px/22px Arial;width:22px;text-align:center;border-radius:50%}
 .gm-flow [aria-current]{color:var(--gm-green);font-weight:650}
 .gm-flow [aria-current] b{background:var(--gm-green);color:white;border-color:var(--gm-green)}
@@ -200,8 +275,8 @@ window.__ModuleLoader__.load({
   .gm-materials .gm-launch .gm-actions button{padding:8px 10px;flex:auto}
   .gm-materials .gm-launch{padding:18px}
 }
-@media(max-width:910px){.gm-materials .gm-flow{display:none}}
-@media(max-width:620px){
+@container gm-view (max-width:910px){.gm-materials .gm-flow{display:none}}
+@container gm-view (max-width:620px){
   .gm-materials .gm-head{margin-bottom:16px;padding-block:12px}
   .gm-materials .gm-brand h1{font-size:19px}
   .gm-materials .gm-gallery{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}
@@ -218,7 +293,7 @@ window.__ModuleLoader__.load({
       });
       if (!response.ok) {
         const error = await response.json().catch(() => ({}));
-        throw new Error(error.error || 'DSH 材料服务不可用。');
+        throw new Error(error.error || '工作台材料服务不可用。');
       }
       return asImage ? response.blob() : response.json();
     }
@@ -449,7 +524,7 @@ window.__ModuleLoader__.load({
       onClick, Boolean(busy), { key, className: 'gm-button gm-row gm-page-row', 'aria-current': selected });
     }
 
-    function DraftEditor({ draft, number, setNumber, changes, setChanges, busy, error, onImport, onReadDiagram, onImportDiagram }) {
+    function DraftEditor({ paper, draft, number, setNumber, changes, setChanges, busy, error, onImport, onReadDiagram, onImportDiagram }) {
       const [role, setRole] = React.useState(null);
       const [typing, setTyping] = React.useState(false);
       const [showDiagramPicker, setShowDiagramPicker] = React.useState(false);
@@ -532,7 +607,7 @@ window.__ModuleLoader__.load({
         h('section', { className: 'gm-card gm-canvas-card', 'aria-label': `第 ${number} 页画布` },
           h('div', { className: 'gm-page-heading' }, h('h2', null, '画布'), h('span', null, `第 ${number} / ${draft.pages.length} 页`)),
           h('div', { className: 'gm-layout-stage gm-edit-stage' },
-            h('article', { className: 'gm-paper gm-edit-paper', 'data-sample': sample },
+            h('article', { ref: paper, className: 'gm-paper gm-edit-paper', 'data-sample': sample },
               !sample && h('div', { className: 'gm-edit-rule' }),
               page.diagram.length > 0 && h(VectorPreview, { objects: page.diagram, size: [1280, 720], overlay: true }),
               page.picture && h('img', { className: 'gm-edit-object', style: position(page.picture.box), src: page.picture.src, alt: '原图' }),
@@ -695,7 +770,107 @@ window.__ModuleLoader__.load({
               preview && h('img', { className: 'gm-preview gm-preview-small', src: preview, alt: evidence.label })))));
     }
 
-    function Materials() {
+    // Standalone has no DSH session. Only explicit notes and completed rounds
+    // go to the configured provider. Keep the scratchpad in this tab.
+    function BriefPanel({ open, close, useDraft }) {
+      const [notes, setNotes] = React.useState('');
+      const [turns, setTurns] = React.useState([]);
+      const [result, setResult] = React.useState(null);
+      const [answer, setAnswer] = React.useState('');
+      const [pending, setPending] = React.useState(false);
+      const [error, setError] = React.useState('');
+      const [copied, setCopied] = React.useState(false);
+      const draftField = React.useRef(null);
+      const active = React.useRef(null);
+      const question = result?.question;
+      React.useEffect(() => () => active.current?.abort(), []);
+      function reset() {
+        active.current?.abort();
+        active.current = null;
+        setTurns([]); setAnswer(''); setResult(null); setPending(false); setError(''); setCopied(false);
+      }
+      async function ask(finish = false, reply = answer.trim()) {
+        if (pending || !notes.trim()) return;
+        const next = question && reply ? [...turns, {
+          question: question.text, recommendation: question.recommendation, answer: reply,
+        }] : turns;
+        const controller = new AbortController();
+        active.current = controller;
+        setPending(true); setError(''); setCopied(false);
+        try {
+          const value = await post({ action: 'brief/clarify', notes, discussion: next, finish }, controller.signal);
+          if (controller.signal.aborted) return;
+          setResult(value); setTurns(next); setAnswer('');
+        } catch (reason) {
+          if (!controller.signal.aborted) setError(reason.message);
+        } finally {
+          if (!controller.signal.aborted) setPending(false);
+        }
+      }
+      async function copy() {
+        try {
+          await navigator.clipboard.writeText(result.draft);
+          setCopied(true);
+        } catch {
+          draftField.current?.select();
+          setError('已选中指令，请手动复制。');
+        }
+      }
+      if (!open) return null;
+      const primary = { className: 'gm-button gm-primary' };
+      const disabled = pending || !notes.trim();
+      return h('aside', { className: 'gm-chat gm-brief', 'aria-label': '梳理需求' },
+        h('div', { className: 'gm-chat-heading' }, h('strong', null, '梳理需求'),
+          h('button', { type: 'button', onClick: close, 'aria-label': '收起需求梳理' }, '×')),
+        h('div', { className: 'gm-brief-scroll' },
+          h('label', null, result ? '最初的想法' : '你的想法', h('textarea', { rows: 4, value: notes, maxLength: 6000,
+            placeholder: '例如，下周组会只有五分钟。两组拉伸曲线都想放，合成过程不讲……',
+            readOnly: Boolean(result) || pending,
+            onChange: e => setNotes(e.target.value) })),
+          !result && h(React.Fragment, null,
+            h('p', null, '只把这里的想法和后续回答交给已配置的模型。不会自动读取材料或幻灯片。'),
+            h('div', { className: 'gm-actions' },
+              control('开始梳理', () => ask(), disabled, primary),
+              control('先出指令', () => ask(true), disabled))),
+          turns.length > 0 && h('details', null, h('summary', null, '已回答 ' + turns.length + ' 个问题'),
+            turns.map((turn, i) => h('div', { key: i }, h('p', null, turn.question), h('strong', null, turn.answer)))),
+          question && h('section', { className: 'gm-clarify' },
+            h('small', null, '第 ' + (turns.length + 1) + ' 个问题'),
+            h('h2', null, question.text),
+            h('p', null, question.recommendation),
+            h('textarea', { value: answer, maxLength: 2000, rows: 2, disabled: pending, 'aria-label': '补充回答',
+              placeholder: '写下你的决定，也可以补充或纠正之前的要求。', onChange: e => setAnswer(e.target.value) }),
+            h('div', { className: 'gm-actions' }, answer.trim()
+              ? control('补充回答', () => ask(), pending, primary)
+              : control('按建议来', () => ask(false, '采纳本轮建议。'), pending, primary),
+            control('先出指令', () => ask(true), pending))),
+          pending && h('div', { role: 'status' }, '正在梳理… ', control('停止', () => {
+            active.current?.abort(); setPending(false);
+          })),
+          error && h('p', { role: 'alert' }, error),
+          result && h(React.Fragment, null,
+            h('label', null, question ? '指令草稿' : '制稿指令', h('textarea', {
+              ref: draftField, value: result.draft, readOnly: !!question, rows: question ? 4 : 10,
+              maxLength: 4000, onChange: e => { setCopied(false); setResult({ draft: e.target.value, question: null }); },
+            })),
+            !question && h('div', { className: 'gm-actions' },
+              control(copied ? '已复制' : '复制指令', copy, !result.draft.trim()),
+              useDraft && control('填入制稿指令', () => useDraft(result.draft), !result.draft.trim(), primary)),
+            !question && h('p', null, '可直接编辑指令。首次梳理材料时，可以在材料页使用这段文字。'),
+            control(question ? '返回修改想法' : '继续补充', () => {
+              // Keep the user's corrections when reopening the notes.
+              const kept = turns.map(t => t.answer === '采纳本轮建议。' ? t.recommendation : t.answer);
+              const updated = question ? [notes, ...kept, answer.trim()].filter(Boolean).join('\n') : result.draft;
+              if (updated.length > 6000) { setError('问答较长，请选「先出指令」再继续补充。'); return; }
+              setNotes(updated); reset();
+            }, pending))),
+      );
+    }
+
+    function Materials({ chatToggle, pane, localOpen, closeLocal }) {
+      const [brief, setBrief] = React.useState('');
+      const briefField = React.useRef(null);
+      const paper = React.useRef(null);
       const [group, setGroup] = React.useState(null);
       const [file, setFile] = React.useState(null);
       const [document, setDocument] = React.useState(null);
@@ -783,6 +958,7 @@ window.__ModuleLoader__.load({
           const selection = await post({ action: 'pick', configured }, signal);
           if (signal.aborted || selection.cancelled) return;
           setGroup(selection);
+          setBrief('');
           setFile(null);
           setDocument(null);
           setPreview(null);
@@ -839,7 +1015,10 @@ window.__ModuleLoader__.load({
             layouts: choices }, signal, true);
           if (signal.aborted) return;
           download(blob, '组会PPT初稿.pptx');
-          setGenerated({ file: blob, revision: review.revision, layouts: choices, pageIds: handoff.pages.map(page => page.id) });
+          // Keep only the records bound to each generated page, even if the review is reordered later.
+          const records = handoff.pages.map(page => page.references
+            .filter(ref => ref.kind !== 'image' && ref.kind !== 'answer' && ref.text).map(ref => ref.text));
+          setGenerated({ file: blob, revision: review.revision, layouts: choices, pageIds: handoff.pages.map(page => page.id), records });
         });
       }
 
@@ -859,7 +1038,8 @@ window.__ModuleLoader__.load({
             if (signal.aborted) return;
             const result = await post({ action: 'deck/inspect', draft: encoded }, signal);
             if (signal.aborted) return;
-            setEditDraft({ ...result, file, encoded, returnStage, pageIds });
+            setEditDraft({ ...result, file, encoded, returnStage, pageIds, example,
+              records: file === generated?.file ? generated.records : null });
             setChanges({});
             setEditedExported(false);
           }
@@ -904,12 +1084,12 @@ window.__ModuleLoader__.load({
         });
       }
 
-      async function storeMergedDraft(merged, signal) {
+      async function storeMergedDraft(merged, signal, strip = false) {
         const encoded = await encodeDraft(merged);
         if (signal.aborted) return false;
         const result = await post({ action: 'deck/inspect', draft: encoded }, signal);
         if (signal.aborted) return false;
-        setEditDraft({ ...editDraft, ...result, encoded, imported: merged });
+        setEditDraft({ ...editDraft, ...result, encoded, imported: merged, ...(strip && { records: null, example: null }) });
         setEditedExported(false);
         return true;
       }
@@ -935,7 +1115,7 @@ window.__ModuleLoader__.load({
       function stripSources() {
         return operate('正在移除全稿来源', async signal => {
           const merged = await post({ action: 'deck/strip-sources', draft: editDraft.encoded }, signal, true);
-          if (await storeMergedDraft(merged, signal)) setChanges(previous => Object.fromEntries(
+          if (await storeMergedDraft(merged, signal, true)) setChanges(previous => Object.fromEntries(
             Object.entries(previous).filter(([, patch]) => Object.keys(patch.fields ?? {}).length)
               .map(([page, patch]) => [page, { fields: patch.fields }])));
         });
@@ -999,11 +1179,13 @@ window.__ModuleLoader__.load({
         control(h(React.Fragment, null, glyph('file'), '打开 PPT 初稿'), () => draftPicker.current.click(), Boolean(busy)),
         editDraft && control('继续微调', () => setStage('edit'), Boolean(busy), { className: 'gm-button gm-primary' }));
 
-      return h('main', { className: 'gm-materials', 'data-stage': stage },
+      const slide = React.useMemo(() => stage === 'edit' && !busy && editDraft
+        ? slideSource(editDraft, editPageNumber, changes, paper) : null, [stage, busy, editDraft, editPageNumber, changes]);
+      const view = h('main', { className: 'gm-materials', 'data-stage': stage },
         h('style', null, css),
         h('header', { className: 'gm-head' },
           h('div', { className: 'gm-brand' }, h('h1', null, glyph('chart', 'gm-mark'), '组会 PPT 工作台'),
-            !starting && h('small', null, { materials: '本周材料', review: '梳理与确认要点', layouts: '选择版式', edit: '手动微调' }[stage])),
+            !starting && h('small', null, { materials: '本周材料', review: '梳理与确认要点', layouts: '选择版式', edit: '手动微调' }[stage]), chatToggle),
           starting ? h('ol', { className: 'gm-flow', 'aria-label': '制作流程' },
             ['导入材料', '确认要点', '逐页选版', '微调导出'].map((label, i) =>
               h('li', { key: label, 'aria-current': i === 0 ? 'step' : undefined }, h('b', null, i + 1), label))) :
@@ -1011,7 +1193,7 @@ window.__ModuleLoader__.load({
             sampleHTML && control(h(React.Fragment, null, glyph('grid'), '组会样页库'), () => browse(), Boolean(busy)),
             importActions,
             stage === 'materials' && group && control(review ? '继续确认要点' : 'AI 梳理本周材料',
-              () => reviewAction('start', { transcriptions }), Boolean(busy), { className: 'gm-button gm-primary' }),
+              () => reviewAction('start', { transcriptions, ...(!review && brief.trim() && { brief: brief.trim() }) }), Boolean(busy), { className: 'gm-button gm-primary' }),
             stage === 'review' && control('查看本周材料', () => { setDraftItem(null); setAnchor(null); setPreview(null); setStage('materials'); }, Boolean(busy || draftItem)),
             stage === 'review' && control('进入版式选择', () => reviewAction('handoff'), Boolean(busy || draftItem) || !review.items.some(item => item.status === 'accepted'), { className: 'gm-button gm-primary' }),
             stage === 'layouts' && control('返回导图', () => { setPreview(null); setStage('review'); }, Boolean(busy)),
@@ -1035,6 +1217,12 @@ window.__ModuleLoader__.load({
             sandbox: 'allow-scripts allow-downloads', referrerPolicy: 'no-referrer', srcDoc: sampleHTML })),
         h('div', { className: 'gm-notice', role: 'status' }, busy),
         error && h('p', { className: 'gm-error', role: 'alert' }, error),
+        stage === 'materials' && group && (!review || review.brief) && h('details', { className: 'gm-instruction', ref: briefField },
+          h('summary', null, '制稿指令', h('small', null, review ? '本次已采用' : brief.trim() ? '已填写 · 待梳理' : '选填')),
+          review ? h('p', null, review.brief) : h(React.Fragment, null,
+            h('textarea', { 'aria-label': '制稿指令', rows: Math.min(12, Math.max(4, brief.split('\n').length + 2)), maxLength: 4000, value: brief, disabled: Boolean(busy),
+              placeholder: '粘贴核对过的指令，或直接写下这次汇报的重点、限制和需要讨论的问题。', onChange: e => setBrief(e.target.value) }),
+            h('p', null, '点击「AI 梳理本周材料」后，指令将随材料提交给模型，并保存在本次确认记录中。指令只用于筛选和组织要点。'))),
         stage === 'review' && h(ReviewMap, { review, busy, update: reviewAction, openEvidence, evidence, preview, draftItem, setDraftItem }),
         stage === 'layouts' && (generated && !draftMatches || hasUnexportedEdits && oldDraft) &&
           h('section', { className: 'gm-card gm-draft-status', 'aria-label': '初稿状态' },
@@ -1046,7 +1234,7 @@ window.__ModuleLoader__.load({
               hasUnexportedEdits && control('导出旧稿', exportEdits, Boolean(busy), { className: 'gm-button gm-primary' }))),
         stage === 'layouts' && h(LayoutStage, { handoff, pageId: layoutPageId, setPageId: setLayoutPageId,
           choices, setChoices, selection: group.selection, busy, downloaded: draftMatches }),
-        stage === 'edit' && h(DraftEditor, { draft: editDraft, number: editPageNumber, setNumber: setEditPageNumber,
+        stage === 'edit' && h(DraftEditor, { paper, draft: editDraft, number: editPageNumber, setNumber: setEditPageNumber,
           changes, busy, error, onImport: importEvidence,
           onReadDiagram: readDiagram, onImportDiagram: importDiagram, setChanges: update => {
           setEditedExported(false);
@@ -1087,13 +1275,327 @@ window.__ModuleLoader__.load({
                   },
                 })) : h('div', { className: 'gm-anchor-body' }, anchor.text)),
             preview && h('img', { className: 'gm-preview', src: preview, alt: anchor?.label ?? file.relative }))));
+      return h(React.Fragment, null, h('div', { className: 'gm-view' }, view), pane?.(slide),
+        closeLocal && h(BriefPanel, { open: localOpen, close: closeLocal,
+          useDraft: stage === 'materials' && group && !review && !busy && !brief.trim() ? text => {
+            setBrief(text);
+            briefField.current.open = true;
+            briefField.current.querySelector('textarea')?.focus();
+            closeLocal();
+          } : null }));
+    }
+
+    // Build a projection only for the current page. Never expose the PPTX,
+    // speaker notes, file handles, paths or a report's other references.
+    function slideSource(draft, number, changes, paper) {
+      const page = draft.pages[number - 1];
+      if (!page || page.number !== number) return null;
+      const value = (entry, name) => changes[entry.number]?.fields?.[name]?.text ?? entry.fields[name]?.text ?? '';
+      const heading = entry => [value(entry, 'chapter'), value(entry, 'topic')].filter(Boolean).join(' · ');
+      return {
+        number, count: draft.pages.length,
+        title: value(page, page.picture?.sampleId ? 'chapter' : 'topic'),
+        capture: () => capturePaper(paper.current, number),
+        text: () => [heading(page), value(page, 'body'), ...page.labels.map(label => label.text)].filter(Boolean).join('\n'),
+        outline: () => draft.pages.map(entry => entry.number + '. ' + heading(entry)).join('\n'),
+        async records(signal) {
+          const lines = [];
+          for (const graphic of page.graphics) {
+            if (graphic.kind === 'table') lines.push(graphic.rows.map(row => row.join('\t')).join('\n'));
+            else for (const series of graphic.series ?? []) {
+              const points = series.values.map((n, i) => (series.labels[i] ?? i + 1) + ' = ' + (n ?? '缺失'));
+              lines.push([series.title, ...points].filter(Boolean).join('  '));
+            }
+          }
+          if (draft.example) {
+            const result = await post({ action: 'examples/records', example: draft.example, page: number }, signal);
+            lines.push(...result.lines);
+          } else if (draft.records) {
+            lines.push(...(draft.records[number - 1] ?? []));
+          }
+          return lines.join('\n');
+        },
+      };
+    }
+
+    // Rasterize just the rendered slide, including unsaved text and chart
+    // layers. Rebuild a passive, self-contained node tree without page chrome.
+    async function capturePaper(paper, number) {
+      if (!paper?.isConnected) throw new Error('请先打开需要讨论的页面。');
+      const rect = paper.getBoundingClientRect();
+      if (!rect.width || !rect.height) throw new Error('当前页还未显示完成，请稍后再试。');
+      const props = ('display position top left right bottom width height box-sizing margin padding border border-collapse ' +
+        'background-color color text-align font-family font-size font-weight line-height letter-spacing white-space ' +
+        'overflow-wrap align-items justify-content flex-direction gap grid-template-rows vertical-align object-fit').split(' ');
+      function freeze(node) {
+        if (node.nodeType === 3) return document.createTextNode(node.textContent);
+        const name = node.localName;
+        if (!['article','div','button','textarea','img','canvas','table','thead','tbody','tr','th','td','span','i'].includes(name)) {
+          throw new Error('当前页包含暂不支持的绘图对象，请改用文字或数据。');
+        }
+        const copy = document.createElement(name === 'canvas' ? 'img' : ['button','textarea'].includes(name) ? 'div' : name);
+        const style = getComputedStyle(node);
+        for (const key of props) copy.style.setProperty(key, style.getPropertyValue(key));
+        copy.style.overflow = 'hidden';
+        if (style.backgroundImage.startsWith('repeating-linear-gradient(')) copy.style.backgroundImage = style.backgroundImage;
+        if (name === 'canvas') copy.src = node.toDataURL('image/png');
+        else if (name === 'img') {
+          if (!node.src.startsWith('data:image/png;base64,') || !node.naturalWidth) throw new Error('原图未加载，请稍后重试。');
+          copy.src = node.src;
+        } else if (name === 'textarea') copy.textContent = node.value;
+        else for (const child of node.childNodes) copy.append(freeze(child));
+        return copy;
+      }
+      const sheet = freeze(paper);
+      const markup = new XMLSerializer().serializeToString(sheet);
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" preserveAspectRatio="none" viewBox="0 0 ' +
+        rect.width + ' ' + rect.height + '"><foreignObject width="100%" height="100%">' + markup + '</foreignObject></svg>';
+      const image = new Image();
+      image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = 1600;
+      canvas.height = 900;
+      canvas.getContext('2d').drawImage(image, 0, 0);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) throw new Error('截图失败，请重试。');
+      return new File([blob], 'slide-' + number + '.png', { type: 'image/png' });
+    }
+
+    const shareLabels = { image: '本页截图', text: '本页文字与结论', data: '本页实验数据', outline: '整份 PPT 大纲' };
+
+    // DSH owns the draft, including quote removal and image preview. Stage
+    // browser-only images, never submit here, and roll back on a locked draft.
+    function addToComposer({ sessionId, inputActions, host, limits, existing }, number, selected, parts) {
+      const keys = Object.keys(shareLabels).filter(key => key !== 'image' && selected[key]);
+      const content = keys.map(key => '【' + shareLabels[key] + '】\n' + parts[key].trim()).join('\n\n');
+      const label = keys.length === 1 && keys[0] === 'outline' ? 'PPT 大纲' : 'PPT 第 ' + number + ' 页';
+      let images = [];
+      let attached = false;
+      try {
+        if (selected.image) {
+          const file = parts.image;
+          if (limits) {
+            const prior = host.resolveDraftAttachments(existing).filter(item => item.kind === 'image');
+            const size = prior.reduce((sum, item) => sum + item.file.size, file.size);
+            if (!limits.mediaTypes.includes(file.type) || prior.length >= limits.maxImagesPerMessage ||
+                file.size > limits.maxImageBytes || size > limits.maxMessageImageBytes) {
+              throw new Error('图片数量或大小超过会话限制，请减少附件后再试。');
+            }
+          }
+          images = host.createDrafts(sessionId, [file], false);
+          attached = inputActions.addAttachments(images.map(item => item.id));
+          if (!attached) throw new Error('当前输入框正忙，请稍后重试。');
+        }
+        if (content && !inputActions.insertQuote(label + '\n' + content,
+          { label, title: label, body: keys.map(key => shareLabels[key]).join('、') + '\n' + content })) {
+          throw new Error('无法加入当前输入框，请先结束指令或等待发送完成。');
+        }
+        return { number, image: images[0]?.id, quote: content && label !== 'PPT 大纲' ? label : null };
+      } catch (error) {
+        if (attached) for (const image of images) inputActions.removeAttachment(image.id);
+        if (images.length) host.releaseDraftAttachments(images);
+        throw error;
+      }
+    }
+
+    function AttachmentPanel({ slide, onClose, onAdd, imagesAllowed }) {
+      const [selected, setSelected] = React.useState({});
+      const [parts, setParts] = React.useState({});
+      const [fail, setFail] = React.useState({});
+      const [notice, setNotice] = React.useState('');
+      const [url, setUrl] = React.useState('');
+      const pending = React.useRef(new Map());
+      const first = React.useRef(null);
+      React.useEffect(() => {
+        first.current?.focus();
+        return () => { for (const task of pending.current.values()) task.abort(); };
+      }, []);
+      React.useEffect(() => {
+        if (!parts.image) { setUrl(''); return; }
+        const preview = URL.createObjectURL(parts.image);
+        setUrl(preview);
+        return () => URL.revokeObjectURL(preview);
+      }, [parts.image]);
+
+      async function pick(key, checked) {
+        setNotice('');
+        pending.current.get(key)?.abort();
+        setSelected(prev => ({ ...prev, [key]: checked }));
+        setFail(prev => ({ ...prev, [key]: '' }));
+        if (!checked || parts[key] !== undefined) return;
+        const task = new AbortController();
+        pending.current.set(key, task);
+        try {
+          const value = key === 'image' ? await slide.capture() : key === 'data' ? await slide.records(task.signal) : slide[key]();
+          if (!task.signal.aborted) setParts(prev => ({ ...prev, [key]: value }));
+        } catch (error) {
+          if (!task.signal.aborted) setFail(prev => ({ ...prev, [key]: error.message || '读取失败，请取消勾选后重试。' }));
+        }
+      }
+
+      const keys = Object.keys(shareLabels).filter(key => selected[key]);
+      const blocked = !keys.length || keys.some(key => fail[key] || (key === 'image' ? !url : !parts[key]?.trim()));
+      const summary = { image: '需支持识图的模型', text: '含未导出的修改', data: '可核对和删减', outline: slide.count + ' 页标题' };
+      return h('section', { className: 'gm-share', 'aria-label': '附加内容预览',
+        onKeyDown: event => { if (event.key === 'Escape') { event.stopPropagation(); onClose(); } } },
+        h('div', { className: 'gm-share-head' },
+          h('strong', null, '附加当前页'), h('span', null, '第 ' + slide.number + ' 页'),
+          h('button', { type: 'button', onClick: onClose, 'aria-label': '取消附加', ref: first }, '×')),
+        h('div', { className: 'gm-share-scroll' },
+          h('div', { className: 'gm-share-options' }, Object.entries(shareLabels).map(([key, label]) => {
+            const unavailable = key === 'image' && !imagesAllowed;
+            return h('label', { key, 'data-on': !!selected[key] },
+              h('input', { type: 'checkbox', checked: !!selected[key], 'aria-label': label, disabled: unavailable,
+                onChange: e => pick(key, e.target.checked) }), label,
+              h('small', null, unavailable ? '会话暂不支持截图' : summary[key]));
+          })),
+          !keys.length && h('p', { className: 'gm-share-help' }, '勾选需要讨论的内容，在这里预览。'),
+          keys.length > 0 && h('h3', null, '附加预览'),
+          keys.map(key => h('div', { key, className: 'gm-share-preview' },
+            fail[key] ? h('p', { role: 'alert' }, fail[key]) :
+            (key === 'image' ? !url : parts[key] === undefined) ? h('p', { role: 'status' }, '正在准备' + shareLabels[key] + '…') :
+            key === 'image' ? h('img', { src: url, alt: '第 ' + slide.number + ' 页截图预览' }) :
+            h(React.Fragment, null, h('strong', null, shareLabels[key]),
+              key === 'data' ? h('textarea', { 'aria-label': '核对实验数据', value: parts.data, rows: 5,
+                placeholder: '没有关联的原始记录。可粘贴核对过的数据，或取消勾选。',
+                onChange: e => { const data = e.target.value; setParts(prev => ({ ...prev, data })); } }) :
+              h('div', { className: 'gm-share-copy' }, parts[key] || '没有可附加的文字。'))))),
+        h('div', { className: 'gm-share-footer' },
+          notice && h('p', { role: 'alert' }, notice),
+          h('span', null, '仅加入草稿，确认后再发送。'),
+          h('button', { type: 'button', disabled: blocked, onClick: () => {
+            try { onAdd(selected, parts); onClose(); }
+            catch (error) { setNotice(error.message); }
+          } }, '加入输入框')));
+    }
+
+    // Insert just the native command. Replacing the draft would destroy quotes
+    // and file references. DSH invokes it only when the user submits the message.
+    function BriefCommand({ inputActions, useInput, locked }) {
+      const draft = useInput(state => state.draft || '');
+      const [failure, setFailure] = React.useState('');
+      const rest = draft.slice(briefCommand.length);
+      const prefix = draft.startsWith(briefCommand) && (!rest || /^\s/u.test(rest))
+        ? briefCommand + (rest.startsWith(' ') ? ' ' : '') : '';
+      const conflict = !prefix && draft.trimStart().startsWith('/');
+      function toggle() {
+        const { draftRev } = inputActions.captureInsertion();
+        const changed = inputActions.insertText(prefix ? '' : briefCommand + ' ',
+          { start: 0, end: prefix?.length ?? 0, draftRev });
+        setFailure(changed ? '' : '草稿正在更新，请稍后再试。');
+        if (changed) inputActions.focus?.();
+      }
+      return h(React.Fragment, null,
+        h('button', { type: 'button', className: 'gm-attach-button', disabled: locked || conflict,
+          title: conflict ? '请先处理输入框中的其他命令' : '把零散想法整理成制稿指令',
+          'aria-pressed': !!prefix, 'aria-label': '梳理需求', onClick: toggle },
+          h('svg', { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
+            strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
+            h('path', { d: 'M5 3h14v14H9l-4 4z M9 8h6m-6 4h4' })), prefix ? '取消梳理' : '梳理需求'),
+        failure && h('span', { role: 'alert' }, failure),
+        prefix && h('span', { className: 'gm-hint', role: 'status' }, '写下想法再发送，也可以说「先出指令」。'));
+    }
+
+    function AttachCurrent({ slide, sessionId, inputActions, useAccess, useInput, useSession, useProjection, getHost }) {
+      const [preview, setPreview] = React.useState(null);
+      const [staged, setStaged] = React.useState([]);
+      // Page changes must never mutate a draft the user already approved.
+      // Only observe markers we placed in this session's current composer.
+      const activePages = useInput(state => staged.filter(item =>
+        (item.image && state.attachmentIds.includes(item.image)) || (item.quote && state.draft.includes(item.quote)))
+        .map(item => item.number).join(','));
+      React.useEffect(() => { setPreview(null); }, [slide]);
+      React.useEffect(() => {
+        setStaged(entries => {
+          const keep = entries.filter(item => activePages.split(',').includes(String(item.number)));
+          return keep.length === entries.length ? entries : keep;
+        });
+      }, [activePages]);
+      const prompt = useAccess('session/prompt');
+      const upload = useAccess('fileUploads/upload');
+      const available = useSession(state => !state.removed && (!state.subagent || state.subagent.address.mode === 'continuable'));
+      const phase = useInput(state => state.phase);
+      const existing = useInput(state => state.attachmentIds);
+      const limits = useProjection?.('imageLimits');
+      const host = getHost?.();
+      const button = React.useRef(null);
+      const blocked = phase !== 'plain';
+      if (prompt === false || !available) return null;
+      const canGuide = !!inputActions.insertText && !!inputActions.captureInsertion;
+      if (!canGuide && !slide) return null;
+      const imagesAllowed = upload !== false && !!host?.createDrafts && !!host?.releaseDraftAttachments &&
+        !!host?.resolveDraftAttachments && !!inputActions.addAttachments && !!inputActions.removeAttachment;
+      function close() { setPreview(null); button.current?.focus(); }
+      return h('div', { className: 'gm-attach' },
+        canGuide && h(BriefCommand, { inputActions, useInput, locked: blocked }),
+        slide && h('button', { ref: button, type: 'button', className: 'gm-attach-button', disabled: blocked,
+          'aria-expanded': preview === slide, onClick: () => setPreview(slide) },
+          h('svg', { width: 17, height: 17, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
+            strokeWidth: 1.8, strokeLinecap: 'round', 'aria-hidden': true },
+            h('path', { d: 'M20 11 11 20a6 6 0 0 1-8-9l9-9a4 4 0 0 1 6 6l-9 9a2 2 0 1 1-3-3l8-8' })), '附加当前页'),
+        slide && h('span', { role: 'status', 'data-different': !!activePages && activePages !== String(slide.number) },
+          activePages ? '草稿已附第 ' + activePages.replaceAll(',', '、') + ' 页' : '第 ' + slide.number + ' 页 · ' + slide.title),
+        slide && preview === slide && h(AttachmentPanel, { slide, onClose: close, imagesAllowed, onAdd: (selected, parts) => {
+          if (blocked || (selected.image && !imagesAllowed)) throw new Error('当前会话暂时无法接收附件。');
+          const marker = addToComposer({ sessionId, inputActions, host, limits, existing }, slide.number, selected, parts);
+          if (marker.image || marker.quote) setStaged(entries => [...entries.filter(item => item.number !== marker.number), marker]);
+        } }));
+    }
+
+    // Both surfaces use DSH's selected session and composer. No transcript is copied or submitted here.
+    function ChatView({ renderSlot }) {
+      return renderSlot('conversation.session', { view: 'chat' });
+    }
+
+    function ChatTitle({ sessionId, useSessions }) {
+      const title = useSessions(state => state.byId[sessionId]?.displayTitle);
+      return h('strong', null, title || '当前对话');
+    }
+
+    function SessionChat(props) {
+      const { sessionId, useSessions, renderFactorySlot, part, open, toggle, slide } = props;
+      if (!sessionId || !useSessions || !renderFactorySlot) return null;
+      if (part === 'toggle') return h('button', {
+        className: 'gm-button gm-chat-toggle', type: 'button', onClick: toggle,
+        'aria-expanded': open, 'aria-label': '当前对话', title: '继续当前 DSH 会话',
+      }, open ? '收起对话' : '当前对话');
+      return h('aside', { className: 'gm-chat', 'aria-label': '当前 DSH 对话' },
+        h('div', { className: 'gm-chat-heading' }, h(ChatTitle, { sessionId, useSessions }),
+          h('button', { type: 'button', 'aria-label': '收起对话', onClick: toggle }, '×')),
+        h('div', { className: 'gm-chat-body' },
+          renderFactorySlot('conversation.content', { variant: 'embedded', phase: 'active', hero: false }, {
+            slots: { views: ChatView }, fallback: h('p', null, '当前版本请从 DSH 侧栏打开原对话。'),
+          })),
+        props.inputActions?.insertQuote && props.useSession && props.useInput && props.useAccess &&
+          h(AttachCurrent, { ...props, key: sessionId }));
+    }
+
+    function Workbench({ renderSlot }) {
+      const [open, setOpen] = React.useState(false);
+      const chat = (part, slide) => renderSlot?.('gm.current-session', { part, slide, open, toggle: () => setOpen(!open) });
+      return h('div', { className: 'gm-layout' },
+        h(Materials, renderSlot ? { chatToggle: chat('toggle'), pane: open ? slide => chat('pane', slide) : null } : {
+          localOpen: open, closeLocal: () => setOpen(false),
+          chatToggle: control(open ? '收起梳理' : '梳理需求', () => setOpen(!open), false,
+            { className: 'gm-button gm-chat-toggle', 'aria-expanded': open }),
+        }));
     }
 
     const icon = () => h('span', { 'aria-hidden': true }, '▤');
     return {
       inject: ['slots'],
       apply(ctx) {
-        ctx.slots.register({ name: 'main', key: id }, Materials);
+        if (ctx.slots.inject && ctx.effect) {
+          ctx.slots.register({ name: 'main', key: id,
+            children: { 'gm.current-session': { kind: 'single', scope: 'session-maybe' } },
+          }, Workbench);
+          ctx.effect(() => ctx.slots.inject('gm.current-session', () =>
+            ctx.slots.register({ name: 'gm.current-session' }, props =>
+              h(SessionChat, { ...props, getHost: () => ctx.get?.('conversation') }))));
+        } else {
+          ctx.slots.register({ name: 'main', key: id }, () => h(Workbench));
+        }
         ctx.slots.register({ name: 'sidebar.panellist', id, order: 50, label: '组会 PPT 工作台' }, icon);
       },
     };

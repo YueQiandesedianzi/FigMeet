@@ -58,6 +58,10 @@ test('confirmed, ordered items are the only layout input and remain tied to sour
     ? [{ id: 'p-3', kind: 'paragraph', label: '正文第 3 段', text: '拉伸速度 50 mm/min，重复次数待核。' }]
     : [{ id: 'page-2', kind: 'page', page: 2, label: '原 PDF 第 2 页', status: 'needs-transcription', text: '' }];
   let run = createReviewer(ctx, source, extract);
+  const guide = definitions.get('ppt-grill-me');
+  assert.deepEqual(guide.invocation, { userInvocable: true, modelInvocable: false });
+  assert.match(guide.content, /^# 组会需求梳理/);
+  assert.ok(!definitions.has('grill-me')); // do not replace an installed upstream command
   let review = await run({ action: 'review/start', transcriptions: { 'pdf:pdf-v1:page-2': '扫描页记载了样品制备条件。' } }, group, signal);
   const [progress, result, next] = review.items.map(item => item.id);
   const apply = async (operation, body = {}) => {

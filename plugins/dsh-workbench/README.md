@@ -2,7 +2,7 @@
 
 工作台在本机 DeepSeek Harness（DSH）的 Web 界面中运行。它把 Word 段落、表格单元格、PDF 原页和实验图片整理成可回查的汇报材料。经确认的要点按导图顺序生成幻灯片，可逐页选版、微调，并下载为可编辑的 PowerPoint。每页的完整来源位置写入演讲者备注。
 
-[70 秒操作演示](../../README.md#演示视频) · [本机安装](#本机安装) · [试用模拟稿与样页库](#试用模拟稿与样页库) · [操作流程](#操作流程) · [排查与验证](#排查与验证)
+[70 秒操作演示](../../README.md#演示视频) · [本机安装](#本机安装) · [梳理需求](#梳理需求) · [试用模拟稿与样页库](#试用模拟稿与样页库) · [操作流程](#操作流程) · [排查与验证](#排查与验证)
 
 ## 试用模拟稿与样页库
 
@@ -27,23 +27,74 @@
 
 ### 安装并启动
 
-在仓库根目录运行以下命令。要生成初稿时，先把本机模板放到 `out/templates/group-meeting.pptx`，或改用你的模板路径。若只试用「打开 PPT 初稿」，可以跳过模板和模型配置，并省略设置 `GROUP_MEETING_PPT_TEMPLATE` 的命令。
+在完整仓库的根目录执行。请沿用日常聊天使用的 DSH 配置，以下命令使用仓库内的[模拟模板](../../examples/dsh-block-bridge/group-meeting.pptx)。只试用模拟稿时可以省略模板设置。
 
 ```powershell
+dsh --version
 python -m pip install -r plugins/dsh-workbench/requirements.txt
-
-$env:DSH_HOME = Join-Path (Get-Location).Path 'out/dsh-workbench-profile'
-$env:GROUP_MEETING_PPT_TEMPLATE = Join-Path (Get-Location).Path 'out/templates/group-meeting.pptx'
-$bundle = (Resolve-Path -LiteralPath 'plugins/dsh-workbench').Path
+$env:GROUP_MEETING_PPT_TEMPLATE = (Resolve-Path 'examples/dsh-block-bridge/group-meeting.pptx').Path
+$bundle = (Resolve-Path 'plugins/dsh-workbench').Path
 dsh plugin --profile web add "link:$bundle"
 dsh web --host 127.0.0.1
 ```
 
-浏览器打开启动时终端输出的完整 URL，在 DSH 侧栏进入「组会 PPT 工作台」。`link:` 安装方式引用当前仓库目录，后续启动时保留该目录，并继续使用同一个 `DSH_HOME`。
+打开终端输出的完整地址，从左侧进入「组会 PPT 工作台」。`link:` 直接引用当前源码，请保留目录。更新源码后重启 DSH 并刷新页面。新终端中如需生成初稿，请重新设置模板路径。
+
+![安装后 DSH 侧栏里的组会 PPT 工作台](../../assets/readme/guide/dsh-installed.png)
+
+### 继续已有的 DSH 会话
+
+如果使用还没有「当前对话」的旧版插件，可用两个浏览器窗口打开同一个 DSH Web 服务。一个保留编辑页，另一个打开普通聊天，不必离开编辑中的稿件。
+
+1. 在左侧打开已有会话，或者先在新会话发一条消息。
+2. 进入「组会 PPT 工作台」，点「当前对话」。宽屏上对话显示在右侧，窄屏上可以暂时盖住画布。
+3. 在任一处发送消息，另一处会显示同一条会话中的问题和回复。收起面板可以继续编辑。切换主页面或刷新前请先导出草稿。
+
+![改稿与同一会话并排](../../assets/readme/guide/dsh-chat.png)
+
+在 DSH Web 0.3.0-rc.5 上用模拟材料和本地模拟回复验证。插件复用 DSH 的会话，不另存聊天副本。打开面板不会发送页面或文件。
+
+### 梳理需求
+
+选择一条会话，进入工作台并展开「当前对话」。点输入框下的「梳理需求」，输入零散想法后自行发送。点「取消梳理」只去掉命令，保留原文和附件。若已有另一条斜杠命令，请先处理它。也可以在普通 DSH 对话里直接输入以下消息。
+
+```text
+/ppt-grill-me 下周组会五分钟。A、B 两组拉伸曲线都有，合成过程不讲，感觉结果太多了。
+```
+
+| 确定组会要讨论的决定 | 用户改成三分钟后的制稿指令 |
+| :---: | :---: |
+| [![工作台内追问](../../assets/readme/guide/dsh-brief.png)](../../assets/readme/guide/dsh-brief.png) | [![普通聊天内的同一轮改动](../../assets/readme/guide/dsh-brief-result.png)](../../assets/readme/guide/dsh-brief-result.png) |
+
+- [组会版提问规则](skills/ppt-grill-me/SKILL.md)参考 [Matt Pocock 的 grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me)。插件使用独立命令，按组会场景一次问一个关键问题，无需另外安装上游项目。
+- 回答「按建议来」可以接受当轮建议。也可直接说「保留原图，时间改成三分钟，先出指令」。内容清楚时直接出草稿。回复由当前模型生成，请核对范围、时间、单位及待核事项。
+- 追问和回复留在当前 DSH 会话。按钮本身不读取幻灯片，需要讨论页面时主动选取附件。DSH 会话历史与附件受宿主设置管理。
+- 需要用它梳理新材料时，复制确认后的指令，选择材料文件夹，展开「制稿指令」粘贴并检查。点击「AI 梳理本周材料」后，该指令随本次审阅记录保存，后续回答也沿用。已有记录的文件夹会继续原记录。制稿指令不自动改稿，也不能用作证据。
+
+### 附加当前页
+
+在「手动微调」中选中幻灯片，点聊天输入框旁的「附加当前页」。四项均需主动勾选。示例中，第 2 页选了截图、文字和实验数据，未选择整份大纲。
+
+[![勾选并核对第 2 页的内容](../../assets/readme/guide/dsh-attach.png)](../../assets/readme/guide/dsh-attach.png)
+
+| 选项 | 加入草稿的内容 |
+| --- | --- |
+| 本页截图 | 1600 × 900 的画布预览，含页上可见的图、文字和出处。它不包含侧栏或桌面。请使用可接收图片的模型。 |
+| 本页文字与结论 | 标题、副标题、正文和图表标题等文字，含尚未导出的改动。 |
+| 本页实验数据 | 工作台可读取的原生表格、柱状图数值，以及本次生成该页时关联的文字记录。模拟稿按页取公开示例原文。只剩图片或重新打开的稿件可能没有关联记录，可以在预览框粘贴或删减数值。 |
+| 整份 PPT 大纲 | 按页列出的标题和副标题，不展开每页正文。 |
+
+- 「加入输入框」把勾选内容放进 DSH 草稿，文字以引用出现，图片可单独移除。草稿按 DSH 的规则保存。发送前请检查画面和数据，特别是保密信息。
+- 切换页面或修改稿件会关闭尚未确认的预览。已加入的内容会保留原页快照。想换成新页，请先移除旧附件，再重新附加。
+- 删减预览中的数据不会改写原记录。工作台不会自动提交整个 PPTX、材料文件夹、隐藏备注或梳理问答。删减实验记录只影响该项。如果还勾选了截图或文字，请分别检查是否有相同的数字。
+- 「移除全稿来源」会清除当前稿件的来源关联。此前已加入 DSH 草稿或发出的内容须在 DSH 里单独管理。若当前模型拒收图片，移除截图后可保留文字和数据继续发送。
+- 不同 DSH 版本的附件接口可能有差异。若会话不提供原生图片草稿功能，截图选项将不可用。独立版没有该入口。
+
+### 启动配置
 
 | 配置 | 用途 |
 | --- | --- |
-| `DSH_HOME` | DSH 配置和工作台确认记录的目录。示例将演示环境放在仓库的 `out/dsh-workbench-profile` 下。 |
+| `DSH_HOME` | DSH 配置和工作台确认记录的目录。沿用日常聊天所在的目录。若曾按旧说明使用 `out/dsh-workbench-profile`，该目录下的历史记录仍在原处。 |
 | `GROUP_MEETING_PPT_TEMPLATE` | 指定初稿模板。省略时使用 `$DSH_HOME/templates/group-meeting.pptx`。 |
 | `GROUP_MEETING_PPT_MATERIAL_DIRECTORY` | 可选。启动前指定本机材料目录，工作台会显示「导入指定材料」按钮。 |
 
@@ -87,6 +138,7 @@ dsh web --host 127.0.0.1
 | --- | --- |
 | 样页或模拟初稿打不开 | 确认使用完整仓库，插件与 `examples/` 来自同一版本。校验失败时可继续使用自己的材料和工作台初稿。 |
 | 侧栏没有工作台，或浏览器提示需要认证 | 检查插件是否安装到当前 `DSH_HOME` 的 `web` 配置。重新打开 DSH 启动时输出的完整 URL。 |
+| 看不到「当前对话」 | 先打开已有会话，确认使用了相同的 `DSH_HOME`。若版本不提供嵌入组件，可在另一个浏览器窗口打开同一 DSH 服务的普通聊天。 |
 | 无法选择文件夹或预览 PDF | 用支持本机目录选择服务的 DSH Web 配置启动，并确认 DSH Office Kit 可用。 |
 | 材料读取失败 | 在启动 DSH 的同一终端确认 `python --version`，然后重新安装 `requirements.txt` 中的依赖。密码保护的 PDF 需要先解锁。 |
 | 模型未完成梳理 | 检查默认模型和凭据。确认目录里至少有一份含文字的材料。材料太长时，改用范围更小的目录。 |

@@ -2,7 +2,7 @@
 
 把实验记录和图表做成**可编辑的 PowerPoint**。逐条核对原文，导出后在演讲者备注中回查出处。
 
-**[70 秒操作演示](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/90a9d58139f324613c4ad975c9484b8ba6004d51/assets/readme/guide/tour.mp4)** · [试用模拟稿](#试用示例) · [制作周报](#从自己的材料开始) · [样页图鉴](#组会样页库) · [安装工作台](#安装-dsh-工作台) · [Python](#用-python-生成第一份-ppt) · [English](README.en.md)
+**[70 秒操作演示](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/90a9d58139f324613c4ad975c9484b8ba6004d51/assets/readme/guide/tour.mp4)** · [试用模拟稿](#试用示例) · [制作周报](#从自己的材料开始) · [样页图鉴](#组会样页库) · [安装工作台](#安装工作台) · [YAML 提纲](#用-python-生成第一份-ppt) · [English](README.en.md)
 
 <a name="演示视频"></a>
 
@@ -30,18 +30,19 @@
 
 | 现在想做什么 | 从这里开始 | 需要准备 |
 | --- | --- | --- |
+| 想法零散，先确定汇报重点 | [梳理需求](#brief) | 任一版工作台和模型，无需先选文件夹 |
 | 找一页合适的图、表或计划 | [按图挑版式](#组会样页库) | 浏览器即可看样页 |
-| 试改现成的组会稿 | [打开模拟初稿](#试用示例)或兼容的工作台稿件 | DSH Web 和 Python |
-| 从记录、图片生成周报 | [按原文确认要点](#从自己的材料开始) | DSH Web、Python、默认模型和模板 |
-| 已经写好 YAML 提纲 | [桌面工作台或命令行](#用-python-生成第一份-ppt) | Python 和根目录依赖 |
+| 试改现成的组会稿 | [打开模拟初稿](#试用示例)或兼容的工作台稿件 | [独立版或 DSH 插件](#安装工作台) |
+| 从记录、图片生成周报 | [按原文确认要点](#从自己的材料开始) | 任一版工作台、模型和模板 |
+| 已经写好 YAML 提纲 | [Python 生成器](#用-python-生成第一份-ppt) | Python 和根目录依赖 |
 
-**获取当前版本**　用 GitHub 的 **Code → Download ZIP** 下载当前分支并解压，或克隆仓库。请保留 `examples/`、`plugins/` 和 `scripts/` 的相对位置。[v0.1.4](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4) 的安装包早于本版工作台和样页库。
+**获取当前版本**　用 GitHub 的 **Code → Download ZIP** 下载当前分支并解压，或克隆仓库。请保留 `standalone/`、`examples/`、`plugins/` 和 `scripts/` 的相对位置。[v0.1.4](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4) 的安装包早于本版工作台和样页库。
 
 <a name="科研汇报示例"></a>
 
 ## 试用示例
 
-在[安装好的工作台](#安装-dsh-工作台)首页点「拉伸实验周报」。试着把第 2 页的副标题改成「模拟拉伸结果对比」，导出后查看演讲者备注。试用已有初稿无需配置模型或生成模板。
+在[安装好的工作台](#安装工作台)首页点「拉伸实验周报」。试着把第 2 页的副标题改成「模拟拉伸结果对比」，导出后查看演讲者备注。试用已有初稿无需配置模型或生成模板。
 
 ![内置四页拉伸初稿依次展示进展、关键曲线、待核问题和下一步。](examples/dsh-materials-report/overview.png)
 
@@ -49,6 +50,23 @@
 | --- | --- | --- |
 | [拉伸实验周报](examples/dsh-materials-report/README.md) | 对照代表曲线与周报中的平均值 | [拉伸周报 · 4 页](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-materials-report/tensile-weekly-starter.pptx) |
 | [积木桥承重对比](examples/dsh-block-bridge/README.md) | 从第 4 页回查 Word 第 3 段 | [积木桥 · 4 页](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-block-bridge/block-bridge-starter.pptx) |
+
+<a name="brief"></a>
+
+## 先把想法整理成制稿指令
+
+> 下周组会五分钟。A、B 两组拉伸曲线都有，合成过程不讲，感觉结果太多了。
+
+先确定听众需要做的决定。比如，要讨论下一轮优先复验哪组，就把时间留给能帮助选择的对照。中途改成三分钟，已经说过的「不讲合成」仍然保留。
+
+| [独立版](standalone/README.md#梳理需求) | [DeepSeek Harness 插件](plugins/dsh-workbench/README.md#梳理需求) |
+| :---: | :---: |
+| [![独立版的想法、追问和待核指令](assets/readme/guide/standalone-brief.png)](assets/readme/guide/standalone-brief.png) | [![在第 2 页旁边继续梳理需求](assets/readme/guide/dsh-brief.png)](assets/readme/guide/dsh-brief.png) |
+| 点「梳理需求」，可采用建议、自己补充或直接出指令。 | 打开「当前对话」，点「梳理需求」。也可在普通聊天里输入 `/ppt-grill-me` 后接想法。 |
+
+**想提前结束就说「先出指令」。** [查看改成三分钟后的指令](assets/readme/guide/dsh-brief-result.png)。截图使用模拟记录和本地模拟回复。
+
+首次导入一个材料目录后，在「制稿指令」中填入核对过的文字，再点「AI 梳理本周材料」。指令帮助筛选和组织要点，实验结果仍需对应来源。已有明确要求时可以跳过追问，直接填写或留空。
 
 <a name="工作台特色"></a>
 <a name="为什么使用-group-meeting-ppt"></a>
@@ -177,26 +195,72 @@ python examples/synthetic-gallery/render.py meeting-samples-3.zip --out out/samp
 
 工作台刷新后会清空选页记录。要跨会话选页，先点「保存离线版」，再打开保存的 HTML 选页。[选页、数据导出和自动分册](examples/synthetic-gallery/README.md)
 
-## 安装 DSH 工作台
+<a name="安装-dsh-工作台"></a>
 
-安装 DeepSeek Harness（DSH）Web 和 Python。以下命令在 Windows PowerShell 中运行，起始位置为仓库根目录。这里直接使用仓库提供的[示例模板](examples/dsh-block-bridge/group-meeting.pptx)。
+## 安装工作台
+
+**两种方式选一种。** 两版共用同一套工作台，导入材料、确认要点、逐页选版和微调导出的位置相同。下图是两种安装方式的实际启动界面，点图可放大。
+
+| [独立安装](#standalone) | [装进 DeepSeek Harness](#dsh) |
+| :---: | :---: |
+| [![独立版首页，包含材料入口、两份模拟稿和样页库](assets/readme/guide/standalone.png)](assets/readme/guide/standalone.png) | [![DSH 左侧选中组会 PPT 工作台，右侧为同一首页](assets/readme/guide/dsh-installed.png)](assets/readme/guide/dsh-installed.png) |
+| 在浏览器直接做 PPT，无需安装 DSH | 保留 DSH 侧栏，可在改稿时继续原对话 |
+
+在完整仓库的根目录打开终端。以下命令使用 Windows PowerShell，两种方式都需要 Python 3。先试「拉伸实验周报」时无需模型。
+
+<a name="standalone"></a>
+
+### 方式一　独立安装
+
+准备 Node.js 22 或更高版本和 npm。
 
 ```powershell
+python -m pip install -r standalone/requirements.txt
+npm --prefix standalone ci
+npm --prefix standalone start
+```
+
+在本机浏览器打开终端打印的完整地址。下次只需执行最后一行。独立版默认使用[示例模板](examples/dsh-block-bridge/group-meeting.pptx)，从自己的材料生成周报时再[配置模型和材料目录](standalone/README.md)。
+
+<a name="dsh"></a>
+
+### 方式二　安装 DSH 插件
+
+已有 DSH Web 就沿用平时聊天的配置。如果尚未安装，可用 Node.js 24.24 和 `npm install -g @deepseek-ai/dsh` 安装。以下命令使用仓库里的示例模板。
+
+```powershell
+dsh --version
 python -m pip install -r plugins/dsh-workbench/requirements.txt
-$env:DSH_HOME = Join-Path (Get-Location).Path 'out/dsh-workbench-profile'
 $env:GROUP_MEETING_PPT_TEMPLATE = (Resolve-Path 'examples/dsh-block-bridge/group-meeting.pptx').Path
 $bundle = (Resolve-Path 'plugins/dsh-workbench').Path
 dsh plugin --profile web add "link:$bundle"
 dsh web --host 127.0.0.1
 ```
 
-打开终端打印的完整 URL，从侧栏进入「组会 PPT 工作台」。再次启动时使用同一个 `DSH_HOME`。已通过 `link:` 安装的用户，更新对应源码后重启 DSH 并刷新页面即可。
+打开终端显示的完整地址，点击左侧「组会 PPT 工作台」。`link:` 会引用当前源码目录，请保留该目录。已有链接的用户更新源码后，重启 DSH 并刷新页面即可。从材料生成周报时，在 DSH 中设置默认模型。[安装与排错](plugins/dsh-workbench/README.md#本机安装)
 
-从材料生成时，请先在 DSH 设置默认模型。自备模板须为 16∶9 的 PPTX，至少四页，第 4 页有带文字的标题占位符和原生演讲者备注。[环境要求与排错](plugins/dsh-workbench/README.md#本机安装)
+### 边改 PPT 边对话
+
+先在 DSH 左侧打开一条会话，再进入「组会 PPT 工作台」，点页顶的 **当前对话**。在第 2 页询问「这页结论能否更短」，就可以在普通聊天里接着问「下一步怎么验证」。两边共用一条会话。收起面板会保留正在编辑的内容，切换主页面前请先导出草稿。
+
+![第 2 页旁保留原会话，可选择梳理需求或附加当前页](assets/readme/guide/dsh-chat.png)
+
+### 把这一页带进对话
+
+在「手动微调」里打开第 2 页，点输入框旁的 **附加当前页**。四项默认都不勾选。可以只选文字，也可以一起附上截图、这页的实验数据或整份 PPT 的标题大纲。预览时可直接删减数据。
+
+| 选择并预览 | 在普通聊天中接着问 |
+| :---: | :---: |
+| [![第 2 页的截图、文字与模拟记录已勾选，大纲未选](assets/readme/guide/dsh-attach.png)](assets/readme/guide/dsh-attach.png) | [![发送后，同一条会话显示截图、引用内容和回复](assets/readme/guide/dsh-session.png)](assets/readme/guide/dsh-session.png) |
+
+点「加入输入框」后仍是草稿，检查无误再发送。截图包含画布上可见的内容，需要支持图片输入的模型。**只有发送后，另一窗口才会看到消息。** 上图为 DSH 插件和本地模拟回复。独立版保留制稿功能，不连接 DSH 会话。[附件范围与隐私](plugins/dsh-workbench/README.md#附加当前页)
 
 <a name="其他使用方式"></a>
 
 ## 用 Python 生成第一份 PPT
+
+<details>
+<summary>已有 YAML 提纲时，继续使用原有的命令行或桌面工具</summary>
 
 已有提纲时可以独立运行 Python 生成器。用[示例提纲](assets/demo_brief.yaml)和 `lab` 模板生成 12 页演示稿，或[直接查看 12 页示例文件](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.4/group-meeting-ppt-demo-12-slides.pptx)。
 
@@ -205,32 +269,33 @@ python -m pip install -r requirements.txt
 python scripts/generate_ppt.py assets/demo_brief.yaml -o out/demo.pptx --template lab
 ```
 
-运行 `python scripts/workbench.py` 打开桌面工作台。切到「大纲」调整顺序，双击标题跳回 YAML。切到「模板」查看和修改主题色、中英文字体。
-
-| 大纲与页序 | 颜色与字体 |
-| :---: | :---: |
-| [![桌面工作台显示示例提纲的十二个页面](assets/readme/guide/desktop.png)](assets/readme/guide/desktop.png) | [![模板页显示主色、强调色与字体选项](assets/readme/guide/template.png)](assets/readme/guide/template.png) |
+运行 `python scripts/workbench.py` 打开原有的桌面提纲编辑器，调整[大纲页序](assets/readme/guide/desktop.png)或[模板颜色与字体](assets/readme/guide/template.png)。
 
 - 对照[版式字段](references/layout-library.md)填写提纲。`--history-dir` 可保存历史快照，`--slide N` 可单独重建第 N 页。
 - 用 [template_wizard.py](scripts/template_wizard.py) 提取参考模板的颜色和字体。需要智能体整理提纲时，参见 [SKILL.md](SKILL.md)。
 
+</details>
+
 ## 数据流向与使用边界
 
 - 样页库在本地绘图，不读取研究材料。公开演示只使用模拟内容，请把自己的初稿、原始记录和输出保留在本机。
-- 在线梳理会将文字证据、材料相对路径、定位信息、原图索引、要点及问答发给所配置的模型服务。原图像素用于本机预览。处理未公开材料前请核对授权和服务条款。
-- 确认记录保存在 `$DSH_HOME/group-meeting-reviews`，其中包含文字片段与文件版本。请勿将该目录提交到公开仓库。
+- 在线梳理会将文字证据、材料相对路径、定位信息、原图索引、选填的制稿指令、要点及问答发给所配置的模型服务。原图像素用于本机预览。处理未公开材料前请核对授权和服务条款。
+- 独立版默认把确认记录保存在 `~/.group-meeting-ppt/group-meeting-reviews`，插件版保存在 `$DSH_HOME/group-meeting-reviews`，其中包含已采用的制稿指令、文字片段与文件版本。请勿将这些目录提交到公开仓库。
 
 <a name="项目架构"></a>
 
 ## 开发与测试
 
-[DSH 插件](plugins/dsh-workbench/) · [生成器](scripts/generate_ppt.py) · [样页库](examples/synthetic-gallery/) · [桌面易用性评估](docs/workbench-usability.md) · [对象编辑实验](v2/README.md)
+[独立版](standalone/) · [DSH 插件](plugins/dsh-workbench/) · [生成器](scripts/generate_ppt.py) · [样页库](examples/synthetic-gallery/) · [桌面易用性评估](docs/workbench-usability.md) · [对象编辑实验](v2/README.md)
 
 <details>
 <summary>运行本地检查</summary>
 
 ```sh
 python examples/synthetic-gallery/check.py
+python -m pip install -r standalone/requirements.txt
+npm --prefix standalone ci
+npm --prefix standalone test
 node --test plugins/dsh-workbench/tests/examples.test.js plugins/dsh-workbench/tests/review.test.js
 python -m unittest discover -s tests -v
 python -m unittest discover -s v2/tests -v

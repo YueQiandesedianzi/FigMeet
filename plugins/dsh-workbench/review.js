@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const skillName = 'group-meeting-material-review';
 const branches = new Set(['progress', 'result', 'blocker', 'next']);
-const skillPath = new URL(`./skills/${skillName}/SKILL.md`, import.meta.url);
+const briefName = 'ppt-grill-me';
 const sha = value => createHash('sha256').update(value).digest('hex');
 
 export class ReviewError extends Error {
@@ -23,10 +23,12 @@ function requiredText(value, max) {
 
 export function createReviewer(ctx, readSource, extract) {
   const directory = path.join(process.env.DSH_HOME || path.join(homedir(), '.dsh'), 'group-meeting-reviews');
-  const raw = readFileSync(skillPath, 'utf8');
-  const content = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim();
+  const readSkill = name => readFileSync(new URL(`./skills/${name}/SKILL.md`, import.meta.url), 'utf8')
+    .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim();
   ctx.skills.register({ name: skillName, description: '先查原始材料，再逐个追问影响汇报结论的缺口。',
-    content, source: 'runtime' });
+    content: readSkill(skillName), source: 'runtime' });
+  ctx.skills.register({ name: briefName, description: '把零散想法整理成组会制稿或改页指令。',
+    content: readSkill(briefName), source: 'runtime', invocation: { userInvocable: true, modelInvocable: false } });
   const jobs = new Map();
 
   return async (payload, group, signal) => {
@@ -38,8 +40,11 @@ export function createReviewer(ctx, readSource, extract) {
       if (payload.action === 'review/load') return state;
       if (payload.action === 'review/start') {
         if (state) return state;
+        const brief = payload.brief === undefined ? '' : requiredText(payload.brief, 4000);
         const sources = await collect(group, payload.transcriptions, readSource, extract, signal);
         const draft = { revision: 0, skill: skillName, items: [], sources, question: null, discussion: [] };
+        // A brief guides selection. It never acquires a source ID or goes to the deck renderer.
+        if (brief) draft.brief = brief;
         await suggest(ctx, draft, signal);
         await save(filename, draft);
         return draft;
@@ -153,21 +158,16 @@ async function validateSources(items, state, group, readSource, signal) {
   }
 }
 
-async function suggest(ctx, state, signal) {
+async function runModel(ctx, name, input, signal, format = '') {
   const deadline = AbortSignal.any([signal, AbortSignal.timeout(120000)]);
-  const skill = await ctx.skills.get(skillName, { signal: deadline });
-  if (!skill?.content || skill.provider !== 'runtime') throw new ReviewError('DSH 未加载组会材料梳理 Skill。', 503);
+  const skill = await ctx.skills.get(name, { signal: deadline });
+  if (!skill?.content || skill.provider !== 'runtime') throw new ReviewError('未能加载组会梳理规则，请检查安装。', 503);
   const model = ctx.get('agentDefaultModel')?.currentSelection();
   if (!model?.provider || !model.model) throw new ReviewError('请先在 DSH 模型设置中选择可用的模型。', 503);
 
-  const input = JSON.stringify({
-    evidence: state.sources.map(({ id, relative, kind, label, status, text }) => ({ id, relative, kind, label, status, text })),
-    existingItems: state.items.map(({ text, status }) => ({ text, status })),
-    discussion: state.discussion,
-  });
-  if (Buffer.byteLength(input, 'utf8') > 180000) throw new ReviewError('本周资料文字超过单次梳理容量，请选择更小的材料目录。');
-  const response = ctx.llm.stream({ ...model, maxTokens: 6200, signal: deadline,
-    system: `已加载 Skill：${skillName}\n\n${skill.content}`,
+  if (Buffer.byteLength(input, 'utf8') > 180000) throw new ReviewError('内容超过单次梳理容量，请精简后重试。');
+  const response = ctx.llm.stream({ ...model, maxTokens: name === briefName ? 2200 : 6200, signal: deadline,
+    system: `已加载 Skill：${name}\n\n${skill.content}${format}`,
     messages: [{ role: 'user', content: [{ type: 'text', text: input }] }],
   });
   let output = '';
@@ -190,6 +190,50 @@ async function suggest(ctx, state, signal) {
   } catch {
     throw new ReviewError('模型返回的结构不符合梳理 Skill，请重试。', 502);
   }
+  return { parsed, model };
+}
+
+// Standalone sends only explicit notes/answers. DSH chat uses native slash
+// invocation of the same skill instead. Neither path reads a material folder.
+export async function clarify(ctx, payload, signal) {
+  const notes = requiredText(payload.notes, 6000);
+  const discussion = payload.discussion ?? [];
+  if (!Array.isArray(discussion) || discussion.length > 24) throw new ReviewError('请精简问答，或把已确认的要求合并到原始想法中。');
+  const turns = discussion.map(item => ({
+    question: requiredText(item?.question, 500),
+    recommendation: requiredText(item?.recommendation, 500),
+    answer: requiredText(item?.answer, 2000),
+  }));
+  const finish = payload.finish === true || turns.length === 24;
+  const input = JSON.stringify({ notes, discussion: turns, finish });
+  const format = `\n\n工作台接口使用下列格式替代普通聊天格式。只返回 JSON 对象。
+每轮都在 draft 给出可直接编辑的纯文本指令，未决定的事项写成待核。建议在用户采纳前不可写成结论。
+如有关键分歧，question 只放一个提问和一条建议。若已明确、请直接出指令或 finish 为 true，question 必须为 null。
+{"draft":"制稿指令（不超过 4000 字）","question":{"text":"问题","recommendation":"建议及理由"}}`;
+  const { parsed } = await runModel(ctx, briefName, input, signal, format);
+  function outputText(value, max) {
+    if (typeof value !== 'string' || !value.trim() || value.length > max) {
+      throw new ReviewError('返回的指令或问题格式有误，请重试。', 502);
+    }
+    return value.trim();
+  }
+  const draft = outputText(parsed?.draft, 4000);
+  if (finish || parsed.question === null) return { draft, question: null };
+  const text = outputText(parsed.question?.text, 500);
+  const recommendation = outputText(parsed.question?.recommendation, 500);
+  const normalize = q => q.replace(/[\s?？。]/gu, '');
+  const repeat = turns.some(turn => normalize(turn.question) === normalize(text));
+  return { draft, question: repeat ? null : { text, recommendation } };
+}
+
+async function suggest(ctx, state, signal) {
+  const input = JSON.stringify({
+    evidence: state.sources.map(({ id, relative, kind, label, status, text }) => ({ id, relative, kind, label, status, text })),
+    existingItems: state.items.map(({ text, status }) => ({ text, status })),
+    discussion: state.discussion,
+    ...(state.brief && { brief: state.brief }),
+  });
+  const { parsed, model } = await runModel(ctx, skillName, input, signal);
   if (!Array.isArray(parsed?.items) || parsed.items.length > 30 || !('question' in parsed)) {
     throw new ReviewError('模型返回的条目或追问格式不正确。', 502);
   }

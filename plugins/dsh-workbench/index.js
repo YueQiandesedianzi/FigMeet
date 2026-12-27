@@ -2,7 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { open, readdir, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createReviewer, ReviewError } from './review.js';
+import { clarify, createReviewer, ReviewError } from './review.js';
 import { createDraft, planLayouts, runDraftEditor } from './deck.js';
 
 export const inject = ['connection', 'directoryPicker', 'subprocess', 'officeKit', 'skills', 'llm', 'agentDefaultModel'];
@@ -22,10 +22,18 @@ const samples = new Map([
   ['bridge', ['dsh-block-bridge/block-bridge-starter.pptx', '43575e308a476b0dd1d23ec4d86ac28cd575e2dc0d334278d189524d373b302f']],
 ]);
 
-async function exampleResponse(id) {
-  const entry = samples.get(id);
-  if (!entry) throw new MaterialError('未知示例。');
-  const [relative, digest] = entry;
+// Page references belong to the two verified public decks. Never resolve a
+// filename from a slide, its notes or a browser request.
+const sampleRecords = new Map([
+  ['tensile', { file: 'dsh-materials-report/materials/02-weekly-notes.md',
+    digest: 'db25a037c2dbfc203bd94e67d749891cae81b50f24103b1ad2409978b29b4b20',
+    pages: [['line-4'], ['line-5', 'line-6'], ['line-7', 'line-5'], ['line-8']] }],
+  ['bridge', { file: 'dsh-block-bridge/materials/02-本周实验记录.docx',
+    digest: '3c2c7220a740636ef8cb64c3f35d1f63cfc20836afe64d104fcfc2c2ccaf0701',
+    pages: [['p-2'], ['p-4'], ['p-5'], ['p-3']] }],
+]);
+
+async function verifiedSample(relative, digest) {
   const source = new URL('../../examples/' + relative, import.meta.url);
   const handle = await open(source, 'r').catch(() => null);
   if (!handle) throw new MaterialError('找不到示例，请从完整仓库安装工作台。', 404);
@@ -33,14 +41,32 @@ async function exampleResponse(id) {
     const info = await handle.stat();
     if (!info.isFile() || info.size > 256 * 1024) throw new MaterialError('示例文件异常。', 422);
     const raw = await handle.readFile();
-    const data = id === 'gallery' ? raw.toString('utf8').replace(/\r\n/g, '\n') : raw;
+    const data = /\.(html|md)$/.test(relative) ? Buffer.from(raw.toString('utf8').replace(/\r\n/g, '\n')) : raw;
     if (createHash('sha256').update(data).digest('hex') !== digest) {
       throw new MaterialError('示例与当前工作台版本不一致，请检查仓库文件。', 409);
     }
-    return id === 'gallery' ? Response.json({ html: data }, { headers }) : downloadDeck(data, path.basename(relative));
+    return data;
   } finally {
     await handle.close();
   }
+}
+
+async function exampleResponse(id) {
+  const entry = samples.get(id);
+  if (!entry) throw new MaterialError('未知示例。');
+  const data = await verifiedSample(...entry);
+  return id === 'gallery' ? Response.json({ html: data.toString('utf8') }, { headers }) : downloadDeck(data, path.basename(entry[0]));
+}
+
+async function exampleRecords(ctx, id, page, signal) {
+  const record = sampleRecords.get(id);
+  const ids = Number.isSafeInteger(page) && record?.pages[page - 1];
+  if (!ids) throw new MaterialError('未找到该页的模拟记录。');
+  const bytes = await verifiedSample(record.file, record.digest);
+  const anchors = await extract(ctx, path.extname(record.file).slice(1), bytes, signal);
+  const lines = ids.map(key => anchors.find(entry => entry.id === key)?.text);
+  if (lines.some(text => !text)) throw new MaterialError('无法对应模拟记录。', 409);
+  return Response.json({ lines }, { headers });
 }
 
 function downloadDeck(bytes, name) {
@@ -150,6 +176,8 @@ export function apply(ctx) {
         const payload = await request.json();
         const { action, selection, file, page, version } = payload;
         if (action === 'examples/read') return await exampleResponse(payload.example);
+        if (action === 'examples/records') return await exampleRecords(ctx, payload.example, page, request.signal);
+        if (action === 'brief/clarify') return Response.json(await clarify(ctx, payload, request.signal), { headers });
         if (action === 'materials/default') {
           return Response.json({ available: Boolean(predefinedFolder) && ctx.directoryPicker.capability().kind === 'native' }, { headers });
         }
