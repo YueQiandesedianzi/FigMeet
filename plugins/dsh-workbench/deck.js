@@ -18,19 +18,32 @@ const chapters = {
 const layouts = {
   statement: { id: 'statement', label: '要点通栏' },
   evidence: { id: 'evidence', label: '要点与出处' },
+  'figure-grid': { id: 'figure-grid', label: '多图对比' },
   'figure-side': { id: 'figure-side', label: '左图右文' },
   'figure-wide': { id: 'figure-wide', label: '上图下文' },
 };
 
 export function planLayouts({ items, sources }) {
   const byId = new Map(sources.map(source => [source.id, source]));
-  return items.map(item => {
+  return items.flatMap(item => {
+    const images = item.sources.filter(id => byId.get(id)?.kind === 'image');
+    const others = item.sources.filter(id => byId.get(id)?.kind !== 'image');
+    if (images.length <= 4) return [item];
+    return Array.from({ length: Math.ceil(images.length / 4) }, (_, i) => ({
+      ...item, origin: item.id, id: item.id + '-' + i, sources: [...others, ...images.slice(4*i, 4*i+4)],
+    }));
+  }).map(item => {
     const references = item.sources.map(id => byId.get(id));
     const images = references.filter(source => source.kind === 'image');
     const [chapter, topic] = chapters[item.branch];
     const options = ['statement', 'evidence'];
     let recommended = item.branch === 'result' && references.length > 1 ? 'evidence' : 'statement';
     let reason = recommended === 'evidence' ? '把对比和出处并列，便于回查。' : '要点通栏适合集中呈现这条已确认内容。';
+    if (images.length > 1) {
+      options.unshift('figure-grid');
+      recommended = 'figure-grid';
+      reason = '同页展示 ' + images.length + ' 张图。只需要出处时可手动选择文字版式。';
+    }
     if (images.length === 1) {
       options.push('figure-side', 'figure-wide');
       recommended = item.text.length > 52 ? 'figure-side' : 'figure-wide';
@@ -40,23 +53,39 @@ export function planLayouts({ items, sources }) {
     const visibleSources = (textSources.length ? textSources : references).map(source => source.relative
       ? `${path.posix.basename(source.relative, path.posix.extname(source.relative))}（${source.label.split(' · ').at(-1)}）`
       : source.label);
-    return { id: item.id, chapter, topic, text: item.text, references, visibleSources,
-      image: images.length === 1 ? images[0] : null, recommended, reason,
+    return { id: item.id, origin: item.origin, chapter, topic, text: item.text, references, visibleSources,
+      images, image: images.length === 1 ? images[0] : null, recommended, reason,
       layouts: options.map(id => layouts[id]) };
   });
 }
 
-export function chooseLayouts(pages, choices) {
+export function chooseLayouts(pages, choices, settings = {}) {
   if (!choices || Array.isArray(choices) || typeof choices !== 'object' ||
     Object.keys(choices).length !== pages.length ||
     pages.some(page => !Object.hasOwn(choices, page.id) || !page.layouts.some(layout => layout.id === choices[page.id]))) {
     throw new ReviewError('版式选择与当前已确认要点不一致，请重新进入版式选择。', 409);
   }
-  return pages.map(page => ({ ...page, layout: choices[page.id] }));
+  return pages.map(page => {
+    const result = { ...page, layout: choices[page.id] };
+    const option = settings?.[page.id];
+    if (!option) return result;
+    if (typeof option.title !== 'string' || !option.title.trim() ||
+        option.title.length > 18 || /[\u0000-\u001F]/.test(option.title)) throw new ReviewError('请使用 1 至 18 字的短页标题。');
+    result.chapter = option.title.trim();
+    if (result.layout === 'figure-grid') {
+      // A local choice may hide or reorder existing references, never introduce other files.
+      const allowed = new Map(page.images.map(image => [image.id, image]));
+      const selected = option.display;
+      if (!Array.isArray(selected) || !selected.length || new Set(selected).size !== selected.length ||
+          selected.some(id => !allowed.has(id))) throw new ReviewError('展示图片与已确认的要点不符。', 409);
+      result.images = selected.map(id => allowed.get(id));
+    }
+    return result;
+  });
 }
 
-export async function createDraft(ctx, pages, choices, group, readSource, signal) {
-  const selected = chooseLayouts(pages, choices);
+export async function createDraft(ctx, pages, choices, group, readSource, signal, rasters = {}, settings = {}) {
+  const selected = chooseLayouts(pages, choices, settings);
   const home = process.env.DSH_HOME || path.join(homedir(), '.dsh');
   const template = process.env.GROUP_MEETING_PPT_TEMPLATE || path.join(home, 'templates', 'group-meeting.pptx');
   const templateStat = await stat(template).catch(() => null);
@@ -65,18 +94,25 @@ export async function createDraft(ctx, pages, choices, group, readSource, signal
   }
   const images = new Map();
   let total = 0;
+  const originals = new Map();
   for (const page of selected) {
-    if (!page.layout.startsWith('figure-') || images.has(page.image.file)) continue;
-    const entry = group.entries.get(page.image.file);
-    if (!entry) throw new ReviewError('原图已移出材料目录，请重新确认要点。', 409);
-    const { bytes, version } = await readSource(group.root, entry, signal);
-    if (version !== page.image.version) throw new ReviewError('原图已更新，请重新确认要点。', 409);
-    total += bytes.length;
-    if (total > 24 * 1024 * 1024) throw new ReviewError('选用原图共超过 24 MB，请压缩原图并重新确认。', 422);
-    images.set(page.image.file, bytes.toString('base64'));
+    if (!page.layout.startsWith('figure-')) continue;
+    for (const source of page.images) {
+      if (images.has(source.id)) continue;
+      const entry = group.entries.get(source.file);
+      if (!entry) throw new ReviewError('原图已移出材料目录，请重新确认要点。', 409);
+      if (!originals.has(entry.id)) {
+        const { bytes, version } = await readSource(group.root, entry, signal);
+        if (version !== source.version) throw new ReviewError('原图已更新，请重新确认要点。', 409);
+        total += bytes.length;
+        if (total > 24 * 1024 * 1024) throw new ReviewError('选用原图共超过 24 MB，请压缩后重试。', 422);
+        originals.set(entry.id, { data: bytes.toString('base64'), ext: entry.extension });
+      }
+      images.set(source.id, { file: entry.id, anchor: source.anchor || 'image', raster: rasters[source.id] });
+    }
   }
-  const payload = { template, images: Object.fromEntries(images), pages: selected.map(page => ({
-    chapter: page.chapter, topic: page.topic, text: page.text, layout: page.layout, image: page.image?.file,
+  const payload = { template, originals: Object.fromEntries(originals), images: Object.fromEntries(images), pages: selected.map(page => ({
+    chapter: page.chapter, topic: page.topic, text: page.text, layout: page.layout, image: page.image?.id, imageKeys: page.images.map(s => s.id),
     visibleSources: page.visibleSources,
     sources: page.references.map(source => source.relative ? source.relative + ' · ' + source.label : source.label),
   })) };
@@ -111,7 +147,7 @@ export async function runDraftEditor(ctx, action, payload, signal) {
   return runDeckTool(ctx, editor, input, signal, '无法处理 PPT 初稿，请检查文件和本机依赖。');
 }
 
-async function runDeckTool(ctx, script, payload, signal, errorMessage) {
+export async function runDeckTool(ctx, script, payload, signal, errorMessage) {
   const deadline = AbortSignal.any([signal, AbortSignal.timeout(60000)]);
   const env = { PYTHONIOENCODING: 'utf-8', PYTHONDONTWRITEBYTECODE: '1' };
   const python = await ctx.subprocess.resolveExecutable(process.platform === 'win32' ? 'python' : 'python3', env, deadline);

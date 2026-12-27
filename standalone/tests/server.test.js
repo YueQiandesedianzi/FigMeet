@@ -9,6 +9,11 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { start } from '../server.js';
 
+async function allowNote(json, selection, file) {
+  const { version } = await json({ action: 'read', selection, file: file.id });
+  return [{ file: file.id, version, anchors: ['line-1'] }];
+}
+
 // Never use the caller's files, provider settings or review history.
 async function setup(t, provider) {
   const root = await mkdtemp(path.join(tmpdir(), 'gm-local-'));
@@ -68,8 +73,8 @@ test('open a public sample without a model and provide standalone setup guidance
   const draft = Buffer.from(await sample.arrayBuffer()).toString('base64');
   assert.equal((await json({ action: 'deck/inspect', draft })).pages.length, 4);
   await writeFile(path.join(folder, 'note.md'), '模拟数据');
-  const { selection } = await json({ action: 'pick', configured: true });
-  const review = await send({ action: 'review/start', selection });
+  const { selection, files } = await json({ action: 'pick', configured: true });
+  const review = await send({ action: 'review/start', selection, scope: await allowNote(json, selection, files[0]) });
   assert.equal(review.status, 503);
   assert.match((await review.json()).error, /GROUP_MEETING_PPT_CHAT_URL/);
 });
@@ -101,9 +106,9 @@ test('review, explicitly confirm and build a deck through the same plugin API', 
   });
   const evidence = '模拟均值分别为 38.6 和 42.0 MPa。';
   await writeFile(path.join(folder, 'test.txt'), evidence);
-  const { selection } = await json({ action: 'pick', configured: true });
+  const { selection, files } = await json({ action: 'pick', configured: true });
   assert.equal(requests.length, 0);
-  const { review } = await json({ action: 'review/start', selection });
+  const { review } = await json({ action: 'review/start', selection, scope: await allowNote(json, selection, files[0]) });
   assert.equal(requests.length, 1);
   assert.equal(JSON.parse(requests[0].messages[1].content).evidence[0].text, evidence);
   const item = review.items[0].id;
@@ -153,7 +158,7 @@ test('clarification is opt-in and projects only notes and explicit rounds, even 
     return { draft: data.discussion.at(-1)?.answer || '待核', question };
   }));
   await writeFile(path.join(folder, 'extra.txt'), 'unselected-text');
-  const { selection } = await json({ action: 'pick', configured: true });
+  const { selection, files } = await json({ action: 'pick', configured: true });
   const action = 'brief/clarify';
   const notes = '五分钟，保留原图';
   for (const body of [{ notes: '  ' }, { notes: 'x'.repeat(6001) }, { notes, discussion: [{}] },
@@ -191,9 +196,9 @@ test('review treats the opt-in brief as guidance, never as a source or automatic
     return { items, question: null };
   }));
   await writeFile(path.join(folder, 'note.txt'), '模拟拉伸记录');
-  const { selection } = await json({ action: 'pick', configured: true });
+  const { selection, files } = await json({ action: 'pick', configured: true });
   const brief = '用 3 分钟讨论复验，保留曲线。';
-  const request = { action: 'review/start', selection, brief };
+  const request = { action: 'review/start', selection, scope: await allowNote(json, selection, files[0]), brief };
   assert.equal((await send({ ...request, brief: 'x'.repeat(4001) })).status, 400);
   assert.equal((await send(request)).status, 502); // fabricated "brief" citation
   assert.equal((await json({ action: 'review/load', selection })).review, null);
@@ -206,4 +211,68 @@ test('review treats the opt-in brief as guidance, never as a source or automatic
   const resumed = await json({ ...request, brief: '新内容不应覆盖旧记录。' });
   assert.equal(resumed.review.brief, brief);
   assert.equal(requests.length, 2);
+});
+
+test('review requires explicit versioned scope and excludes earlier evidence on refresh and follow-up', async t => {
+  const calls = [];
+  const { send, json, folder } = await setup(t, briefProvider(data => {
+    calls.push(data);
+    const sources = ['S1'];
+    return {
+      items: [{ branch: 'result', text: data.evidence[0].text, sources }],
+      question: calls.length === 2 ? { text: '继续吗？', recommendation: '核对一下。', sources } : null,
+    };
+  }));
+  const upload = (name, text) => ({ name, data: Buffer.from(text).toString('base64') });
+  const first = upload('private-folder/A.txt', 'alpha\nexcluded-line');
+  const second = upload('private-folder/B.txt', 'beta');
+  const { selection, files } = await json({ action: 'materials/append', files: [
+    first, second, upload('secret.txt', 'not-for-export'),
+  ] });
+  const action = 'review/start';
+  assert.equal((await send({ action, selection })).status, 400);
+  const a = files.find(f => f.relative.endsWith('A.txt'));
+  const b = files.find(f => f.relative.endsWith('B.txt'));
+  const grantA = await allowNote(json, selection, a);
+  assert.equal((await send({ action, selection, scope: [{ ...grantA[0], version: 'old' }] })).status, 409);
+  assert.equal(calls.length, 0);
+  const start = await json({ action, selection, scope: grantA });
+  assert.match(JSON.stringify(calls[0]), /alpha/);
+  assert.doesNotMatch(JSON.stringify(calls[0]), /beta|private-folder|excluded-line|secret|not-for-export/);
+  const updated = await json({ action: 'review/refresh', selection, revision: start.review.revision,
+    scope: await allowNote(json, selection, b) });
+  assert.deepEqual(updated.review.items.map(i => i.text), ['alpha', 'beta']);
+  await json({ action: 'review/answer', selection, revision: updated.review.revision, text: '继续' });
+  assert.equal(calls.length, 3);
+  for (const call of calls.slice(1)) {
+    assert.match(JSON.stringify(call), /beta/);
+    assert.doesNotMatch(JSON.stringify(call), /alpha|A\.txt|private-folder|excluded-line|secret|not-for-export/);
+  }
+  await assert.rejects(readFile(path.join(folder, 'A.txt')), { code: 'ENOENT' });
+});
+
+test('local comparison, replaced materials and plan revision checks work without a provider', async t => {
+  const { json, send } = await setup(t);
+  const action = 'materials/append';
+  const entry = n => ({ name: 'group/summary.csv',
+    data: Buffer.from('sample,MPa\nA,1\nB,' + n + '\n').toString('base64') });
+  const { selection, files } = await json({ action, files: [entry(2)] });
+  const file = files[0].id;
+  const { version, anchors } = await json({ action: 'read', selection, file });
+  const main = { file, version, anchor: anchors[0].id, range: [1, 3, 1, 2] };
+  const pages = [{ title: '本周对照', objects: [{ ...main, mode: 'table' }, { ...main, mode: 'line' }] }];
+  const request = { action: 'studio/compose', selection, pages };
+  const draft = await send(request);
+  assert.equal(draft.status, 200);
+  const result = await json({ action: 'studio/check', draft: Buffer.from(await draft.arrayBuffer()).toString('base64') });
+  assert.equal(result.embedded, 1);
+  assert.equal(result.pages[0].charts, 1);
+  assert.equal(result.pages[0].tables, 1);
+  const save = { action: 'review/project', selection, plan: { pages, files }, previous: 0 };
+  assert.equal((await json(save)).review.revision, 1);
+  assert.equal((await send(save)).status, 409);
+  const change = { action, selection, files: [entry(3)] };
+  assert.equal((await send(change)).status, 409);
+  await json({ ...change, replace: true });
+  assert.equal((await send(request)).status, 409);
 });

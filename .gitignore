@@ -42,3 +42,4 @@ Desktop.ini
 
 # Standalone web workbench
 node_modules/
+*.gm.json

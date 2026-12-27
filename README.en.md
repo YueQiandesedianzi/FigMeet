@@ -8,9 +8,9 @@ Turn notes, figures and tables into an **editable PowerPoint deck**. Check each 
 
 [![Six workbench views show material import, review, layout selection, editing, native charts and the gallery. Select the preview to open the video.](assets/readme/guide/preview.gif)](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/90a9d58139f324613c4ad975c9484b8ba6004d51/assets/readme/guide/tour.mp4)
 
-[Video in this repository](assets/readme/guide/tour.mp4) · [Static home screen](assets/readme/workbench.png)
+[Video in this repository](assets/readme/guide/tour.mp4) · [Current standalone home](assets/readme/guide/standalone.png)
 
-The silent video has Chinese captions. It shows the actual plugin and generator with synthetic inputs. A local test harness supplies the folder selection and a preset model response. No online model was called.
+The silent video covers the original workflow with Chinese captions. See the screenshots below for the updated editor. It shows the actual plugin and generator with synthetic inputs. A local test harness supplies the folder selection and a preset model response. No online model was called.
 
 <details>
 <summary>Video chapters and illustrated instructions</summary>
@@ -25,6 +25,25 @@ The silent video has Chinese captions. It shows the actual plugin and generator 
 | 00:51 | Choose colors and reopen three samples | [Gallery](#offline-gallery) |
 
 </details>
+
+## Start with a few files
+
+Both installations share the same local editor. No model, template or written report is required for manual layout. The synthetic example below compares **stress at 100% strain**, a different metric from the weekly mean peak stress in the next example.
+
+| Compare figures | Reuse last week's slides |
+| :---: | :---: |
+| [![A vector plot and a bar chart with a short conclusion](assets/readme/guide/weekly-board.png)](assets/readme/guide/weekly-board.png) | [![Select a previous slide or pick an individual object](assets/readme/guide/weekly-slides.png)](assets/readme/guide/weekly-slides.png) |
+
+1. Select multiple files, drop a folder or paste an image. Compare similarly named figures before choosing **＋**. Add a title and an optional conclusion.
+2. Keep up to four objects on one slide or split the figures across slides. Select an object to replace it, move it first or use it only as a reference.
+3. Choose **沿用上周 PPT** to edit a copy of an existing PPTX. Reuse a slide, refill its layout or select one object. The thumbnails show the underlying structure.
+4. Choose **检查并导出** to inspect the actual package. Keep the editable draft. The optional static copy needs LibreOffice on PATH and contains one rendered image per slide. Review visible content before sharing.
+
+| Confirm evidence before model review | Inspect embedded data before sharing |
+| :---: | :---: |
+| [![One Word paragraph and two image references selected](assets/readme/guide/weekly-scope.png)](assets/readme/guide/weekly-scope.png) | [![A five-slide draft with notes and embedded workbooks](assets/readme/guide/weekly-share.png)](assets/readme/guide/weekly-share.png) |
+
+DOCX paragraphs, tables and figures, PDF regions, static SVGs and TIFF frames can be selected locally. Choose a range in XLSX or CSV to create a native table, column chart or line chart. Save progress for a local directory or save a manifest and reselect matching files in a browser. [Details and limits](plugins/dsh-workbench/README.md#weekly).
 
 ## Choose a starting point
 
@@ -83,13 +102,13 @@ Choose **选择材料文件夹** and open both files. The figure shows one repre
 | :---: | :---: |
 | [![One curve for each group](assets/readme/guide/curve.png)](assets/readme/guide/curve.png) | [![Line 5 shows the replicate values and both means](assets/readme/guide/materials.png)](assets/readme/guide/materials.png) |
 
-Other supported locations include Word paragraphs, table cells and PDF pages. Scans without a text layer can be transcribed on the corresponding page.
+Other supported locations include Word paragraphs, whole tables, embedded figures and PDF pages. Scans without a text layer can be transcribed on the corresponding page.
 
 <a name="review"></a>
 
 ### 2. Review each finding
 
-Choose **AI 梳理本周材料**. Select the key result and open the source on the right. Check **42.0 − 38.6 = 3.4 MPa**, then click **确认纳入** to approve it. Edit and save any correction before approving. Drag items to set the order.
+Choose **AI 梳理本周材料**, select the figure and the relevant lines, then confirm the scope. Select the key result and open the source on the right. Check **42.0 − 38.6 = 3.4 MPa**, then click **确认纳入** to approve it. Edit and save any correction before approving. Drag items to set the order.
 
 ![Four candidate findings on the left and the exact source line open on the right.](assets/readme/guide/review.png)
 
@@ -97,7 +116,7 @@ Choose **AI 梳理本周材料**. Select the key result and open the source on t
 
 ### 3. Pick a layout for each slide
 
-Select **进入版式选择**. Each approved item becomes one slide. With a single source image attached, you can show a wide plot above the text or put the result alongside it.
+Select **进入版式选择**. Each approved item starts on its own slide. Edit the short title, choose the visible figures or split them. Sets larger than four are paginated. With a single source image attached, you can show a wide plot above the text or put the result alongside it.
 
 | Figure above text | Figure beside text |
 | :---: | :---: |
@@ -278,7 +297,7 @@ Run `python scripts/workbench.py` to edit the [outline and slide order](assets/r
 ## Data handling and limitations
 
 - The gallery draws figures locally without reading research materials. Public examples use synthetic inputs. Keep your own drafts, sources and exports private.
-- Online review sends evidence text, relative paths, source locations, image indexes, the optional brief, findings and the Q&A to the configured provider. Original image pixels are used for local previews. Check authorization and provider terms before processing unpublished work.
+- Model review sends only approved filenames, selected text or table ranges, location labels and image references, plus your optional brief and current exchange. A separate DSH chat attachment can include a screenshot if you choose it. Original image pixels are used for local previews. Check authorization and provider terms before processing unpublished work.
 - Review history defaults to `~/.group-meeting-ppt/group-meeting-reviews` in standalone mode and `$DSH_HOME/group-meeting-reviews` in DSH. Keep these directories out of public commits.
 
 <a name="project-architecture"></a>
@@ -296,6 +315,7 @@ python -m pip install -r standalone/requirements.txt
 npm --prefix standalone ci
 npm --prefix standalone test
 node --test plugins/dsh-workbench/tests/examples.test.js plugins/dsh-workbench/tests/review.test.js
+python -m unittest discover -s plugins/dsh-workbench/tests -v
 python -m unittest discover -s tests -v
 python -m unittest discover -s v2/tests -v
 ```

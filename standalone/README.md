@@ -30,6 +30,8 @@ npm --prefix standalone start
 
 ## 使用自己的材料
 
+多选或拖入文件，点图旁的「＋」直接排版。也可以点「沿用上周 PPT」选页和替换对象。浏览器选入的材料可保存排版清单，本机目录支持保存进度、刷新与重核。可编辑工作稿无需模型或 LibreOffice。可选的静态分享副本依赖本机 LibreOffice。[支持格式、恢复和分享限制](../plugins/dsh-workbench/README.md#weekly)。
+
 点「选择材料文件夹」调用 Python Tk 的系统选框。没有图形桌面或 Tk 时，先在终端设置材料目录，重启后点「导入指定材料」。以下 PowerShell 示例只读取仓库的模拟材料。
 
 ```powershell
@@ -49,7 +51,7 @@ npm --prefix standalone start
 | `GROUP_MEETING_PPT_TEMPLATE` | 自定义模板的完整路径，默认使用[仓库示例模板](../examples/dsh-block-bridge/group-meeting.pptx)。[模板要求](../plugins/dsh-workbench/README.md#准备环境) |
 | `GROUP_MEETING_PPT_HOME` | 默认使用用户目录下的 `.group-meeting-ppt`。确认记录保存在其中的 `group-meeting-reviews` 目录。 |
 
-材料梳理会将文本、相对路径、来源位置、图片索引、选填的制稿指令和已有要点及问答交给配置的模型，原图像素仅供本地查看和制稿。请先核对分享权限。完整流程见[操作图解](../README.md#从自己的材料开始)。
+勾选后，材料梳理仅发送本次选中的文件名、定位标签、文字或表格选区、图片索引，以及主动填写的指令和本轮问答。预览和排版不会自动发送材料。模型不接收原图像素。请先核对分享权限。完整流程见[操作图解](../README.md#从自己的材料开始)。
 
 ## 检查安装
 

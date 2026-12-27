@@ -8,9 +8,9 @@
 
 [![六个工作台画面依次展示导入、原文核对、选版、导出、原生图表和样页库。点击打开中文字幕视频。](assets/readme/guide/preview.gif)](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/90a9d58139f324613c4ad975c9484b8ba6004d51/assets/readme/guide/tour.mp4)
 
-[MP4 文件页](assets/readme/guide/tour.mp4) · [静态首页截图](assets/readme/workbench.png)
+[MP4 文件页](assets/readme/guide/tour.mp4) · [当前独立版首页](assets/readme/guide/standalone.png)
 
-中文字幕，无声。演示在本地运行实际插件和生成器，使用模拟材料、预设文件夹和预设要点，未调用在线模型。
+视频展示原有制稿流程，附中文字幕，无声。新版选材与分享见下方截图。演示在本地运行实际插件和生成器，使用模拟材料、预设文件夹和预设要点，未调用在线模型。
 
 <details>
 <summary>按时间查找操作</summary>
@@ -26,10 +26,30 @@
 
 </details>
 
+## 先用手头的材料排一页
+
+独立版和 DSH 插件版都可以直接排版。**没有模型、组模板或文字记录也能用。** 下面的模拟案例比较两组样品在 100% 应变下的应力，与后面示例中的平均峰值是两个不同指标。
+
+| 两张图做对照 | 只改上周的一页 |
+| :---: | :---: |
+| [![选择矢量曲线和柱状图，同页写一句结论](assets/readme/guide/weekly-board.png)](assets/readme/guide/weekly-board.png) | [![打开普通 PPTX，按缩略图选择含原生图表与表格的旧页](assets/readme/guide/weekly-slides.png)](assets/readme/guide/weekly-slides.png) |
+
+1. 多选或拖入文件，也可以粘贴截图。点 **＋** 把图放进本页。相似文件名会提示对比版本，工作台保留原文件。
+2. 选 **同页对比** 或 **每图一页**。一页最多排四个对象。点图可移到最前、替换或仅作出处。直接写短标题，结论留空也能导出。
+3. 要接着上周讲，点 **沿用上周 PPT**，从缩略图选页。可沿用整页、只取版式或提取单个对象。替换时保留原图框，导出新文件。
+4. 点 **检查并导出** 看实际 PPTX 的页数、图片、图表、表格和内嵌数据。工作稿保留可编辑对象，静态副本需要本机安装 LibreOffice。
+
+| 发给模型之前 | 发给他人之前 |
+| :---: | :---: |
+| [![勾选一个 Word 段落和两张图的索引](assets/readme/guide/weekly-scope.png)](assets/readme/guide/weekly-scope.png) | [![核对五页对象、内嵌工作簿及演讲者备注](assets/readme/guide/weekly-share.png)](assets/readme/guide/weekly-share.png) |
+
+**预览、上页展示和发给 AI 分开操作。** 生成静态副本会把每页变成图片。屏幕上能看到的实验结果、图中文字和其他敏感信息仍需人工核对。[查看格式支持、进度恢复与分享限制](plugins/dsh-workbench/README.md#weekly)
+
 ## 选择入口
 
 | 现在想做什么 | 从这里开始 | 需要准备 |
 | --- | --- | --- |
+| 手里只有几张图，或想接着上周改 | [本地排版](#先用手头的材料排一页) | 独立版或 DSH 插件，无需模型 |
 | 想法零散，先确定汇报重点 | [梳理需求](#brief) | 任一版工作台和模型，无需先选文件夹 |
 | 找一页合适的图、表或计划 | [按图挑版式](#组会样页库) | 浏览器即可看样页 |
 | 试改现成的组会稿 | [打开模拟初稿](#试用示例)或兼容的工作台稿件 | [独立版或 DSH 插件](#安装工作台) |
@@ -84,13 +104,13 @@
 | :---: | :---: |
 | [![每组仅显示一条代表曲线](assets/readme/guide/curve.png)](assets/readme/guide/curve.png) | [![高亮第 5 行及两组三次模拟峰值](assets/readme/guide/materials.png)](assets/readme/guide/materials.png) |
 
-也可按 Word 段落、表格单元格或 PDF 页码定位。扫描页没有文字层时，可在对应页手工补录。
+也可按 Word 段落、整表、插图或 PDF 页码定位。扫描页没有文字层时，可在对应页手工补录。
 
 <a name="review"></a>
 
 ### 2　核对要点
 
-点「AI 梳理本周材料」。选中「关键结果」，点右侧来源展开原文。核对 **42.0 − 38.6 = 3.4 MPa** 后，点「确认纳入」。文字有误可以先改写、保存，再确认。拖动要点可调整页序。
+点「AI 梳理本周材料」，勾选曲线图与需要引用的记录，核对发送范围后点「确认并开始梳理」。选中「关键结果」，点右侧来源展开原文。核对 **42.0 − 38.6 = 3.4 MPa** 后，点「确认纳入」。文字有误可以先改写、保存，再确认。拖动要点可调整页序。
 
 ![左侧是四条汇报要点，右侧展开第 5 行，显示计算差值所用的两组数值。](assets/readme/guide/review.png)
 
@@ -98,7 +118,7 @@
 
 ### 3　逐页选版
 
-点「进入版式选择」。每条已确认要点对应一页。第 2 页关联了一张曲线图，可以直接比较两种版式。想让读者沿横轴读数时选上图下文，讲解组间差值时可以把结论放在图右侧。
+点「进入版式选择」。每条已确认要点默认对应一页，可改短标题。关联两到四张图时支持同页展示，超过四张自动分页。取消勾选的图仅作出处。第 2 页关联了一张曲线图，可以直接比较两种版式。想让读者沿横轴读数时选上图下文，讲解组间差值时可以把结论放在图右侧。
 
 | 上图下文 | 左图右文 |
 | :---: | :---: |
@@ -220,7 +240,7 @@ npm --prefix standalone ci
 npm --prefix standalone start
 ```
 
-在本机浏览器打开终端打印的完整地址。下次只需执行最后一行。独立版默认使用[示例模板](examples/dsh-block-bridge/group-meeting.pptx)，从自己的材料生成周报时再[配置模型和材料目录](standalone/README.md)。
+在本机浏览器打开终端打印的完整地址。下次只需执行最后一行。独立版默认使用[示例模板](examples/dsh-block-bridge/group-meeting.pptx)，如需 AI 梳理再[配置模型和材料目录](standalone/README.md)。
 
 <a name="dsh"></a>
 
@@ -279,7 +299,7 @@ python scripts/generate_ppt.py assets/demo_brief.yaml -o out/demo.pptx --templat
 ## 数据流向与使用边界
 
 - 样页库在本地绘图，不读取研究材料。公开演示只使用模拟内容，请把自己的初稿、原始记录和输出保留在本机。
-- 在线梳理会将文字证据、材料相对路径、定位信息、原图索引、选填的制稿指令、要点及问答发给所配置的模型服务。原图像素用于本机预览。处理未公开材料前请核对授权和服务条款。
+- 勾选后，材料梳理仅发送本次选中的文件名、定位标签、文字或表格选区、图片索引，以及主动填写的指令和本轮问答。预览和排版不会自动发送材料。模型不接收原图像素。DSH 对话中主动附加的截图另行确认。处理未公开材料前请核对授权和服务条款。
 - 独立版默认把确认记录保存在 `~/.group-meeting-ppt/group-meeting-reviews`，插件版保存在 `$DSH_HOME/group-meeting-reviews`，其中包含已采用的制稿指令、文字片段与文件版本。请勿将这些目录提交到公开仓库。
 
 <a name="项目架构"></a>
@@ -297,6 +317,7 @@ python -m pip install -r standalone/requirements.txt
 npm --prefix standalone ci
 npm --prefix standalone test
 node --test plugins/dsh-workbench/tests/examples.test.js plugins/dsh-workbench/tests/review.test.js
+python -m unittest discover -s plugins/dsh-workbench/tests -v
 python -m unittest discover -s tests -v
 python -m unittest discover -s v2/tests -v
 ```

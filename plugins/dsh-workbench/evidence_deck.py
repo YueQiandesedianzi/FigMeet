@@ -236,6 +236,18 @@ def build(draft, donor, source_page, target_page, labels):
         add_label(tree, latest_id + 4, "原表标题", (left, 181, width, 43), labels.get("tableTitle"),
                   size=18, color="0000CC", bold=True)
         add_label(tree, latest_id + 5, "原表说明", (left, 458, width, 74), labels.get("tableNote"), size=15)
+    if labels.get("sourceName"):
+        from deck import related_part
+        part = related_part(draft, destination, "notesSlide")
+        notes = parse(draft.read(part))
+        for shape in notes.findall("p:cSld/p:spTree/p:sp", NS):
+            ph = shape.find("p:nvSpPr/p:nvPr/p:ph", NS)
+            body_text = shape.find("p:txBody", NS)
+            if ph is not None and ph.get("type") == "body" and body_text is not None:
+                p = ET.SubElement(body_text, tag("a:p"))
+                run = ET.SubElement(p, tag("a:r"))
+                ET.SubElement(run, tag("a:t")).text = f'{labels["sourceName"]} · 第 {source_page} 页'
+                updates[part] = xml(notes)
     updates[destination] = xml(slide)
     updates["[Content_Types].xml"] = xml(package.types)
     output = BytesIO()

@@ -6,9 +6,12 @@ import sys
 from zipfile import ZipFile
 
 from docx import Document
+from docx.oxml.ns import qn
 from docx.table import Table
 from docx.text.paragraph import Paragraph
 from pypdf import PdfReader
+
+from studio_materials import inventory, table_anchor
 
 
 def read_word(data):
@@ -24,6 +27,13 @@ def read_word(data):
         if isinstance(block, Paragraph):
             paragraph_number += 1
             text = block.text.strip()
+            for node in block._p.xpath('.//a:blip'):
+                rel = node.get(qn("r:embed"))
+                if rel and rel in document.part.related_parts:
+                    anchors.append(dict(id=f"picture-{rel}", kind="image", text="",
+                                        label=f"正文第 {paragraph_number} 段 · 插图"))
+            if text and block.style and block.style.name in ("Caption", "题注") and anchors and anchors[-1]["kind"] == "image":
+                anchors[-1]["caption"] = text
             if not text:
                 continue
             if block.style and block.style.name.startswith("Heading"):
@@ -36,17 +46,11 @@ def read_word(data):
             })
         elif isinstance(block, Table):
             table_number += 1
-            for row_number, row in enumerate(block.rows, start=1):
-                for column_number, cell in enumerate(row.cells, start=1):
-                    if not cell.text.strip():
-                        continue
-                    anchors.append({
-                        "id": f"table-{table_number}-{row_number}-{column_number}",
-                        "kind": "cell",
-                        "label": f"表 {table_number} · 第 {row_number} 行，第 {column_number} 列",
-                        "text": cell.text.strip(),
-                    })
-    return anchors
+            table = table_anchor(f"table-{table_number}", f"表 {table_number}",
+                                 [[cell.text.strip() for cell in row.cells] for row in block.rows])
+            if table:
+                anchors.append(table)
+    return list({a["id"]: a for a in anchors}.values())
 
 
 def read_pdf(data):
@@ -78,7 +82,8 @@ def read_notes(data):
 if __name__ == "__main__":
     loaders = {"docx": read_word, "pdf": read_pdf, "txt": read_notes, "md": read_notes}
     try:
-        content = loaders[sys.argv[1]](sys.stdin.buffer.read())
+        ext, data = sys.argv[1], sys.stdin.buffer.read()
+        content = loaders[ext](data) if ext in loaders else inventory(ext, data)
         json.dump({"anchors": content}, sys.stdout, ensure_ascii=False)
     except ValueError as error:
         json.dump({"error": str(error)}, sys.stdout, ensure_ascii=False)

@@ -11,7 +11,7 @@ from zipfile import BadZipFile, ZipFile
 from lxml import etree as ET
 from PIL import Image
 
-from deck import DeckError, EMU_PER_PIXEL, NS, PRESENTATION, estimated_lines, original_slides, related_part, tag
+from deck import DeckError, EMU_PER_PIXEL, NS, PRESENTATION, estimated_lines, original_slides, related_part, rels_name, resolve_part, tag
 from evidence_deck import inspect_graphics
 from diagram_deck import inspect_imported_diagrams
 
@@ -117,11 +117,14 @@ def citation_styles(references, footer):
             "parenthetical": "    ".join(parenthetical) if footer else "\n".join(parenthetical)}
 
 
-def preview_picture(deck, slide, part):
-    picture = slide.find(f"{SHAPES}/p:pic", NS)
+def preview_picture(deck, picture, part):
     if picture is None:
         return None
-    member = related_part(deck, part, "image")
+    rid = picture.find("p:blipFill/a:blip", NS).get(tag("r:embed"))
+    link = next((r for r in safe_xml(deck, rels_name(part)) if r.get("Id") == rid), None)
+    if link is None or link.get("TargetMode") == "External":
+        raise DeckError("原图引用缺失或指向外部。")
+    member = resolve_part(part, link.get("Target"))
     with Image.open(BytesIO(deck.read(member))) as original:
         original.thumbnail((960, 540))
         buffer = BytesIO()
@@ -155,10 +158,11 @@ def inspect_page(deck, part, slide, shapes, number, preview=True):
             if name in shapes:
                 label = shapes[name]
                 labels.append({"text": shape_text(label), "box": shape_box(label), **shape_style(label, name)})
-    return {"number": number, "fields": editor, "citations": display, "labels": labels,
+    pictures = [preview_picture(deck, p, part) for p in slide.findall(f"{SHAPES}/p:pic", NS)] if preview else []
+    return {"pictures": pictures, "number": number, "fields": editor, "citations": display, "labels": labels,
             "graphics": inspect_graphics(deck, part, slide) if preview else [],
             "diagram": inspect_imported_diagrams(slide) if preview else [],
-            "picture": preview_picture(deck, slide, part) if preview else None}
+            "picture": pictures[0] if pictures else None}
 
 
 def update_lines(shape, content, plain=False):
