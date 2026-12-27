@@ -21,7 +21,7 @@
   <a href="assets/readme/guide/tensile-export.png"><strong>成稿</strong></a> · <a href="examples/dsh-materials-report/README.md#复现-figmeet-首页动图">复现步骤</a> · <a href="docs/guide.md#演示视频">70 秒视频</a> · <a href="docs/tour.html">离线导览</a>
 </p>
 
-左边的曲线图保留原图。右边的柱状图来自 [CSV](examples/dsh-materials-report/materials/03-mean-peak.csv)，可在 PowerPoint 里编辑数据。两组相差 **3.4 MPa**，计算依据是[周报里的六次模拟记录](examples/dsh-materials-report/materials/02-weekly-notes.md#L5)，每组取三次的平均值。
+左边的曲线图保留原图。右边的柱状图来自 [CSV](examples/dsh-materials-report/materials/03-mean-peak.csv)，可在 PowerPoint 里编辑数据。两组相差 **3.4 MPa**，计算依据是[周报里的六次模拟记录](examples/dsh-materials-report/materials/02-weekly-notes.md?plain=1#L5)，每组取三次的平均值。
 
 <a name="安装-dsh-工作台"></a>
 

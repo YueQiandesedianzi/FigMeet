@@ -26,7 +26,7 @@ Synthetic polymer tensile-testing example with source notes, a plot, and a four-
 
 1. 在工作台点「选择文件」，一次选入 [PNG 代表曲线](materials/01-tensile-curves.png)、[周报原文](materials/02-weekly-notes.md)和 [CSV 均值表](materials/03-mean-peak.csv)。
 2. 点曲线旁的「＋」，将主题标题改为「配方 A 与 B 的拉伸性能」。预览 CSV，选第 1 至 3 行、第 1 至 2 列，展示方式选柱形图，再点「放入本页」。
-3. 对照[周报第 5 行](materials/02-weekly-notes.md#L5)核对每组三次模拟的均值。右图使用均值表中的 38.6 和 42.0 MPa。左图每组只显示一条代表曲线。
+3. 对照[周报第 5 行](materials/02-weekly-notes.md?plain=1#L5)核对每组三次模拟的均值。右图使用均值表中的 38.6 和 42.0 MPa。左图每组只显示一条代表曲线。
 4. 选择「同页对比」，结论写「B 组平均峰值应力比 A 组高 3.4 MPa」。点「检查并导出」，确认 1 张图片、1 个图表，导出可编辑工作稿。用 PowerPoint 打开，右图可编辑数据，左图保留原图。
 
 [查看选区](../../assets/readme/guide/tensile-data.png) · [核对版面](../../assets/readme/guide/tensile-board.png) · [导出检查](../../assets/readme/guide/tensile-check.png) · [成稿预览](../../assets/readme/guide/tensile-export.png)

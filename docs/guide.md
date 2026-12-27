@@ -120,7 +120,7 @@
 
 ### 1　定位原始记录
 
-点「选择材料文件夹」，打开曲线图和周报。图中每组只画了一条代表曲线。[周报第 5 行](../examples/dsh-materials-report/materials/02-weekly-notes.md#L5-L6)列出了每组三次模拟的峰值，均值分别为 38.6 和 42.0 MPa。
+点「选择材料文件夹」，打开曲线图和周报。图中每组只画了一条代表曲线。[周报第 5 行](../examples/dsh-materials-report/materials/02-weekly-notes.md?plain=1#L5)列出了每组三次模拟的峰值，均值分别为 38.6 和 42.0 MPa。
 
 | 原图预览 | 周报原文 |
 | :---: | :---: |

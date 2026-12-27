@@ -118,7 +118,7 @@ Follow the [synthetic tensile example](../examples/dsh-materials-report/material
 
 ### 1. Locate the measurements
 
-Choose **选择材料文件夹** and open both files. The figure shows one representative curve per group. [Line 5 of the notes](../examples/dsh-materials-report/materials/02-weekly-notes.md#L5-L6) reports the means of three synthetic replicates per group, 38.6 and 42.0 MPa.
+Choose **选择材料文件夹** and open both files. The figure shows one representative curve per group. [Line 5 of the notes](../examples/dsh-materials-report/materials/02-weekly-notes.md?plain=1#L5) reports the means of three synthetic replicates per group, 38.6 and 42.0 MPa.
 
 | Original figure | Weekly notes |
 | :---: | :---: |

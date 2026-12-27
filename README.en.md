@@ -21,7 +21,7 @@ Build a lab meeting deck from plots, spreadsheets and last week’s slides. Keep
   <a href="assets/readme/guide/tensile-export.png"><strong>Result</strong></a> · <a href="docs/guide.en.md#sources">Steps</a> · <a href="docs/guide.en.md#demo">70s video</a> · <a href="docs/tour.html">Offline tour</a>
 </p>
 
-The left plot remains an image. The right chart has an editable workbook built from [this CSV](examples/dsh-materials-report/materials/03-mean-peak.csv). The difference of **3.4 MPa** comes from the means of three simulated runs per group in the [weekly record](examples/dsh-materials-report/materials/02-weekly-notes.md#L5).
+The left plot remains an image. The right chart has an editable workbook built from [this CSV](examples/dsh-materials-report/materials/03-mean-peak.csv). The difference of **3.4 MPa** comes from the means of three simulated runs per group in the [weekly record](examples/dsh-materials-report/materials/02-weekly-notes.md?plain=1#L5).
 
 <a name="install-the-dsh-workbench"></a>
 
