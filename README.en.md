@@ -1,121 +1,223 @@
 # Group Meeting PPT · Research presentation workbench
 
-Turn research notes into an editable PowerPoint deck. Check each finding against its source, choose a layout for each slide, and find the original source locations in the speaker notes.
+Turn notes, figures and tables into an **editable PowerPoint deck**. Check each finding against the original record and keep its file name and location in the speaker notes.
 
-[Try a draft](#example-decks) · [Browse samples](#offline-gallery) · [Install the workbench](#install-the-dsh-workbench) · [Use Python](#generate-from-an-outline-with-python) · [简体中文](README.md)
+**[70-second tour](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/90a9d58139f324613c4ad975c9484b8ba6004d51/assets/readme/guide/tour.mp4)** · [Try a draft](#example-decks) · [Make a report](#start-from-your-own-materials) · [Gallery](#offline-gallery) · [Install](#install-the-dsh-workbench) · [Python](#generate-from-an-outline-with-python) · [简体中文](README.md)
 
-![Workbench home with folder import, draft editing, two examples and live previews of a tensile test, a response surface and a Gantt chart.](assets/readme/workbench.png)
+<a name="demo"></a>
+
+[![Six workbench views show material import, review, layout selection, editing, native charts and the gallery. Select the preview to open the video.](assets/readme/guide/preview.gif)](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/90a9d58139f324613c4ad975c9484b8ba6004d51/assets/readme/guide/tour.mp4)
+
+[Video in this repository](assets/readme/guide/tour.mp4) · [Static home screen](assets/readme/workbench.png)
+
+The silent video has Chinese captions. It shows the actual plugin and generator with synthetic inputs. A local test harness supplies the folder selection and a preset model response. No online model was called.
+
+<details>
+<summary>Video chapters and illustrated instructions</summary>
+
+| Time | In the video | Instructions |
+| --- | --- | --- |
+| 00:00 | Inspect the curve and weekly notes | [Locate measurements](#start-from-your-own-materials) |
+| 00:14 | Check the difference against line 5 | [Review](#review) |
+| 00:25 | Compare two layouts | [Slide layouts](#layouts) |
+| 00:34 | Edit the subtitle, export and open notes | [Edit and export](#export) |
+| 00:45 | Import charts, tables and shapes | [Native objects](#import-native-powerpoint-objects) |
+| 00:51 | Choose colors and reopen three samples | [Gallery](#offline-gallery) |
+
+</details>
 
 ## Choose a starting point
 
-| What you have | Where to start | Requirements |
+| Goal | Start here | Requirements |
 | --- | --- | --- |
-| You want to try layouts | Open the [offline gallery](examples/synthetic-gallery/README.md) locally | A browser |
-| A compatible workbench draft | Choose **打开 PPT 初稿** (Open draft) | DSH and Python |
-| Word files, PDFs, notes or figures | Choose **选择材料文件夹** (Select materials folder) | DSH, Python, a default model and a compatible template |
-| A YAML outline | Run the [generator](scripts/generate_ppt.py) or [desktop workbench](scripts/workbench.py) | Python and the root requirements |
+| Find a chart, table or timeline | [Browse layouts](#offline-gallery) | A browser |
+| Edit a compatible workbench draft | [Open an example](#example-decks) | DSH Web and Python |
+| Build slides from files | [Review the source material](#start-from-your-own-materials) | DSH Web, Python, a default model and a template |
+| Generate from a YAML outline | [Desktop app or CLI](#generate-from-an-outline-with-python) | Python and the root requirements |
 
-Use **Code → Download ZIP** on the current branch or clone this repository. Keep `examples/`, `plugins/` and `scripts/` in their original locations. The [v0.1.4 release](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4) predates the gallery and the new home screen.
+Use **Code → Download ZIP** on the current branch or clone this repository. Keep `examples/`, `plugins/` and `scripts/` in their original locations. The [v0.1.4 package](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4) predates the new workbench home and gallery.
 
 <a name="research-example"></a>
 
 ## Example decks
 
-Open **组会 PPT 工作台** in DeepSeek Harness (DSH). Under **试用模拟初稿**, select a four-slide deck. You can edit and export these drafts without configuring a model or a template.
+In the [installed workbench](#install-the-dsh-workbench), choose **拉伸实验周报**. Change the subtitle on slide 2, export and open the speaker notes. Editing these drafts requires no model or template configuration.
 
-| Example | Try this |
-| --- | --- |
-| [Tensile test report](examples/dsh-materials-report/README.md) · [Download PPTX](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-materials-report/tensile-weekly-starter.pptx) | Change the subtitle on slide 2, export, and check the references in PowerPoint's speaker notes. |
-| [Block bridge comparison](examples/dsh-block-bridge/README.md) · [Download PPTX](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-block-bridge/block-bridge-starter.pptx) | Compare slide 4 with paragraph 3 of the Word file. Try different fonts, colors and citation styles. |
+![The four-slide starter covers progress, the tensile curves, open questions and next steps.](examples/dsh-materials-report/overview.png)
 
-<details>
-<summary>Preview the four-slide tensile report</summary>
+| Example | Try this | Editable file |
+| --- | --- | --- |
+| [Tensile report](examples/dsh-materials-report/README.md) | Compare a representative curve with the group mean | [Tensile report · 4 slides](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-materials-report/tensile-weekly-starter.pptx) |
+| [Block bridge](examples/dsh-block-bridge/README.md) | Trace slide 4 back to paragraph 3 of the Word file | [Block bridge · 4 slides](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-block-bridge/block-bridge-starter.pptx) |
 
-![Weekly progress, tensile curves, open questions and next steps from a simulated experiment.](examples/dsh-materials-report/overview.png)
+<a name="workbench-highlights"></a>
+<a name="why-group-meeting-ppt"></a>
 
-</details>
+## Start from your own materials
+
+Follow the [synthetic tensile example](examples/dsh-materials-report/materials/) to build a fresh report. Slide 2 says that group B has a higher mean peak stress than A. **Where does the 3.4 MPa difference come from?**
+
+### 1. Locate the measurements
+
+Choose **选择材料文件夹** and open both files. The figure shows one representative curve per group. [Line 5 of the notes](examples/dsh-materials-report/materials/02-weekly-notes.md#L5-L6) reports the means of three synthetic replicates per group, 38.6 and 42.0 MPa.
+
+| Original figure | Weekly notes |
+| :---: | :---: |
+| [![One curve for each group](assets/readme/guide/curve.png)](assets/readme/guide/curve.png) | [![Line 5 shows the replicate values and both means](assets/readme/guide/materials.png)](assets/readme/guide/materials.png) |
+
+Other supported locations include Word paragraphs, table cells and PDF pages. Scans without a text layer can be transcribed on the corresponding page.
+
+<a name="review"></a>
+
+### 2. Review each finding
+
+Choose **AI 梳理本周材料**. Select the key result and open the source on the right. Check **42.0 − 38.6 = 3.4 MPa**, then click **确认纳入** to approve it. Edit and save any correction before approving. Drag items to set the order.
+
+![Four candidate findings on the left and the exact source line open on the right.](assets/readme/guide/review.png)
+
+<a name="layouts"></a>
+
+### 3. Pick a layout for each slide
+
+Select **进入版式选择**. Each approved item becomes one slide. With a single source image attached, you can show a wide plot above the text or put the result alongside it.
+
+| Figure above text | Figure beside text |
+| :---: | :---: |
+| [![Representative curves above the finding](assets/readme/guide/wide-paper.png)](assets/readme/guide/wide-paper.png) | [![Curves on the left and the difference on the right](assets/readme/guide/side-paper.png)](assets/readme/guide/side-paper.png) |
+
+For text slides, choose a full-width finding or a finding with sources. Click **生成 PPT 初稿** to generate the draft.
+
+<a name="export"></a>
+
+### 4. Edit and export
+
+Click **手动微调**, then edit the subtitle on the canvas. Font and color apply to the selected text box. Choose the original citations, numbered references or parenthetical sources for the current slide.
+
+![Slide 2 in the editor with the subtitle selected and numbered references enabled.](assets/readme/guide/edit.png)
+
+Click **导出可编辑 PPT** to save a separate file. Here is the rendered second slide of this export. The footer uses short references. The notes retain the exact locations for the means, the plotting convention and the original image.
+
+![Exported slide 2 with a chart on the left, the 3.4 MPa difference on the right and two numbered sources in the footer.](assets/readme/guide/output.png)
+
+> **Slide 2 · Speaker notes**<br>
+> 02-weekly-notes.md · line 5<br>
+> 02-weekly-notes.md · line 6<br>
+> 01-tensile-curves.png · original figure
+
+Export pending edits before changing the layout and regenerating. **移除全稿来源** removes source fields, reference slots and the sources in speaker notes throughout the deck. Keep an attributed copy first.
+
+## Import native PowerPoint objects
+
+On a content slide without a main picture, chart or table, select the source PPTX and its slide number.
+
+| Chart and table | Diagram selection |
+| :---: | :---: |
+| [![Imported native column chart and table](assets/readme/guide/native.png)](assets/readme/guide/native.png) | [![Selection includes all three steps and arrows](assets/readme/guide/diagram.png)](assets/readme/guide/diagram.png) |
+
+- **从原稿导入图表** imports one native chart with an embedded XLSX workbook, one native table, or both. Edit the chart data and table cells in PowerPoint after export.
+- **从原稿导入示意图** imports ordinary shapes, text and connectors. Select both ends of every connector.
+
+[Native object requirements and limits](plugins/dsh-workbench/README.md#4-微调并导出可编辑稿)
 
 ## Offline gallery
 
-**127 sample slides and 200 individual plots.** The gallery pairs the plots on 100 slides. Another 27 slides cover figure layouts, 3D plots, planning, tables, weekly reports and references. The data and findings are synthetic. Citations use placeholders.
+**127 slide examples and 200 individual plots.** The library includes 100 paired plots and 27 layouts for multiple plots, 3D figures, timelines, tables and citations. These examples use independent synthetic values. The citations illustrate formatting only.
 
-| Purpose | Sample IDs |
-| --- | --- |
-| Characterization | `A01` tensile test · `C02` thermal analysis · `E01` rheology · `L03` surface potential |
-| Multi-panel and 3D figures | `W03` three panels · `W06` four panels · `X01` response surface · `X03` waterfall |
-| Research planning | `Y01` milestones · `Y02` verification plan · `Y03` Gantt chart |
-| Summaries | `Z01`–`Z03` one to three tables · `Z05` citation · `Z08` weekly report |
+Choose **浏览全部样页** on the home screen or open the extracted [index.html](examples/synthetic-gallery/index.html) in your browser. GitHub's file view displays the source. Search the gallery using any ID below.
 
-1. Choose **浏览全部样页** (Browse all) on the home screen or open the local [index.html](examples/synthetic-gallery/index.html) in a browser. GitHub's file view displays source code.
-2. Search by ID and click **加入样页** (Add). In **已选样页** (Selected), change the order, colors or takeaways, then export a ZIP. Individual plots also support PNG, SVG and synthetic CSV data.
-3. Run these commands from the repository root, replacing the ZIP name with your export path. Open `out/samples/synthetic-01.pptx` in the workbench.
+![The gallery lets you filter by use case, category and ID, or switch between slides, plots and the selected set.](assets/readme/guide/gallery.png)
+
+### Plot count and measurement type
+
+| `W01` Single tensile plot | `A01` Curve and replicates |
+| :---: | :---: |
+| [![Single tensile plot](assets/readme/guide/W01.png)](assets/readme/guide/W01.png) | [![Curve and replicates](assets/readme/guide/A01.png)](assets/readme/guide/A01.png) |
+| `W03` Three thermal plots | `W06` Four volume and density plots |
+| [![Three thermal plots](assets/readme/guide/W03.png)](assets/readme/guide/W03.png) | [![Four volume and density plots](assets/readme/guide/W06.png)](assets/readme/guide/W06.png) |
+| `E01` Amplitude and frequency sweeps | `L03` Surface potential map and profile |
+| [![Amplitude and frequency sweeps](assets/readme/guide/E01.png)](assets/readme/guide/E01.png) | [![Surface potential map and profile](assets/readme/guide/L03.png)](assets/readme/guide/L03.png) |
+| `X01` 3D response surface | `X03` Diffraction waterfall plot |
+| [![3D response surface](assets/readme/guide/X01.png)](assets/readme/guide/X01.png) | [![Diffraction waterfall plot](assets/readme/guide/X03.png)](assets/readme/guide/X03.png) |
+
+### Plans, tables and weekly reports
+
+| `Y01` Research timeline | `Y02` Retest workflow |
+| :---: | :---: |
+| [![Research timeline](assets/readme/guide/Y01.png)](assets/readme/guide/Y01.png) | [![Retest workflow](assets/readme/guide/Y02.png)](assets/readme/guide/Y02.png) |
+| `Y03` Gantt chart | `Z08` Weekly report and next steps |
+| [![Gantt chart](assets/readme/guide/Y03.png)](assets/readme/guide/Y03.png) | [![Weekly report and next steps](assets/readme/guide/Z08.png)](assets/readme/guide/Z08.png) |
+| `Z01` One summary table | `Z02` Two tables before and after conditioning |
+| [![One summary table](assets/readme/guide/Z01.png)](assets/readme/guide/Z01.png) | [![Two tables before and after conditioning](assets/readme/guide/Z02.png)](assets/readme/guide/Z02.png) |
+| `Z03` Three ranking tables | `Z05` Figure with a reference footer |
+| [![Three ranking tables](assets/readme/guide/Z03.png)](assets/readme/guide/Z03.png) | [![Figure with a reference footer](assets/readme/guide/Z05.png)](assets/readme/guide/Z05.png) |
+
+### Colors, fonts and individual plots
+
+Open `A01`, choose orange and black, then select **图 a**. Change the axis typeface, export PNG or SVG, or save the synthetic CSV. In slide view, toggle the takeaway below the plot. Other palettes include blue/red, teal/orange, indigo/purple, blue/gold and dark green.
+
+![The orange and black tensile plot with controls for axis type, colors, PNG, SVG and CSV.](assets/readme/guide/single.png)
+
+### Build a deck from selected samples
+
+Click **加入样页** for `A01`, `X01` and `Y03`. Open **已选样页**, use the arrows to reorder slides and export a three-slide ZIP. From the repository root, run the following with your actual ZIP path.
 
 ```sh
 python -m pip install -r requirements.txt
-python examples/synthetic-gallery/render.py meeting-samples-5.zip --out out/samples
+python examples/synthetic-gallery/render.py meeting-samples-3.zip --out out/samples
 ```
 
-Titles, sample labels and takeaways are editable. Each figure area is a single image. Change axes or chart colors in the gallery and export again. Reloading the workbench clears the selection. Choose **保存离线版** to save the standalone gallery, then open that file to select slides across sessions. [Gallery guide](examples/synthetic-gallery/README.md)
+Select **打开 PPT 初稿** in the workbench and open `out/samples/synthetic-01.pptx`.
+
+| Three selected slides | Reopened PPTX |
+| :---: | :---: |
+| [![Tensile curves, a surface and a Gantt chart in order](assets/readme/guide/selected.png)](assets/readme/guide/selected.png) | [![The three-slide draft with the response surface selected](assets/readme/sample-editor.png)](assets/readme/sample-editor.png) |
+
+**Editing scope**　The title, example label and takeaway are editable text. Each slide's figure area is one composite image, including any tables, axes or Gantt bars. Edit colors or axis type in the gallery and re-export.
+
+Reloading the workbench clears the selection. To keep selections across sessions, choose **保存离线版**, then make your selections in the saved HTML. [Selection, export and automatic splitting](examples/synthetic-gallery/README.md)
 
 ## Install the DSH workbench
 
-Install DSH Web and Python. Run these Windows PowerShell commands from the repository root.
+Install DeepSeek Harness (DSH) Web and Python. Run the following in Windows PowerShell from the repository root. The commands use the bundled [example template](examples/dsh-block-bridge/group-meeting.pptx).
 
 ```powershell
 python -m pip install -r plugins/dsh-workbench/requirements.txt
 $env:DSH_HOME = Join-Path (Get-Location).Path 'out/dsh-workbench-profile'
+$env:GROUP_MEETING_PPT_TEMPLATE = (Resolve-Path 'examples/dsh-block-bridge/group-meeting.pptx').Path
 $bundle = (Resolve-Path 'plugins/dsh-workbench').Path
 dsh plugin --profile web add "link:$bundle"
 dsh web --host 127.0.0.1
 ```
 
-Open the full URL printed by DSH and select **组会 PPT 工作台** in the sidebar. Keep the same `DSH_HOME` for future sessions. If you already use a linked checkout, update that checkout, restart DSH and refresh the page.
+Open the full URL printed in the terminal and choose **组会 PPT 工作台** in the sidebar. Reuse the same `DSH_HOME`. For an existing `link:` install, update the linked checkout, restart DSH and refresh the page.
 
-<a name="workbench-highlights"></a>
-<a name="why-group-meeting-ppt"></a>
-
-### Start from your own materials
-
-Set a default model in DSH. For generation, use a 16∶9 PPTX template with at least four slides. Slide 4 must have a title placeholder and native notes. You can set `GROUP_MEETING_PPT_TEMPLATE` to the [example template](examples/dsh-block-bridge/group-meeting.pptx) before launching DSH.
-
-1. **Import** a folder and check Word paragraphs, table cells, PDF pages and lines in your notes. You can manually transcribe scanned pages.
-2. **Review** the proposed findings. Edit, reorder and approve each item against the original evidence. Only approved items enter layout selection.
-3. **Choose layouts** for text, evidence or figures, then generate a draft.
-4. **Edit and export.** Click text on the canvas to change the wording, fonts and citation format. Export outstanding changes before regenerating a layout.
-
-[Installation, templates and troubleshooting](plugins/dsh-workbench/README.md) · [Native chart, table and diagram support](plugins/dsh-workbench/README.md#4-微调并导出可编辑稿)
-
-### Demo
-
-[Watch the 34-second demo](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4). The recording uses the earlier interface, a fictional block bridge and a saved review.
-
-<details>
-<summary>Watch the workflow here</summary>
-
-![Trace a Word paragraph, approve a finding, edit slide 4 and review the exported speaker notes.](assets/readme/evidence-demo.gif)
-
-</details>
+To review your own materials, set a default model in DSH. A custom template must be a 16∶9 PPTX with at least four slides. Slide 4 needs a populated title placeholder and native speaker notes. [Setup and troubleshooting](plugins/dsh-workbench/README.md#本机安装)
 
 <a name="other-ways-to-work"></a>
 
 ## Generate from an outline with Python
 
-The independent generator works without DSH. Run the following from the repository root for a 12-slide example. [Download the example deck](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.4/group-meeting-ppt-demo-12-slides.pptx)
+Run the standalone generator with the [example outline](assets/demo_brief.yaml) and the `lab` template for a 12-slide deck. [Download the example](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.4/group-meeting-ppt-demo-12-slides.pptx)
 
 ```sh
 python -m pip install -r requirements.txt
 python scripts/generate_ppt.py assets/demo_brief.yaml -o out/demo.pptx --template lab
 ```
 
-- Read the [example outline](assets/demo_brief.yaml) and [layout reference](references/layout-library.md). Use `--history-dir` to save snapshots and `--slide N` to regenerate a slide.
-- Run `python scripts/workbench.py` to edit outlines, manage themes or open the gallery from the desktop toolbar. [template_wizard.py](scripts/template_wizard.py) extracts colors and fonts from a reference deck.
-- For agent-assisted outlines, see [SKILL.md](SKILL.md).
+Run `python scripts/workbench.py` for the desktop app. Reorder slides under **大纲**, double-click a title to find it in YAML, or edit theme colors and fonts under **模板**.
+
+| Outline and order | Theme and fonts |
+| :---: | :---: |
+| [![All twelve slides in the outline](assets/readme/guide/desktop.png)](assets/readme/guide/desktop.png) | [![Desktop controls for colors and typefaces](assets/readme/guide/template.png)](assets/readme/guide/template.png) |
+
+- See the [layout reference](references/layout-library.md). Use `--history-dir` to save snapshots and `--slide N` to regenerate a slide.
+- Use [template_wizard.py](scripts/template_wizard.py) to extract colors and fonts from a reference deck. See [SKILL.md](SKILL.md) for agent-assisted outlines.
 
 ## Data handling and limitations
 
-- The gallery draws figures locally and does not read your materials. Keep research files and exports outside public commits.
-- Online review sends evidence text, relative paths, source locations, image indexes, findings and the Q&A to the configured model provider. Original image pixels are used for local previews. Check authorization and provider terms before using unpublished material.
-- DSH stores review text and source versions under `$DSH_HOME/group-meeting-reviews`. Keep this directory private.
+- The gallery draws figures locally without reading research materials. Public examples use synthetic inputs. Keep your own drafts, sources and exports private.
+- Online review sends evidence text, relative paths, source locations, image indexes, findings and the Q&A to the configured provider. Original image pixels are used for local previews. Check authorization and provider terms before processing unpublished work.
+- Review text and source versions are stored under `$DSH_HOME/group-meeting-reviews`. Keep this directory out of public commits.
 
 <a name="project-architecture"></a>
 
@@ -134,6 +236,15 @@ python -m unittest discover -s v2/tests -v
 ```
 
 Tkinter UI tests require a display. Optional v2 round-trip tests need an Office conversion environment. The gallery check covers the example directory. Review any new content and exports before updating the verified digests.
+
+</details>
+
+<details>
+<summary>Earlier block bridge tour</summary>
+
+[34-second recording](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4) · [Animated walkthrough](assets/readme/evidence-demo.gif)
+
+The earlier interface uses fictional materials and a saved review to trace paragraph 3 to slide 4.
 
 </details>
 
