@@ -2,15 +2,15 @@
 
 Turn notes, figures and tables into an **editable PowerPoint deck**. Check each finding against the original record and keep its file name and location in the speaker notes.
 
-**[70-second tour](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/90a9d58139f324613c4ad975c9484b8ba6004d51/assets/readme/guide/tour.mp4)** · [Try a draft](#example-decks) · [Make a report](#start-from-your-own-materials) · [Gallery](#offline-gallery) · [Install](#install-the-dsh-workbench) · [Python](#generate-from-an-outline-with-python) · [简体中文](README.md)
+**[70-second tour](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/90a9d58139f324613c4ad975c9484b8ba6004d51/assets/readme/guide/tour.mp4)** · [Try a draft](#example-decks) · [Make a report](#start-from-your-own-materials) · [Gallery](#offline-gallery) · [Install](#install-the-workbench) · [YAML](#generate-from-an-outline-with-python) · [简体中文](README.md)
 
 <a name="demo"></a>
 
 [![Six workbench views show material import, review, layout selection, editing, native charts and the gallery. Select the preview to open the video.](assets/readme/guide/preview.gif)](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/90a9d58139f324613c4ad975c9484b8ba6004d51/assets/readme/guide/tour.mp4)
 
-[Video in this repository](assets/readme/guide/tour.mp4) · [Static home screen](assets/readme/workbench.png)
+[Video in this repository](assets/readme/guide/tour.mp4) · [Current standalone home](assets/readme/guide/standalone.png)
 
-The silent video has Chinese captions. It shows the actual plugin and generator with synthetic inputs. A local test harness supplies the folder selection and a preset model response. No online model was called.
+The silent video covers the original workflow with Chinese captions. See the screenshots below for the updated editor. It shows the actual plugin and generator with synthetic inputs. A local test harness supplies the folder selection and a preset model response. No online model was called.
 
 <details>
 <summary>Video chapters and illustrated instructions</summary>
@@ -26,22 +26,42 @@ The silent video has Chinese captions. It shows the actual plugin and generator 
 
 </details>
 
+## Start with a few files
+
+Both installations share the same local editor. No model, template or written report is required for manual layout. The synthetic example below compares **stress at 100% strain**, a different metric from the weekly mean peak stress in the next example.
+
+| Compare figures | Reuse last week's slides |
+| :---: | :---: |
+| [![A vector plot and a bar chart with a short conclusion](assets/readme/guide/weekly-board.png)](assets/readme/guide/weekly-board.png) | [![Select a previous slide or pick an individual object](assets/readme/guide/weekly-slides.png)](assets/readme/guide/weekly-slides.png) |
+
+1. Select multiple files, drop a folder or paste an image. Compare similarly named figures before choosing **＋**. Add a title and an optional conclusion.
+2. Keep up to four objects on one slide or split the figures across slides. Select an object to replace it, move it first or use it only as a reference.
+3. Choose **沿用上周 PPT** to edit a copy of an existing PPTX. Reuse a slide, refill its layout or select one object. The thumbnails show the underlying structure.
+4. Choose **检查并导出** to inspect the actual package. Keep the editable draft. The optional static copy needs LibreOffice on PATH and contains one rendered image per slide. Review visible content before sharing.
+
+| Confirm evidence before model review | Inspect embedded data before sharing |
+| :---: | :---: |
+| [![One Word paragraph and two image references selected](assets/readme/guide/weekly-scope.png)](assets/readme/guide/weekly-scope.png) | [![A five-slide draft with notes and embedded workbooks](assets/readme/guide/weekly-share.png)](assets/readme/guide/weekly-share.png) |
+
+DOCX paragraphs, tables and figures, PDF regions, static SVGs and TIFF frames can be selected locally. Choose a range in XLSX or CSV to create a native table, column chart or line chart. Save progress for a local directory or save a manifest and reselect matching files in a browser. [Details and limits](plugins/dsh-workbench/README.md#weekly).
+
 ## Choose a starting point
 
 | Goal | Start here | Requirements |
 | --- | --- | --- |
+| Turn scattered notes into a brief | [Clarify the task](#brief) | Either installation and a model. No folder required. |
 | Find a chart, table or timeline | [Browse layouts](#offline-gallery) | A browser |
-| Edit a compatible workbench draft | [Open an example](#example-decks) | DSH Web and Python |
-| Build slides from files | [Review the source material](#start-from-your-own-materials) | DSH Web, Python, a default model and a template |
+| Edit a compatible workbench draft | [Open an example](#example-decks) | [Standalone or DSH plugin](#install-the-workbench) |
+| Build slides from files | [Review the source material](#start-from-your-own-materials) | Either installation, a model and a template |
 | Generate from a YAML outline | [Desktop app or CLI](#generate-from-an-outline-with-python) | Python and the root requirements |
 
-Use **Code → Download ZIP** on the current branch or clone this repository. Keep `examples/`, `plugins/` and `scripts/` in their original locations. The [v0.1.4 package](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4) predates the new workbench home and gallery.
+Use **Code → Download ZIP** on the current branch or clone this repository. Keep `standalone/`, `examples/`, `plugins/` and `scripts/` in their original locations. The [v0.1.4 package](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4) predates the new workbench home and gallery.
 
 <a name="research-example"></a>
 
 ## Example decks
 
-In the [installed workbench](#install-the-dsh-workbench), choose **拉伸实验周报**. Change the subtitle on slide 2, export and open the speaker notes. Editing these drafts requires no model or template configuration.
+In the [installed workbench](#install-the-workbench), choose **拉伸实验周报**. Change the subtitle on slide 2, export and open the speaker notes. Editing these drafts requires no model or template configuration.
 
 ![The four-slide starter covers progress, the tensile curves, open questions and next steps.](examples/dsh-materials-report/overview.png)
 
@@ -49,6 +69,23 @@ In the [installed workbench](#install-the-dsh-workbench), choose **拉伸实验�
 | --- | --- | --- |
 | [Tensile report](examples/dsh-materials-report/README.md) | Compare a representative curve with the group mean | [Tensile report · 4 slides](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-materials-report/tensile-weekly-starter.pptx) |
 | [Block bridge](examples/dsh-block-bridge/README.md) | Trace slide 4 back to paragraph 3 of the Word file | [Block bridge · 4 slides](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-block-bridge/block-bridge-starter.pptx) |
+
+<a name="brief"></a>
+
+## Turn rough notes into a brief
+
+> I have five minutes for the lab meeting. I have tensile curves for groups A and B and too many results. Skip synthesis.
+
+A useful first question is what the group needs to decide. If the goal is to choose which group to retest, keep the comparisons that inform that choice. If the time changes to three minutes, the instruction to omit synthesis still applies.
+
+| [Standalone](standalone/README.md#梳理需求) | [DeepSeek Harness](plugins/dsh-workbench/README.md#梳理需求) |
+| :---: | :---: |
+| [![Rough notes and the next decision](assets/readme/guide/standalone-brief.png)](assets/readme/guide/standalone-brief.png) | [![Clarifying the request beside slide 2](assets/readme/guide/dsh-brief.png)](assets/readme/guide/dsh-brief.png) |
+| Choose **梳理需求**. Adopt the suggestion, answer in your own words or request a draft. | In **当前对话**, choose **梳理需求** or start a message with `/ppt-grill-me` followed by your notes. |
+
+Say **先出指令** to [get the brief now](assets/readme/guide/dsh-brief-result.png). The screenshots show synthetic materials and local simulated replies.
+
+Before the first review of a materials folder, paste your edited brief into **制稿指令** and choose **AI 梳理本周材料**. It guides selection and wording. Findings still require evidence. You can also enter your own brief or skip this step.
 
 <a name="workbench-highlights"></a>
 <a name="why-group-meeting-ppt"></a>
@@ -65,13 +102,13 @@ Choose **选择材料文件夹** and open both files. The figure shows one repre
 | :---: | :---: |
 | [![One curve for each group](assets/readme/guide/curve.png)](assets/readme/guide/curve.png) | [![Line 5 shows the replicate values and both means](assets/readme/guide/materials.png)](assets/readme/guide/materials.png) |
 
-Other supported locations include Word paragraphs, table cells and PDF pages. Scans without a text layer can be transcribed on the corresponding page.
+Other supported locations include Word paragraphs, whole tables, embedded figures and PDF pages. Scans without a text layer can be transcribed on the corresponding page.
 
 <a name="review"></a>
 
 ### 2. Review each finding
 
-Choose **AI 梳理本周材料**. Select the key result and open the source on the right. Check **42.0 − 38.6 = 3.4 MPa**, then click **确认纳入** to approve it. Edit and save any correction before approving. Drag items to set the order.
+Choose **AI 梳理本周材料**, select the figure and the relevant lines, then confirm the scope. Select the key result and open the source on the right. Check **42.0 − 38.6 = 3.4 MPa**, then click **确认纳入** to approve it. Edit and save any correction before approving. Drag items to set the order.
 
 ![Four candidate findings on the left and the exact source line open on the right.](assets/readme/guide/review.png)
 
@@ -79,7 +116,7 @@ Choose **AI 梳理本周材料**. Select the key result and open the source on t
 
 ### 3. Pick a layout for each slide
 
-Select **进入版式选择**. Each approved item becomes one slide. With a single source image attached, you can show a wide plot above the text or put the result alongside it.
+Select **进入版式选择**. Each approved item starts on its own slide. Edit the short title, choose the visible figures or split them. Sets larger than four are paginated. With a single source image attached, you can show a wide plot above the text or put the result alongside it.
 
 | Figure above text | Figure beside text |
 | :---: | :---: |
@@ -176,26 +213,72 @@ Select **打开 PPT 初稿** in the workbench and open `out/samples/synthetic-01
 
 Reloading the workbench clears the selection. To keep selections across sessions, choose **保存离线版**, then make your selections in the saved HTML. [Selection, export and automatic splitting](examples/synthetic-gallery/README.md)
 
-## Install the DSH workbench
+<a name="install-the-dsh-workbench"></a>
 
-Install DeepSeek Harness (DSH) Web and Python. Run the following in Windows PowerShell from the repository root. The commands use the bundled [example template](examples/dsh-block-bridge/group-meeting.pptx).
+## Install the workbench
+
+**Choose one installation.** Both use the same interface to import materials, confirm findings, choose layouts and edit the deck. Select a screenshot to see the full-size view.
+
+| [Standalone](#standalone) | [DeepSeek Harness plugin](#dsh) |
+| :---: | :---: |
+| [![Standalone home with materials, two starter decks and the gallery](assets/readme/guide/standalone.png)](assets/readme/guide/standalone.png) | [![The same home in DSH with the workbench selected in the sidebar](assets/readme/guide/dsh-installed.png)](assets/readme/guide/dsh-installed.png) |
+| Open the workbench in a local browser without DSH | Keep the DSH sidebar and continue a conversation while editing |
+
+Run the commands in Windows PowerShell from the root of the full checkout. Both installations require Python. You can edit the sample decks without a model.
+
+<a name="standalone"></a>
+
+### Option 1 · Standalone
+
+Install Node.js 22 or later and npm.
 
 ```powershell
+python -m pip install -r standalone/requirements.txt
+npm --prefix standalone ci
+npm --prefix standalone start
+```
+
+Open the full local URL printed in the terminal. For subsequent launches, run the last command only. The [sample template](examples/dsh-block-bridge/group-meeting.pptx) is built in. [Configure a model](standalone/README.md) to review your own materials.
+
+<a name="dsh"></a>
+
+### Option 2 · DSH plugin
+
+Use the same DSH Web profile you normally use for chat. If needed, install DSH with Node.js 24.24 and `npm install -g @deepseek-ai/dsh`. These commands select the bundled template.
+
+```powershell
+dsh --version
 python -m pip install -r plugins/dsh-workbench/requirements.txt
-$env:DSH_HOME = Join-Path (Get-Location).Path 'out/dsh-workbench-profile'
 $env:GROUP_MEETING_PPT_TEMPLATE = (Resolve-Path 'examples/dsh-block-bridge/group-meeting.pptx').Path
 $bundle = (Resolve-Path 'plugins/dsh-workbench').Path
 dsh plugin --profile web add "link:$bundle"
 dsh web --host 127.0.0.1
 ```
 
-Open the full URL printed in the terminal and choose **组会 PPT 工作台** in the sidebar. Reuse the same `DSH_HOME`. For an existing `link:` install, update the linked checkout, restart DSH and refresh the page.
+Open the full URL printed by DSH and choose **组会 PPT 工作台** in the sidebar. Keep the linked checkout in place. If you already installed via `link:`, update the checkout, restart DSH and refresh the page. Set a default model in DSH to review your materials. [Setup and troubleshooting](plugins/dsh-workbench/README.md#本机安装)
 
-To review your own materials, set a default model in DSH. A custom template must be a 16∶9 PPTX with at least four slides. Slide 4 needs a populated title placeholder and native speaker notes. [Setup and troubleshooting](plugins/dsh-workbench/README.md#本机安装)
+### Continue a conversation while editing
+
+Select a conversation in DSH, open **组会 PPT 工作台** and click **当前对话**. Ask for a shorter conclusion for slide 2, then follow up in the regular chat. Closing the panel keeps your current slide and edits in place. Export your draft before leaving the workbench.
+
+![Editing the second slide with the original DSH conversation open beside it](assets/readme/guide/dsh-chat.png)
+
+### Discuss a specific slide
+
+Open slide 2 in the editor and select **附加当前页** beside the composer. Start with an empty selection. Pick the slide image, current text, associated records or a title-only outline. Review the preview and redact data as needed.
+
+| Select and preview | Continue in regular chat |
+| :---: | :---: |
+| [![Slide 2 with the image, text and synthetic records selected](assets/readme/guide/dsh-attach.png)](assets/readme/guide/dsh-attach.png) | [![The image, quoted material and reply in the same DSH session](assets/readme/guide/dsh-session.png)](assets/readme/guide/dsh-session.png) |
+
+**加入输入框** adds the selection to the draft. Send it explicitly to share the message with the other window. Screenshots include visible slide content and need a model that accepts images. This example uses DSH with local simulated replies. Standalone editing does not connect to DSH chat. [Scope and privacy](plugins/dsh-workbench/README.md#附加当前页)
 
 <a name="other-ways-to-work"></a>
 
 ## Generate from an outline with Python
+
+<details>
+<summary>Use the existing command line or desktop tools for a YAML outline</summary>
 
 Run the standalone generator with the [example outline](assets/demo_brief.yaml) and the `lab` template for a 12-slide deck. [Download the example](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.4/group-meeting-ppt-demo-12-slides.pptx)
 
@@ -204,33 +287,35 @@ python -m pip install -r requirements.txt
 python scripts/generate_ppt.py assets/demo_brief.yaml -o out/demo.pptx --template lab
 ```
 
-Run `python scripts/workbench.py` for the desktop app. Reorder slides under **大纲**, double-click a title to find it in YAML, or edit theme colors and fonts under **模板**.
-
-| Outline and order | Theme and fonts |
-| :---: | :---: |
-| [![All twelve slides in the outline](assets/readme/guide/desktop.png)](assets/readme/guide/desktop.png) | [![Desktop controls for colors and typefaces](assets/readme/guide/template.png)](assets/readme/guide/template.png) |
+Run `python scripts/workbench.py` to edit the [outline and slide order](assets/readme/guide/desktop.png) or [theme colors and fonts](assets/readme/guide/template.png) in the desktop editor.
 
 - See the [layout reference](references/layout-library.md). Use `--history-dir` to save snapshots and `--slide N` to regenerate a slide.
 - Use [template_wizard.py](scripts/template_wizard.py) to extract colors and fonts from a reference deck. See [SKILL.md](SKILL.md) for agent-assisted outlines.
 
+</details>
+
 ## Data handling and limitations
 
 - The gallery draws figures locally without reading research materials. Public examples use synthetic inputs. Keep your own drafts, sources and exports private.
-- Online review sends evidence text, relative paths, source locations, image indexes, findings and the Q&A to the configured provider. Original image pixels are used for local previews. Check authorization and provider terms before processing unpublished work.
-- Review text and source versions are stored under `$DSH_HOME/group-meeting-reviews`. Keep this directory out of public commits.
+- Model review sends only approved filenames, selected text or table ranges, location labels and image references, plus your optional brief and current exchange. A separate DSH chat attachment can include a screenshot if you choose it. Original image pixels are used for local previews. Check authorization and provider terms before processing unpublished work.
+- Review history defaults to `~/.group-meeting-ppt/group-meeting-reviews` in standalone mode and `$DSH_HOME/group-meeting-reviews` in DSH. Keep these directories out of public commits.
 
 <a name="project-architecture"></a>
 
 ## Development and tests
 
-[DSH plugin](plugins/dsh-workbench/) · [Generator](scripts/generate_ppt.py) · [Gallery](examples/synthetic-gallery/) · [Desktop usability](docs/workbench-usability.md) · [Object editing experiments](v2/README.md)
+[Standalone](standalone/) · [DSH plugin](plugins/dsh-workbench/) · [Generator](scripts/generate_ppt.py) · [Gallery](examples/synthetic-gallery/) · [Desktop usability](docs/workbench-usability.md) · [Object editing experiments](v2/README.md)
 
 <details>
 <summary>Run local checks</summary>
 
 ```sh
 python examples/synthetic-gallery/check.py
+python -m pip install -r standalone/requirements.txt
+npm --prefix standalone ci
+npm --prefix standalone test
 node --test plugins/dsh-workbench/tests/examples.test.js plugins/dsh-workbench/tests/review.test.js
+python -m unittest discover -s plugins/dsh-workbench/tests -v
 python -m unittest discover -s tests -v
 python -m unittest discover -s v2/tests -v
 ```

@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const skillName = 'group-meeting-material-review';
 const branches = new Set(['progress', 'result', 'blocker', 'next']);
-const skillPath = new URL(`./skills/${skillName}/SKILL.md`, import.meta.url);
+const briefName = 'ppt-grill-me';
 const sha = value => createHash('sha256').update(value).digest('hex');
 
 export class ReviewError extends Error {
@@ -23,10 +23,12 @@ function requiredText(value, max) {
 
 export function createReviewer(ctx, readSource, extract) {
   const directory = path.join(process.env.DSH_HOME || path.join(homedir(), '.dsh'), 'group-meeting-reviews');
-  const raw = readFileSync(skillPath, 'utf8');
-  const content = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim();
+  const readSkill = name => readFileSync(new URL(`./skills/${name}/SKILL.md`, import.meta.url), 'utf8')
+    .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim();
   ctx.skills.register({ name: skillName, description: '先查原始材料，再逐个追问影响汇报结论的缺口。',
-    content, source: 'runtime' });
+    content: readSkill(skillName), source: 'runtime' });
+  ctx.skills.register({ name: briefName, description: '把零散想法整理成组会制稿或改页指令。',
+    content: readSkill(briefName), source: 'runtime', invocation: { userInvocable: true, modelInvocable: false } });
   const jobs = new Map();
 
   return async (payload, group, signal) => {
@@ -34,14 +36,41 @@ export function createReviewer(ctx, readSource, extract) {
     const prior = jobs.get(filename) ?? Promise.resolve();
     const current = prior.catch(() => {}).then(async () => {
       signal.throwIfAborted();
+      if (payload.action === 'review/project') {
+        const file = filename + '.pages';
+        const current = await load(file);
+        if (!payload.plan) return current;
+        if (payload.previous !== (current?.revision ?? 0)) throw new ReviewError('另一窗口已保存，请先重新打开材料。', 409);
+        if (!Array.isArray(payload.plan.pages) || !payload.plan.pages.length || payload.plan.pages.length > 80 ||
+            Buffer.byteLength(JSON.stringify(payload.plan)) > 2_000_000) throw new ReviewError('页面记录过大，请分批保存。');
+        const plan = { ...payload.plan, revision: payload.previous + 1 };
+        if (current) await save(file + '.previous', current);
+        await save(file, plan);
+        return plan;
+      }
       const state = await load(filename);
       if (payload.action === 'review/load') return state;
-      if (payload.action === 'review/start') {
-        if (state) return state;
-        const sources = await collect(group, payload.transcriptions, readSource, extract, signal);
+      if (payload.action === 'review/start' || payload.action === 'review/refresh') {
+        const refresh = payload.action === 'review/refresh';
+        if (state && !refresh) return state;
+        if (refresh && (!state || state.revision !== payload.revision)) throw new ReviewError('记录已更新，请重新打开。', 409);
+        const brief = payload.brief === undefined ? '' : requiredText(payload.brief, 4000);
+        const sources = await collect(group, payload.scope, payload.transcriptions, readSource, extract, signal);
         const draft = { revision: 0, skill: skillName, items: [], sources, question: null, discussion: [] };
+        // A brief guides selection. It never acquires a source ID or goes to the deck renderer.
+        if (brief) draft.brief = brief;
+        // Isolate each request from previously reviewed and subsequently excluded material.
         await suggest(ctx, draft, signal);
+        draft.snapshot = group.snapshot;
+        draft.authorizationId = randomUUID();
+        draft.authorized = draft.sources.map(s => s.id);
+        if (refresh) {
+          draft.revision = state.revision + 1;
+          if (!payload.restart) mergeReviewed(state, draft);
+          await save(filename + (payload.restart ? '.' + randomUUID() : '') + '.previous', state);
+        }
         await save(filename, draft);
+        group.approved = draft.authorizationId;
         return draft;
       }
 
@@ -54,13 +83,31 @@ export function createReviewer(ctx, readSource, extract) {
         return { items: confirmed, sources: state.sources.filter(source => confirmed.some(item => item.sources.includes(source.id))) };
       }
 
-      if (payload.action === 'review/answer') {
+      if (payload.action === 'review/split') {
+        const item = state.items.find(i => i.id === payload.item);
+        if (!item) throw new ReviewError('找不到要拆分的要点。');
+        const ids = new Set(state.sources.filter(s => s.kind === 'image').map(s => s.id));
+        const pictures = item.sources.filter(id => ids.has(id));
+        if (pictures.length < 2) throw new ReviewError('该页没有多张图片。');
+        const refs = item.sources.filter(id => !ids.has(id));
+        state.items.splice(state.items.indexOf(item), 1, ...pictures.map(id => ({
+          ...item, id: randomUUID(), sources: [...refs, id], status: 'pending' })));
+      } else if (payload.action === 'review/answer') {
+        if (!state.authorized || !group.approved || state.authorizationId !== group.approved)
+          throw new ReviewError('这次的发送范围尚未确认，请返回本周材料，重新选取后再梳理。', 409);
+        await validateSources([{ sources: state.authorized }], state, group, readSource, signal);
         if (!state.question) throw new ReviewError('当前没有待回答的问题。', 409);
         const reply = requiredText(payload.text, 4000);
         const source = { id: `A${state.discussion.length + 1}`, label: '用户补充', text: reply, kind: 'answer' };
         state.discussion.push({ question: state.question.text, answer: reply, source: source.id });
         state.sources.push(source);
-        await suggest(ctx, state, signal);
+        const allowed = new Set(state.authorized);
+        const current = { ...state, sources: state.sources.filter(s => allowed.has(s.id) || s.kind === 'answer'),
+          items: state.items.filter(i => !i.edited && i.sources.every(id => allowed.has(id) || id.startsWith('A'))) };
+        const count = current.items.length;
+        await suggest(ctx, current, signal);
+        state.items.push(...current.items.slice(count));
+        state.question = current.question;
       } else {
         const item = state.items.find(candidate => candidate.id === payload.item);
         if (!item) throw new ReviewError('该要点已不存在。', 404);
@@ -68,6 +115,7 @@ export function createReviewer(ctx, readSource, extract) {
           const text = requiredText(payload.text, 1000);
           if (text !== item.text) {
             item.text = text;
+            item.edited = true;
             item.status = 'pending';
           }
         } else if (payload.action === 'review/confirm') {
@@ -109,24 +157,77 @@ async function save(filename, data) {
   await mkdir(path.dirname(filename), { recursive: true });
   const temporary = `${filename}.${randomUUID()}.tmp`;
   try {
-    await writeFile(temporary, JSON.stringify(data, null, 2), { flag: 'wx' });
+    await writeFile(temporary, JSON.stringify(data, null, 2), { flag: 'wx', mode: 0o600 });
     await rename(temporary, filename);
   } finally {
     await unlink(temporary).catch(() => {});
   }
 }
 
-async function collect(group, transcriptions, readSource, extract, signal) {
+function mergeReviewed(old, draft) {
+  // Never put earlier evidence into a new request. Only merge after the model returns.
+  const selected = new Set(draft.sources.map(s => s.file));
+  const previous = new Map(old.sources.map(s => [s.id, s]));
+  const previousIds = new Map();
+  function keep(id) {
+    if (!previousIds.has(id)) {
+      const key = randomUUID();
+      const source = previous.get(id);
+      previousIds.set(id, key);
+      draft.sources.push({ ...source, id: key, kind: source.kind === 'answer' ? 'priorAnswer' : source.kind });
+    }
+    return previousIds.get(id);
+  }
+  const recent = new Map(draft.sources.map(s => [s.id, s]));
+  const pending = [...draft.items];
+  const ordered = [];
+  for (const item of old.items) {
+    const files = item.sources.map(id => previous.get(id)?.file).filter(id => selected.has(id));
+    if (!files.length) {
+      ordered.push({ ...item, sources: item.sources.map(keep) });
+      continue;
+    }
+    // Match a changed finding by branch and source, never by an old S1/S2 number.
+    const index = pending.findIndex(v => v.branch === item.branch &&
+      v.sources.some(id => files.includes(recent.get(id)?.file)));
+    if (index >= 0) {
+      const [replacement] = pending.splice(index, 1);
+      ordered.push({ ...replacement, id: item.id, status: 'pending',
+        ...(item.edited && { text: item.text, edited: true, suggestion: replacement.text }) });
+    }
+  }
+  draft.items = [...ordered, ...pending];
+}
+
+async function collect(group, scope, transcriptions, readSource, extract, signal) {
   const result = [];
-  const entries = [...group.entries.values()].filter(entry => entry.supported);
+  if (!Array.isArray(scope) || !scope.length) throw new ReviewError('请明确选择允许 AI 读取的材料。');
+  const grants = new Map(scope.map(grant => [grant.file, grant]));
+  const entries = [...grants.keys()].map(id => group.entries.get(id));
+  if (entries.some(e => !e?.supported)) throw new ReviewError('授权清单中有无法读取的文件。', 409);
   entries.sort((a, b) => a.relative.localeCompare(b.relative));
   for (const entry of entries) {
     signal.throwIfAborted();
     const file = await readSource(group.root, entry, signal);
+    const grant = grants.get(entry.id);
+    if (grant.version !== file.version || !Array.isArray(grant.anchors) || !grant.anchors.length)
+      throw new ReviewError('授权清单或文件版本已更新，请重新核对。', 409);
     const image = ['png', 'jpg', 'jpeg', 'webp'].includes(entry.extension);
     const anchors = image ? [{ id: 'image', kind: 'image', label: '原图', text: '' }]
       : await extract(entry.extension, file.bytes, signal);
-    for (const anchor of anchors) {
+    for (const raw of anchors) {
+      if (!grant.anchors.includes(raw.id)) continue;
+      const { id, kind, text, label, page, status } = raw;
+      const anchor = { id, kind, text, label, ...(page && { page }), ...(status && { status }) };
+      if (raw.rows && grant.ranges?.[id]) {
+        const [r1, r2, c1, c2] = grant.ranges[id];
+        if (![r1, r2, c1, c2].every(Number.isSafeInteger) ||
+            !(r1 >= 1 && c1 >= 1 && r1 <= r2 && c1 <= c2 && r2 <= raw.rows.length &&
+              c2 <= Math.max(...raw.rows.map(row => row.length))))
+          throw new ReviewError('无效的数据选区。');
+        anchor.text = raw.rows.slice(r1-1, r2).map(row => row.slice(c1-1, c2).join('\t')).join('\n');
+        anchor.label += ' · 第 ' + r1 + '–' + r2 + ' 行，第 ' + c1 + '–' + c2 + ' 列';
+      }
       const key = `${entry.id}:${file.version}:${anchor.id}`;
       const supplied = anchor.status === 'needs-transcription' && Object.hasOwn(transcriptions ?? {}, key)
         ? transcriptions[key] : undefined;
@@ -137,7 +238,7 @@ async function collect(group, transcriptions, readSource, extract, signal) {
         relative: entry.relative, version: file.version });
     }
   }
-  if (!result.some(source => source.text)) throw new ReviewError('请加入至少一份有文字的实验记录或组会笔记。');
+  if (!result.some(source => source.text)) throw new ReviewError('只有图片时可直接本地排版。AI 梳理还需要一段获准使用的文字。');
   return result;
 }
 
@@ -153,21 +254,16 @@ async function validateSources(items, state, group, readSource, signal) {
   }
 }
 
-async function suggest(ctx, state, signal) {
+async function runModel(ctx, name, input, signal, format = '') {
   const deadline = AbortSignal.any([signal, AbortSignal.timeout(120000)]);
-  const skill = await ctx.skills.get(skillName, { signal: deadline });
-  if (!skill?.content || skill.provider !== 'runtime') throw new ReviewError('DSH 未加载组会材料梳理 Skill。', 503);
+  const skill = await ctx.skills.get(name, { signal: deadline });
+  if (!skill?.content || skill.provider !== 'runtime') throw new ReviewError('未能加载组会梳理规则，请检查安装。', 503);
   const model = ctx.get('agentDefaultModel')?.currentSelection();
   if (!model?.provider || !model.model) throw new ReviewError('请先在 DSH 模型设置中选择可用的模型。', 503);
 
-  const input = JSON.stringify({
-    evidence: state.sources.map(({ id, relative, kind, label, status, text }) => ({ id, relative, kind, label, status, text })),
-    existingItems: state.items.map(({ text, status }) => ({ text, status })),
-    discussion: state.discussion,
-  });
-  if (Buffer.byteLength(input, 'utf8') > 180000) throw new ReviewError('本周资料文字超过单次梳理容量，请选择更小的材料目录。');
-  const response = ctx.llm.stream({ ...model, maxTokens: 6200, signal: deadline,
-    system: `已加载 Skill：${skillName}\n\n${skill.content}`,
+  if (Buffer.byteLength(input, 'utf8') > 180000) throw new ReviewError('内容超过单次梳理容量，请精简后重试。');
+  const response = ctx.llm.stream({ ...model, maxTokens: name === briefName ? 2200 : 6200, signal: deadline,
+    system: `已加载 Skill：${name}\n\n${skill.content}${format}`,
     messages: [{ role: 'user', content: [{ type: 'text', text: input }] }],
   });
   let output = '';
@@ -190,6 +286,50 @@ async function suggest(ctx, state, signal) {
   } catch {
     throw new ReviewError('模型返回的结构不符合梳理 Skill，请重试。', 502);
   }
+  return { parsed, model };
+}
+
+// Standalone sends only explicit notes/answers. DSH chat uses native slash
+// invocation of the same skill instead. Neither path reads a material folder.
+export async function clarify(ctx, payload, signal) {
+  const notes = requiredText(payload.notes, 6000);
+  const discussion = payload.discussion ?? [];
+  if (!Array.isArray(discussion) || discussion.length > 24) throw new ReviewError('请精简问答，或把已确认的要求合并到原始想法中。');
+  const turns = discussion.map(item => ({
+    question: requiredText(item?.question, 500),
+    recommendation: requiredText(item?.recommendation, 500),
+    answer: requiredText(item?.answer, 2000),
+  }));
+  const finish = payload.finish === true || turns.length === 24;
+  const input = JSON.stringify({ notes, discussion: turns, finish });
+  const format = `\n\n工作台接口使用下列格式替代普通聊天格式。只返回 JSON 对象。
+每轮都在 draft 给出可直接编辑的纯文本指令，未决定的事项写成待核。建议在用户采纳前不可写成结论。
+如有关键分歧，question 只放一个提问和一条建议。若已明确、请直接出指令或 finish 为 true，question 必须为 null。
+{"draft":"制稿指令（不超过 4000 字）","question":{"text":"问题","recommendation":"建议及理由"}}`;
+  const { parsed } = await runModel(ctx, briefName, input, signal, format);
+  function outputText(value, max) {
+    if (typeof value !== 'string' || !value.trim() || value.length > max) {
+      throw new ReviewError('返回的指令或问题格式有误，请重试。', 502);
+    }
+    return value.trim();
+  }
+  const draft = outputText(parsed?.draft, 4000);
+  if (finish || parsed.question === null) return { draft, question: null };
+  const text = outputText(parsed.question?.text, 500);
+  const recommendation = outputText(parsed.question?.recommendation, 500);
+  const normalize = q => q.replace(/[\s?？。]/gu, '');
+  const repeat = turns.some(turn => normalize(turn.question) === normalize(text));
+  return { draft, question: repeat ? null : { text, recommendation } };
+}
+
+async function suggest(ctx, state, signal) {
+  const input = JSON.stringify({
+    evidence: state.sources.map(({ id, relative, kind, label, status, text }) => ({ id, relative: relative?.split('/').at(-1), kind, label, status, text })),
+    existingItems: state.items.map(({ text, status }) => ({ text, status })),
+    discussion: state.discussion,
+    ...(state.brief && { brief: state.brief }),
+  });
+  const { parsed, model } = await runModel(ctx, skillName, input, signal);
   if (!Array.isArray(parsed?.items) || parsed.items.length > 30 || !('question' in parsed)) {
     throw new ReviewError('模型返回的条目或追问格式不正确。', 502);
   }

@@ -39,3 +39,7 @@ brief_filled.yaml
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Standalone web workbench
+node_modules/
+*.gm.json

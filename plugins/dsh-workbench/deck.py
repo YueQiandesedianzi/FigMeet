@@ -162,18 +162,18 @@ def read_picture(encoded):
     return data, ext, width, height
 
 
-def put_picture(tree, name, box, dimensions):
+def put_picture(tree, name, box, dimensions, index=0):
     x, y, width, height = box
     image_width, image_height = dimensions
     scale = min(width / image_width, height / image_height)
     image_width, image_height = image_width * scale, image_height * scale
     pic = add(tree, "p:pic")
     meta = add(pic, "p:nvPicPr")
-    add(meta, "p:cNvPr", id="6", name=name)
+    add(meta, "p:cNvPr", id=str(6+index), name=name)
     add(add(meta, "p:cNvPicPr"), "a:picLocks", noChangeAspect="1")
     add(meta, "p:nvPr")
     fill = add(pic, "p:blipFill")
-    add(fill, "a:blip", {tag("r:embed"): "rId3"})
+    add(fill, "a:blip", {tag("r:embed"): f"rId{3+index}"})
     add(add(fill, "a:stretch"), "a:fillRect")
     properties = add(pic, "p:spPr")
     transform(properties, (x + (width - image_width) / 2, y + (height - image_height) / 2, image_width, image_height))
@@ -218,7 +218,13 @@ def render_slide(sample, page, picture, number):
     slide, tree = blank_slide(sample, page["chapter"])
     layout = page["layout"]
     text_box(tree, 3, "主题", (58, 129, 1164, 48), [page["topic"]], color="0000CC", bold=True)
-    if layout == "figure-side":
+    if layout == "figure-grid":
+        from studio import grid
+        for i, (rect, img) in enumerate(zip(grid(len(picture)), picture)):
+            x, y, w, h = rect
+            put_picture(tree, f"实验原图 {i+1}", (1280*x, 55+655*y, 1280*w, 655*h), img[2:], i)
+        put_text(tree, page, (58, 600, 1164, 83), number)
+    elif layout == "figure-side":
         put_picture(tree, "实验原图", (58, 194, 664, 442), picture[2:])
         put_text(tree, page, (765, 216, 456, 408), number)
     elif layout == "figure-wide":
@@ -315,14 +321,25 @@ def render(payload):
             ]
             picture = None
             if page["layout"].startswith("figure-"):
-                key = page["image"]
-                if key not in pictures:
-                    picture = read_picture(payload["images"][key])
-                    media = f"media/review-image-{n}.{picture[1]}"
-                    parts["ppt/" + media] = picture[0]
-                    pictures[key] = (picture, media)
-                picture, media = pictures[key]
-                slide_rels.append(("rId3", "image", "../" + media))
+                used = []
+                for i, key in enumerate(page.get("imageKeys", [page.get("image")])):
+                    if key not in pictures:
+                        spec = payload["images"][key]
+                        if isinstance(spec, dict):
+                            from studio_materials import image_for
+                            raw = payload["originals"][spec["file"]]
+                            data = image_for(raw["ext"], base64.b64decode(raw["data"]), spec["anchor"])
+                            encoded = spec["raster"] if raw["ext"] == "svg" else base64.b64encode(data)
+                        else:
+                            encoded = spec
+                        pic = read_picture(encoded)
+                        media = f"media/review-image-{len(pictures)+1}.{pic[1]}"
+                        parts["ppt/" + media] = pic[0]
+                        pictures[key] = (pic, media)
+                    pic, media = pictures[key]
+                    used.append(pic)
+                    slide_rels.append((f"rId{3+i}", "image", "../" + media))
+                picture = used if page["layout"] == "figure-grid" else used[0]
             parts["ppt/" + slide] = xml(render_slide(sample, page, picture, n))
             parts[rels_name("ppt/" + slide)] = xml(relations(*slide_rels))
             parts["ppt/" + notes] = xml(speaker_notes(notes_sample, page["sources"]))

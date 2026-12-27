@@ -58,7 +58,14 @@ test('confirmed, ordered items are the only layout input and remain tied to sour
     ? [{ id: 'p-3', kind: 'paragraph', label: '正文第 3 段', text: '拉伸速度 50 mm/min，重复次数待核。' }]
     : [{ id: 'page-2', kind: 'page', page: 2, label: '原 PDF 第 2 页', status: 'needs-transcription', text: '' }];
   let run = createReviewer(ctx, source, extract);
-  let review = await run({ action: 'review/start', transcriptions: { 'pdf:pdf-v1:page-2': '扫描页记载了样品制备条件。' } }, group, signal);
+  const guide = definitions.get('ppt-grill-me');
+  assert.deepEqual(guide.invocation, { userInvocable: true, modelInvocable: false });
+  assert.match(guide.content, /^# 组会需求梳理/);
+  assert.ok(!definitions.has('grill-me')); // do not replace an installed upstream command
+  let review = await run({ action: 'review/start', scope: [
+    { file: word.id, version: 'word-v1', anchors: ['p-3'] },
+    { file: pdf.id, version: 'pdf-v1', anchors: ['page-2'] },
+  ], transcriptions: { 'pdf:pdf-v1:page-2': '扫描页记载了样品制备条件。' } }, group, signal);
   const [progress, result, next] = review.items.map(item => item.id);
   const apply = async (operation, body = {}) => {
     review = await run({ action: `review/${operation}`, revision: review.revision, ...body }, group, signal);
@@ -96,4 +103,21 @@ test('confirmed, ordered items are the only layout input and remain tied to sour
   assert.deepEqual((await handoff()).items.map(item => item.id), [progress]);
   versions.set(word.id, 'word-v2');
   await assert.rejects(handoff, /原材料已更新/);
+});
+
+test('gallery layouts preserve all figures, allow explicit references and paginate after four', () => {
+  const sources = Array.from({ length: 6 }, (_, i) => ({ id: 'S' + i, label: 'example',
+    kind: i === 0 ? 'paragraph' : 'image' }));
+  const items = [{ branch: 'result', text: 'Test', id: 'original', sources: sources.map(s => s.id) }];
+  const pages = planLayouts({ items, sources });
+  assert.deepEqual(pages.map(p => p.images.length), [4, 1]);
+  assert.ok(pages.every(p => p.origin === 'original' && p.references.includes(sources[0])));
+  const choices = Object.fromEntries(pages.map(p => [p.id, p.recommended]));
+  const settings = { [pages[0].id]: { title: 'Test title', display: ['S3', 'S1'] } };
+  const [first] = chooseLayouts(pages, choices, settings);
+  assert.deepEqual(first.images.map(s => s.id), ['S3', 'S1']);
+  assert.equal(first.references.length, 5);
+  assert.equal(first.chapter, 'Test title');
+  settings[pages[0].id].display = ['S5'];
+  assert.throws(() => chooseLayouts(pages, choices, settings), /展示图片/);
 });

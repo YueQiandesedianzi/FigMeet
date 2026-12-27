@@ -42,7 +42,7 @@ test('missing samples or modified files do not block the original workbench', as
   const repo = await mkdtemp(path.join(tmpdir(), 'gm-sample-'));
   t.after(() => rm(repo, { force: true, recursive: true }));
   const plugin = path.join(repo, 'plugins', 'dsh-workbench');
-  for (const file of ['index.js', 'package.json', 'deck.js', 'review.js', 'skills/group-meeting-material-review/SKILL.md']) {
+  for (const file of ['index.js', 'package.json', 'deck.js', 'review.js', 'skills/group-meeting-material-review/SKILL.md', 'skills/ppt-grill-me/SKILL.md']) {
     await cp(new URL('../' + file, import.meta.url), path.join(plugin, file));
   }
   const request = mount((await import(pathToFileURL(path.join(plugin, 'index.js')).href)).apply);

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "exports": { ".": "./index.js", "./client": "./client.js" },
-  "files": ["index.js", "review.js", "client.js", "materials.py", "deck.js", "deck.py", "edit_deck.py", "evidence_deck.py", "diagram_deck.py", "requirements.txt", "cordis.patch.yml", "skills/*/SKILL.md"],
+  "files": ["index.js", "review.js", "client.js", "materials.py", "studio_materials.py", "studio.py", "sharing.py", "deck.js", "deck.py", "edit_deck.py", "evidence_deck.py", "diagram_deck.py", "requirements.txt", "cordis.patch.yml", "skills/*/SKILL.md"],
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": { "platform": "web", "immediately": true }
