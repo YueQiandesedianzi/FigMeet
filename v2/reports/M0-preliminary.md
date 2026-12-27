@@ -25,7 +25,7 @@
 | 10 | 形状 id / 类型 | 不稳定 | id 2–6 → 94–99；`TEXT_BOX` 变 `AUTO_SHAPE`；名称与标记保留 |
 | 11 | 表格对象 | 通过 | 往返后表格与内容保留 |
 | 12 | 复杂度兜底 | 未覆盖 | 图表 / SmartArt / OLE / 媒体 / 公式样例尚未纳入 |
-| 13 | PowerPoint Tags 往返 | **代理上丢失** | LibreOffice 保存后 @B@ppt/tags/*@B@ 全部消失，9/9 对象的 Tags 归零；我们自己的读写保存 9/9 保留 |
+| 13 | PowerPoint Tags 往返 | **代理上丢失** | LibreOffice 保存后 `ppt/tags/*` 全部消失，9/9 对象的 Tags 归零；我们自己的读写保存 9/9 保留 |
 | 14 | 对象级修改（文本 / 图片 / 几何 / 页序） | 通过（原型） | 未指向对象 0 变化；50 个部件中 45 个字节不变，仅 4 个重写、1 个新增 |
 
 ## 2. 关键测量
@@ -113,37 +113,37 @@ LibreOffice 保存往返：        tags 部件 0 个，9/9 对象标签全部丢
 
 ### 2.7 复制页身份冲突（失败案例，已处理）
 
-复制页面会连同身份一起复制。@B@hand-edited.pptx@B@ 里复制封面页后：
+复制页面会连同身份一起复制。`hand-edited.pptx` 里复制封面页后：
 
-@B@@B@@B@text
+```text
 cover-title 身份出现次数：2    唯一身份数：1
 写入尝试 → CapabilityError: 身份 'gmppt:page-title:cover-title=...' 命中 2 个对象（疑似复制页导致重复身份），停止写入
-@B@@B@@B@
+```
 
 规格 §6.1 要求“能可靠确认原件时为副本分配新身份，无法区分时停止相关写入”。
 当前实现选择**停止写入**并给出命中数量；副本与新身份的分配留到 M1（需要用户确认或语义指纹）。
-这条同时在自动化测试中断言（@B@IdentityConflictTests@B@）。
+这条同时在自动化测试中断言（`IdentityConflictTests`）。
 
 ## 3. 失败案例与能力边界
 
 | 案例 | 现象 | 处理 | 复现 |
 |---|---|---|---|
-| 复制页导致身份重复 | 同一 UUID 命中 2 个对象 | 拒绝写入并报告命中数 | @B@python -m unittest v2.tests.test_m0.IdentityConflictTests@B@ |
-| 客户端保存丢弃 Tags | @B@ppt/tags/*@B@ 与引用全部消失 | 身份改为 Tags + 备用文本双载体；doctor 待实现 | @B@python v2/tools/tags_probe.py@B@ |
-| 客户端保存重写整包 | 仅媒体 3 个部件字节不变 | 保留性检查必须按部件与语义进行，禁止整包哈希判断 | @B@python v2/tools/retention_check.py v2/samples/reference-template.pptx v2/samples/reference-template.roundtrip.pptx@B@ |
+| 复制页导致身份重复 | 同一 UUID 命中 2 个对象 | 拒绝写入并报告命中数 | `python -m unittest v2.tests.test_m0.IdentityConflictTests` |
+| 客户端保存丢弃 Tags | `ppt/tags/*` 与引用全部消失 | 身份改为 Tags + 备用文本双载体；doctor 待实现 | `python v2/tools/tags_probe.py` |
+| 客户端保存重写整包 | 仅媒体 3 个部件字节不变 | 保留性检查必须按部件与语义进行，禁止整包哈希判断 | `python v2/tools/retention_check.py v2/samples/reference-template.pptx v2/samples/reference-template.roundtrip.pptx` |
 | 母版形状被下放至布局 | 母版 spTree 清空，11 个布局各多出 Logo 与页脚 | 反向读取需同时扫描母版与布局；不能以母版未变作为保留证据 | 见 §2.2 |
-| 页序语义在代理上不可验证 | @B@sldIdLst@B@ 顺序被规范化 | 页序操作先挂起，等 PowerPoint 复核 | 见 §2.3 |
-| 幻灯片尺寸被归一化 | 12191695×7619695 → 12192000×7620000 | 尺寸比较使用容差；记录 @B@sldSz/@type@B@ 丢失 | @B@python v2/tools/pptx_inspect.py <file>@B@ |
-| 形状 ID / 类型不稳定 | id 2–6 → 94–99，@B@TEXT_BOX@B@ → @B@AUTO_SHAPE@B@ | 身份只用备用文本与 Tags，不用 id/名称 | 见 §2.4 |
-| 多段落文本改写 | 能力不足 | 返回明确原因，不静默降级 | @B@v2/engine/object_ops.py@B@ 的 @B@set_text@B@ |
+| 页序语义在代理上不可验证 | `sldIdLst` 顺序被规范化 | 页序操作先挂起，等 PowerPoint 复核 | 见 §2.3 |
+| 幻灯片尺寸被归一化 | 12191695×7619695 → 12192000×7620000 | 尺寸比较使用容差；记录 `sldSz/@type` 丢失 | `python v2/tools/pptx_inspect.py <file>` |
+| 形状 ID / 类型不稳定 | id 2–6 → 94–99，`TEXT_BOX` → `AUTO_SHAPE` | 身份只用备用文本与 Tags，不用 id/名称 | 见 §2.4 |
+| 多段落文本改写 | 能力不足 | 返回明确原因，不静默降级 | `v2/engine/object_ops.py` 的 `set_text` |
 | 复杂对象（图表/SmartArt/OLE/媒体/公式） | 未覆盖 | 待补样例后逐类给出保留或拒绝结论 | 规划中 |
 
 ## 4. 自动化测试
 
-@B@@B@@B@powershell
+```powershell
 python -m unittest discover -s v2/tests -v            # 快速：11 项通过，2 项跳过
 $env:GM_PPT_SLOW=1; python -m unittest discover -s v2/tests -v   # 含客户端往返：13 项全部通过
-@B@@B@@B@
+```
 
 覆盖：模板结构与非默认尺寸、母版 Logo/页脚标记、每页身份标记、复制页身份冲突与拒绝写入、
 定向修改后未指向对象 0 变化、部件保留阈值、页序参数不匹配拒绝、图片替换新增媒体部件、
@@ -162,14 +162,14 @@ Tags 在我方保存后 9/9 一致，以及（慢速）客户端保存重写整�
 
 | 工具 | 作用 |
 |---|---|
-| @B@v2/tools/build_samples.py@B@ | 生成参考模板与模拟手改样例 |
-| @B@v2/tools/pptx_inspect.py@B@ | 只读检查页面/对象/身份标记/Tags，支持两文件 diff |
-| @B@v2/tools/roundtrip_check.py@B@ | 客户端往返并比较身份与结构保留 |
-| @B@v2/tools/retention_check.py@B@ | 按 ZIP 部件比较字节哈希 |
-| @B@v2/tools/tags_probe.py@B@ | PowerPoint Tags 创建 / 读回 / 往返存活试验 |
-| @B@v2/tools/object_ops_demo.py@B@ | 对象级修改原型验证 |
-| @B@v2/engine/object_ops.py@B@ | 对象级修改适配层（文本 / 图片 / 几何 / 页序 + 身份冲突保护） |
-| @B@v2/tests/test_m0.py@B@ | M0 回归测试 |
+| `v2/tools/build_samples.py` | 生成参考模板与模拟手改样例 |
+| `v2/tools/pptx_inspect.py` | 只读检查页面/对象/身份标记/Tags，支持两文件 diff |
+| `v2/tools/roundtrip_check.py` | 客户端往返并比较身份与结构保留 |
+| `v2/tools/retention_check.py` | 按 ZIP 部件比较字节哈希 |
+| `v2/tools/tags_probe.py` | PowerPoint Tags 创建 / 读回 / 往返存活试验 |
+| `v2/tools/object_ops_demo.py` | 对象级修改原型验证 |
+| `v2/engine/object_ops.py` | 对象级修改适配层（文本 / 图片 / 几何 / 页序 + 身份冲突保护） |
+| `v2/tests/test_m0.py` | M0 回归测试 |
 
 ## 7. 已知限制（必须随交付一并说明）
 

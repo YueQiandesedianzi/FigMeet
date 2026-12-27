@@ -239,15 +239,6 @@ Tkinter UI tests require a display. Optional v2 round-trip tests need an Office 
 
 </details>
 
-<details>
-<summary>Earlier block bridge tour</summary>
-
-[34-second recording](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4) · [Animated walkthrough](assets/readme/evidence-demo.gif)
-
-The earlier interface uses fictional materials and a saved review to trace paragraph 3 to slide 4.
-
-</details>
-
 ## Feedback and license
 
 [Open an issue](https://github.com/YueQiandesedianzi/Group-meeting-ppt/issues) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
