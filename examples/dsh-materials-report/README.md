@@ -20,6 +20,17 @@ Synthetic polymer tensile-testing example with source notes, a plot, and a four-
 | [查看模拟拉伸曲线](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-materials-report/materials/01-tensile-curves.png) · [下载周报原文](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-materials-report/materials/02-weekly-notes.md) | 将两个文件按原文件名保存到同一个 `materials` 目录，以便直接导入。 |
 | [下载演示模板](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-block-bridge/group-meeting.pptx) | 与积木桥示例共用的 DSH 模板，从材料重新生成 PPTX 时使用。 |
 
+## 复现 FigMeet 首页动图
+
+独立版和 DSH 插件都能完成，无需模型。下载当前分支的完整源码，旧版发布包不包含新增的 CSV。
+
+1. 在工作台点「选择文件」，一次选入 [PNG 代表曲线](materials/01-tensile-curves.png)、[周报原文](materials/02-weekly-notes.md)和 [CSV 均值表](materials/03-mean-peak.csv)。
+2. 点曲线旁的「＋」，将主题标题改为「配方 A 与 B 的拉伸性能」。预览 CSV，选第 1 至 3 行、第 1 至 2 列，展示方式选柱形图，再点「放入本页」。
+3. 对照[周报第 5 行](materials/02-weekly-notes.md#L5)核对每组三次模拟的均值。右图使用均值表中的 38.6 和 42.0 MPa。左图每组只显示一条代表曲线。
+4. 选择「同页对比」，结论写「B 组平均峰值应力比 A 组高 3.4 MPa」。点「检查并导出」，确认 1 张图片、1 个图表，导出可编辑工作稿。用 PowerPoint 打开，右图可编辑数据，左图保留原图。
+
+[查看选区](../../assets/readme/guide/tensile-data.png) · [核对版面](../../assets/readme/guide/tensile-board.png) · [导出检查](../../assets/readme/guide/tensile-check.png) · [成稿预览](../../assets/readme/guide/tensile-export.png)
+
 ## 在本机练习编辑与导出
 
 按[工作台安装说明](../../plugins/dsh-workbench/README.md#本机安装)启动 DSH。在工作台点「打开 PPT 初稿」，选择 `tensile-weekly-starter.pptx`。打开第 2 页，把「关键结果」改成「模拟拉伸结果对比」，再点「导出可编辑 PPT」。导出的 PPTX 保留原图和演讲者备注，整个编辑过程在本机完成，无需配置模型。
