@@ -100,4 +100,6 @@ dsh web --host 127.0.0.1
 node --test plugins/dsh-workbench/tests/examples.test.js plugins/dsh-workbench/tests/review.test.js
 ```
 
-测试覆盖样例读取、摘要校验、缺少示例时的原有入口，以及梳理结果的来源绑定、追问与回答、要点编辑、排序、确认和逐页选版的交接。[新版演示](../../README.md#演示视频)使用模拟拉伸周报，在本地测试环境运行插件和生成器，使用预设的梳理结果。[旧版积木桥演示](../../assets/readme/evidence-demo.gif)展示 Word 段落定位。实际使用时可先用一份示例材料走完导出，再用默认模型检查真实材料的梳理结果。
+测试覆盖样例读取、摘要校验、缺少示例时的原有入口，以及梳理结果的来源绑定、追问与回答、要点编辑、排序、确认和逐页选版的交接。
+
+[70 秒演示](../../README.md#演示视频)使用模拟拉伸周报和预设要点。要练习定位 Word 段落，可用[积木桥示例](../../examples/dsh-block-bridge/README.md#从材料生成初稿)核对第 3 段与成稿第 4 页。

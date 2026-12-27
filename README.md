@@ -240,15 +240,6 @@ Tkinter 界面测试需要图形显示环境。v2 的可选往返测试需要 Of
 
 </details>
 
-<details>
-<summary>旧版积木桥演示</summary>
-
-[34 秒历史视频](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4) · [查看操作动图](assets/readme/evidence-demo.gif)
-
-使用虚构的积木桥材料与预设要点，展示从 Word 第 3 段到成稿第 4 页的过程。
-
-</details>
-
 ## 反馈与许可
 
 [提交问题](https://github.com/YueQiandesedianzi/Group-meeting-ppt/issues) · [更新记录](CHANGELOG.md) · [MIT 许可](LICENSE)

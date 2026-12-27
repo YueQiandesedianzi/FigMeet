@@ -6,7 +6,7 @@
 - 修正「左图右文」预览中图文错位的问题。桌面界面测试兼容不同解压目录和 X11 窗口初始化时机。
 - 组会样页库提供 127 张模拟样页、200 张表征单图和独立导出脚本。
 - DSH 首页可直接试用两份模拟稿，按类查看样页。编辑器按标题与编号显示样页，桌面工作台可打开同一份离线样页库。
-- 更新中英文首页与示例指引。历史验收材料改为引用旧版文件。
+- 移除旧版操作动图、选版截图、社交预览候选图和过期说明。[v0.1.4 首页验收记录与旧版素材](https://github.com/YueQiandesedianzi/Group-meeting-ppt/blob/8d9879ce69a6ac013de7b89aa1d62af934a6511c/docs/readme-validation.md)仍可查阅。
 - 修正桌面工作台跨平台显示同名提纲时的目录标注。
 
 ## [v0.1.4](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4)
