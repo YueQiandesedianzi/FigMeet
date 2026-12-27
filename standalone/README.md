@@ -1,4 +1,4 @@
-# 独立版组会 PPT 工作台
+# FigMeet · 独立版组会工作台
 
 如果只需要整理材料、选版和导出，请直接运行本机 Web 版。它使用与 [DSH 插件](../plugins/dsh-workbench/README.md)相同的页面和制稿工具。独立版不连接 DSH 会话。
 
@@ -51,7 +51,7 @@ npm --prefix standalone start
 | `GROUP_MEETING_PPT_TEMPLATE` | 自定义模板的完整路径，默认使用[仓库示例模板](../examples/dsh-block-bridge/group-meeting.pptx)。[模板要求](../plugins/dsh-workbench/README.md#准备环境) |
 | `GROUP_MEETING_PPT_HOME` | 默认使用用户目录下的 `.group-meeting-ppt`。确认记录保存在其中的 `group-meeting-reviews` 目录。 |
 
-勾选后，材料梳理仅发送本次选中的文件名、定位标签、文字或表格选区、图片索引，以及主动填写的指令和本轮问答。预览和排版不会自动发送材料。模型不接收原图像素。请先核对分享权限。完整流程见[操作图解](../README.md#从自己的材料开始)。
+勾选后，材料梳理仅发送本次选中的文件名、定位标签、文字或表格选区、图片索引，以及主动填写的指令和本轮问答。预览和排版不会自动发送材料。模型不接收原图像素。请先核对分享权限。完整流程见[操作图解](../docs/guide.md#从自己的材料开始)。
 
 ## 检查安装
 

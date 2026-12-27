@@ -1,252 +1,59 @@
-# Group Meeting PPT · 科研组会工作台
+<p align="center">
+  <img src="assets/readme/figmeet-cover.png" width="100%" alt="FigMeet · 从实验图表到组会汇报。本地排版，可编辑 PPTX，按需使用 AI。">
+</p>
 
-把实验记录和图表做成**可编辑的 PowerPoint**。逐条核对原文，导出后在演讲者备注中回查出处。
+<p align="center">
+  <strong>FigMeet 科研组会工作台</strong> · <a href="README.en.md">English</a> · <a href="LICENSE">MIT</a>
+</p>
 
-**[70 秒操作演示](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/90a9d58139f324613c4ad975c9484b8ba6004d51/assets/readme/guide/tour.mp4)** · [试用模拟稿](#试用示例) · [制作周报](#从自己的材料开始) · [样页图鉴](#组会样页库) · [安装工作台](#安装工作台) · [YAML 提纲](#用-python-生成第一份-ppt) · [English](README.en.md)
+<p align="center">
+  <a href="#安装工作台"><strong>安装</strong></a> · <a href="#演示视频">演示</a> · <a href="#从自己的材料开始">功能</a> · <a href="#组会样页库">样页库</a> · <a href="docs/guide.md">手册</a> · <a href="CHANGELOG.md">更新记录</a>
+</p>
+
+把本周的实验曲线、数据表和上周的 PPT 放在一起，选出要讲的内容，导出**还能在 PowerPoint 里修改图表数据的组会稿**。直接排版无需模型。需要梳理思路时，可以选择让 AI 读取哪些材料。
 
 <a name="演示视频"></a>
+<a name="先用手头的材料排一页"></a>
 
-[![六个工作台画面依次展示导入、原文核对、选版、导出、原生图表和样页库。点击打开中文字幕视频。](assets/readme/guide/preview.gif)](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/90a9d58139f324613c4ad975c9484b8ba6004d51/assets/readme/guide/tour.mp4)
+[![19 秒实机演示。导入模拟拉伸曲线和 CSV，生成柱状图，写结论，检查并导出 PPTX。点击查看分步操作。](assets/readme/figmeet-demo.gif)](examples/dsh-materials-report/README.md#复现-figmeet-首页动图)
 
-[MP4 文件页](assets/readme/guide/tour.mp4) · [当前独立版首页](assets/readme/guide/standalone.png)
+<p align="center">
+  <a href="assets/readme/guide/tensile-export.png"><strong>成稿</strong></a> · <a href="examples/dsh-materials-report/README.md#复现-figmeet-首页动图">复现步骤</a> · <a href="docs/guide.md#演示视频">70 秒视频</a> · <a href="docs/tour.html">离线导览</a>
+</p>
 
-视频展示原有制稿流程，附中文字幕，无声。新版选材与分享见下方截图。演示在本地运行实际插件和生成器，使用模拟材料、预设文件夹和预设要点，未调用在线模型。
-
-<details>
-<summary>按时间查找操作</summary>
-
-| 时间 | 视频内容 | 对应图解 |
-| --- | --- | --- |
-| 00:00 | 打开曲线图与周报原文 | [定位记录](#从自己的材料开始) |
-| 00:14 | 对照第 5 行核算差值 | [确认要点](#review) |
-| 00:25 | 切换两种图文布局 | [逐页选版](#layouts) |
-| 00:34 | 修改副标题、导出、查看备注 | [微调与导出](#export) |
-| 00:45 | 导入图表和示意图 | [原生对象](#导入原生图表和示意图) |
-| 00:51 | 选色、导出三页样例包、重新打开 | [组会样页库](#组会样页库) |
-
-</details>
-
-## 先用手头的材料排一页
-
-独立版和 DSH 插件版都可以直接排版。**没有模型、组模板或文字记录也能用。** 下面的模拟案例比较两组样品在 100% 应变下的应力，与后面示例中的平均峰值是两个不同指标。
-
-| 两张图做对照 | 只改上周的一页 |
-| :---: | :---: |
-| [![选择矢量曲线和柱状图，同页写一句结论](assets/readme/guide/weekly-board.png)](assets/readme/guide/weekly-board.png) | [![打开普通 PPTX，按缩略图选择含原生图表与表格的旧页](assets/readme/guide/weekly-slides.png)](assets/readme/guide/weekly-slides.png) |
-
-1. 多选或拖入文件，也可以粘贴截图。点 **＋** 把图放进本页。相似文件名会提示对比版本，工作台保留原文件。
-2. 选 **同页对比** 或 **每图一页**。一页最多排四个对象。点图可移到最前、替换或仅作出处。直接写短标题，结论留空也能导出。
-3. 要接着上周讲，点 **沿用上周 PPT**，从缩略图选页。可沿用整页、只取版式或提取单个对象。替换时保留原图框，导出新文件。
-4. 点 **检查并导出** 看实际 PPTX 的页数、图片、图表、表格和内嵌数据。工作稿保留可编辑对象，静态副本需要本机安装 LibreOffice。
-
-| 发给模型之前 | 发给他人之前 |
-| :---: | :---: |
-| [![勾选一个 Word 段落和两张图的索引](assets/readme/guide/weekly-scope.png)](assets/readme/guide/weekly-scope.png) | [![核对五页对象、内嵌工作簿及演讲者备注](assets/readme/guide/weekly-share.png)](assets/readme/guide/weekly-share.png) |
-
-**预览、上页展示和发给 AI 分开操作。** 生成静态副本会把每页变成图片。屏幕上能看到的实验结果、图中文字和其他敏感信息仍需人工核对。[查看格式支持、进度恢复与分享限制](plugins/dsh-workbench/README.md#weekly)
-
-## 选择入口
-
-| 现在想做什么 | 从这里开始 | 需要准备 |
-| --- | --- | --- |
-| 手里只有几张图，或想接着上周改 | [本地排版](#先用手头的材料排一页) | 独立版或 DSH 插件，无需模型 |
-| 想法零散，先确定汇报重点 | [梳理需求](#brief) | 任一版工作台和模型，无需先选文件夹 |
-| 找一页合适的图、表或计划 | [按图挑版式](#组会样页库) | 浏览器即可看样页 |
-| 试改现成的组会稿 | [打开模拟初稿](#试用示例)或兼容的工作台稿件 | [独立版或 DSH 插件](#安装工作台) |
-| 从记录、图片生成周报 | [按原文确认要点](#从自己的材料开始) | 任一版工作台、模型和模板 |
-| 已经写好 YAML 提纲 | [Python 生成器](#用-python-生成第一份-ppt) | Python 和根目录依赖 |
-
-**获取当前版本**　用 GitHub 的 **Code → Download ZIP** 下载当前分支并解压，或克隆仓库。请保留 `standalone/`、`examples/`、`plugins/` 和 `scripts/` 的相对位置。[v0.1.4](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4) 的安装包早于本版工作台和样页库。
-
-<a name="科研汇报示例"></a>
-
-## 试用示例
-
-在[安装好的工作台](#安装工作台)首页点「拉伸实验周报」。试着把第 2 页的副标题改成「模拟拉伸结果对比」，导出后查看演讲者备注。试用已有初稿无需配置模型或生成模板。
-
-![内置四页拉伸初稿依次展示进展、关键曲线、待核问题和下一步。](examples/dsh-materials-report/overview.png)
-
-| 内置模拟稿 | 适合练习 | 可编辑文件 |
-| --- | --- | --- |
-| [拉伸实验周报](examples/dsh-materials-report/README.md) | 对照代表曲线与周报中的平均值 | [拉伸周报 · 4 页](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-materials-report/tensile-weekly-starter.pptx) |
-| [积木桥承重对比](examples/dsh-block-bridge/README.md) | 从第 4 页回查 Word 第 3 段 | [积木桥 · 4 页](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-block-bridge/block-bridge-starter.pptx) |
-
-<a name="brief"></a>
-
-## 先把想法整理成制稿指令
-
-> 下周组会五分钟。A、B 两组拉伸曲线都有，合成过程不讲，感觉结果太多了。
-
-先确定听众需要做的决定。比如，要讨论下一轮优先复验哪组，就把时间留给能帮助选择的对照。中途改成三分钟，已经说过的「不讲合成」仍然保留。
-
-| [独立版](standalone/README.md#梳理需求) | [DeepSeek Harness 插件](plugins/dsh-workbench/README.md#梳理需求) |
-| :---: | :---: |
-| [![独立版的想法、追问和待核指令](assets/readme/guide/standalone-brief.png)](assets/readme/guide/standalone-brief.png) | [![在第 2 页旁边继续梳理需求](assets/readme/guide/dsh-brief.png)](assets/readme/guide/dsh-brief.png) |
-| 点「梳理需求」，可采用建议、自己补充或直接出指令。 | 打开「当前对话」，点「梳理需求」。也可在普通聊天里输入 `/ppt-grill-me` 后接想法。 |
-
-**想提前结束就说「先出指令」。** [查看改成三分钟后的指令](assets/readme/guide/dsh-brief-result.png)。截图使用模拟记录和本地模拟回复。
-
-首次导入一个材料目录后，在「制稿指令」中填入核对过的文字，再点「AI 梳理本周材料」。指令帮助筛选和组织要点，实验结果仍需对应来源。已有明确要求时可以跳过追问，直接填写或留空。
-
-<a name="工作台特色"></a>
-<a name="为什么使用-group-meeting-ppt"></a>
-<a name="用-dsh-从原始材料开始"></a>
-
-## 从自己的材料开始
-
-用同一份[模拟材料](examples/dsh-materials-report/materials/)重新制作周报。**B 组平均峰值应力比 A 组高 3.4 MPa，这个差值从哪里来？**
-
-### 1　定位原始记录
-
-点「选择材料文件夹」，打开曲线图和周报。图中每组只画了一条代表曲线。[周报第 5 行](examples/dsh-materials-report/materials/02-weekly-notes.md#L5-L6)列出了每组三次模拟的峰值，均值分别为 38.6 和 42.0 MPa。
-
-| 原图预览 | 周报原文 |
-| :---: | :---: |
-| [![每组仅显示一条代表曲线](assets/readme/guide/curve.png)](assets/readme/guide/curve.png) | [![高亮第 5 行及两组三次模拟峰值](assets/readme/guide/materials.png)](assets/readme/guide/materials.png) |
-
-也可按 Word 段落、整表、插图或 PDF 页码定位。扫描页没有文字层时，可在对应页手工补录。
-
-<a name="review"></a>
-
-### 2　核对要点
-
-点「AI 梳理本周材料」，勾选曲线图与需要引用的记录，核对发送范围后点「确认并开始梳理」。选中「关键结果」，点右侧来源展开原文。核对 **42.0 − 38.6 = 3.4 MPa** 后，点「确认纳入」。文字有误可以先改写、保存，再确认。拖动要点可调整页序。
-
-![左侧是四条汇报要点，右侧展开第 5 行，显示计算差值所用的两组数值。](assets/readme/guide/review.png)
-
-<a name="layouts"></a>
-
-### 3　逐页选版
-
-点「进入版式选择」。每条已确认要点默认对应一页，可改短标题。关联两到四张图时支持同页展示，超过四张自动分页。取消勾选的图仅作出处。第 2 页关联了一张曲线图，可以直接比较两种版式。想让读者沿横轴读数时选上图下文，讲解组间差值时可以把结论放在图右侧。
-
-| 上图下文 | 左图右文 |
-| :---: | :---: |
-| [![曲线居中，差值在下方](assets/readme/guide/wide-paper.png)](assets/readme/guide/wide-paper.png) | [![左侧曲线与右侧结论并排](assets/readme/guide/side-paper.png)](assets/readme/guide/side-paper.png) |
-
-纯文字页可选「要点通栏」或「要点与出处」。逐页确认后，点「生成 PPT 初稿」。
-
-<a name="export"></a>
-
-### 4　微调并导出
-
-点「手动微调」，在画布上改副标题。右侧可以单独设定该文字框的字体和颜色。本页引用可以沿用初稿、按顺序编号或用括号显示来源。
-
-![在第 2 页修改副标题，右侧参考文献格式设为顺序编码。](assets/readme/guide/edit.png)
-
-点「导出可编辑 PPT」，浏览器会下载一份新文件。下图是这次导出的第 2 页。**页脚保留简短编号，备注保留完整出处**，汇报时可以查第 5 行的数值和第 6 行的绘图口径。
-
-![导出后渲染的第 2 页，左侧是两条代表曲线，右侧是 3.4 MPa 的差值，页底列出两条出处。](assets/readme/guide/output.png)
-
-> 第 2 页的演讲者备注　**资料出处**<br>
-> 02-weekly-notes.md · 第 5 行<br>
-> 02-weekly-notes.md · 第 6 行<br>
-> 01-tensile-curves.png · 原图
-
-准备换版时，先导出已微调的旧稿。使用「移除全稿来源」会同时清除全稿出处栏、参考文献位和备注中的来源段，建议先留一份带出处的稿件。
-
-## 导入原生图表和示意图
-
-在没有主图、图表或表格的内容页，选择要导入的原稿 PPTX 和页码。下面两种方式都能保留可编辑对象。
-
-| 导入图表与表格 | 框选流程图 |
-| :---: | :---: |
-| [![同一页上的原生柱状图和三行表格](assets/readme/guide/native.png)](assets/readme/guide/native.png) | [![框选三个步骤和中间的箭头](assets/readme/guide/diagram.png)](assets/readme/guide/diagram.png) |
-
-- **图表与表格**　「从原稿导入图表」可读入一张内嵌 XLSX 的原生图表、一张原生表格，或同时导入两者。导出后可在 PowerPoint 中改数据和单元格。
-- **示意图**　「从原稿导入示意图」支持普通形状、文字和连线。框选时把每条连线的两端都选中。
-
-[查看原生对象的导入条件和限制](plugins/dsh-workbench/README.md#4-微调并导出可编辑稿)
-
-## 组会样页库
-
-**127 张样页，200 张表征单图。** 其中 100 张是双图表征页，另有 27 张展示多图、三维、计划、表格和引文等版式。以下模拟案例独立于前面的拉伸周报。引文页仅演示格式。
-
-在工作台首页点「浏览全部样页」，或在浏览器里打开解压后的 [index.html](examples/synthetic-gallery/index.html)。GitHub 文件页只显示源码。点图可放大，在样页库搜索图上方的编号即可找到对应版式。
-
-![按用途、类别或编号检索，顶栏可以切换组会样页、表征单图和已选样页。](assets/readme/guide/gallery.png)
-
-### 按图数和表征类型选版
-
-| `W01` 单图 · 拉伸曲线 | `A01` 双图 · 曲线与重复性 |
-| :---: | :---: |
-| [![单图 · 拉伸曲线](assets/readme/guide/W01.png)](assets/readme/guide/W01.png) | [![双图 · 曲线与重复性](assets/readme/guide/A01.png)](assets/readme/guide/A01.png) |
-| `W03` 三图 · 热转变与热稳定性 | `W06` 四图 · 体积变化与密度 |
-| [![三图 · 热转变与热稳定性](assets/readme/guide/W03.png)](assets/readme/guide/W03.png) | [![四图 · 体积变化与密度](assets/readme/guide/W06.png)](assets/readme/guide/W06.png) |
-| `E01` 流变 · 振幅与频率扫描 | `L03` 电位 · 分布与截线 |
-| [![流变 · 振幅与频率扫描](assets/readme/guide/E01.png)](assets/readme/guide/E01.png) | [![电位 · 分布与截线](assets/readme/guide/L03.png)](assets/readme/guide/L03.png) |
-| `X01` 三维 · 响应面 | `X03` 三维 · 衍射谱瀑布图 |
-| [![三维 · 响应面](assets/readme/guide/X01.png)](assets/readme/guide/X01.png) | [![三维 · 衍射谱瀑布图](assets/readme/guide/X03.png)](assets/readme/guide/X03.png) |
-
-### 研究经历、排期和周报
-
-| `Y01` 研究历程 | `Y02` 复验路线 |
-| :---: | :---: |
-| [![研究历程](assets/readme/guide/Y01.png)](assets/readme/guide/Y01.png) | [![复验路线](assets/readme/guide/Y02.png)](assets/readme/guide/Y02.png) |
-| `Y03` 甘特图 | `Z08` 本周进展与下周计划 |
-| [![甘特图](assets/readme/guide/Y03.png)](assets/readme/guide/Y03.png) | [![本周进展与下周计划](assets/readme/guide/Z08.png)](assets/readme/guide/Z08.png) |
-| `Z01` 单表 · 性能汇总 | `Z02` 双表 · 调湿前后对照 |
-| [![单表 · 性能汇总](assets/readme/guide/Z01.png)](assets/readme/guide/Z01.png) | [![双表 · 调湿前后对照](assets/readme/guide/Z02.png)](assets/readme/guide/Z02.png) |
-| `Z03` 三表 · 分项排名 | `Z05` 文献图例 · 页底引文 |
-| [![三表 · 分项排名](assets/readme/guide/Z03.png)](assets/readme/guide/Z03.png) | [![文献图例 · 页底引文](assets/readme/guide/Z05.png)](assets/readme/guide/Z05.png) |
-
-### 调整配色与导出单图
-
-点开 `A01`，选择橙黑配色，再点「图 a」。可切换坐标字体，导出 PNG、SVG 或模拟数据 CSV。整页预览可开关页底结论。其他配色包括蓝红、青橙、靛紫、蓝金和墨绿。
-
-![橙黑配色的单张拉伸曲线，图下有坐标字体选项和 PNG、SVG、CSV 导出按钮。](assets/readme/guide/single.png)
-
-### 将样页组合成稿
-
-在 `A01`、`X01`、`Y03` 上分别点「加入样页」，进入「已选样页」，用箭头排序，导出三页样例包。在仓库根目录运行下面的命令，ZIP 路径按实际位置填写。
-
-```sh
-python -m pip install -r requirements.txt
-python examples/synthetic-gallery/render.py meeting-samples-3.zip --out out/samples
-```
-
-在工作台点「打开 PPT 初稿」，选择 `out/samples/synthetic-01.pptx`。
-
-| 选好三页并导出 ZIP | 打开生成的 PPTX |
-| :---: | :---: |
-| [![拉伸对比、三维响应面与甘特图按加入顺序排列](assets/readme/guide/selected.png)](assets/readme/guide/selected.png) | [![三页样例稿，第 2 页为三维响应面](assets/readme/sample-editor.png)](assets/readme/sample-editor.png) |
-
-**可编辑范围**　标题、模拟标识和结论是独立文字。每页图区是一张合成图片，表格、坐标轴和甘特条随图一起移动。想改图内颜色和字体，回样页库调整后再导出。
-
-工作台刷新后会清空选页记录。要跨会话选页，先点「保存离线版」，再打开保存的 HTML 选页。[选页、数据导出和自动分册](examples/synthetic-gallery/README.md)
+左边的曲线图保留原图。右边的柱状图来自 [CSV](examples/dsh-materials-report/materials/03-mean-peak.csv)，可在 PowerPoint 里编辑数据。两组相差 **3.4 MPa**，计算依据是[周报里的六次模拟记录](examples/dsh-materials-report/materials/02-weekly-notes.md#L5)，每组取三次的平均值。
 
 <a name="安装-dsh-工作台"></a>
 
 ## 安装工作台
 
-**两种方式选一种。** 两版共用同一套工作台，导入材料、确认要点、逐页选版和微调导出的位置相同。下图是两种安装方式的实际启动界面，点图可放大。
-
-| [独立安装](#standalone) | [装进 DeepSeek Harness](#dsh) |
+| [独立版](#standalone) | [DeepSeek Harness 插件版](#dsh) |
 | :---: | :---: |
-| [![独立版首页，包含材料入口、两份模拟稿和样页库](assets/readme/guide/standalone.png)](assets/readme/guide/standalone.png) | [![DSH 左侧选中组会 PPT 工作台，右侧为同一首页](assets/readme/guide/dsh-installed.png)](assets/readme/guide/dsh-installed.png) |
-| 在浏览器直接做 PPT，无需安装 DSH | 保留 DSH 侧栏，可在改稿时继续原对话 |
+| [![浏览器内的独立工作台](assets/readme/guide/standalone.png)](assets/readme/guide/standalone.png) | [![DSH 侧栏内的同一工作台](assets/readme/guide/dsh-installed.png)](assets/readme/guide/dsh-installed.png) |
+| 直接在浏览器里做 PPT，可单独配置模型 | 复用 DSH 的模型和会话，边看稿边讨论 |
 
-在完整仓库的根目录打开终端。以下命令使用 Windows PowerShell，两种方式都需要 Python 3。先试「拉伸实验周报」时无需模型。
+两版共用一套制稿界面，**任选一种安装**。克隆本仓库，或用 **Code → Download ZIP** 解压完整源码。请在仓库根目录运行命令。旧版 v0.1.4 安装包不含当前工作台。
 
 <a name="standalone"></a>
 
-### 方式一　独立安装
+### 独立版
 
-准备 Node.js 22 或更高版本和 npm。
+准备 Python 3、Node.js 22 或更高版本和 npm。macOS 或 Linux 可将 `python` 换成 `python3`。
 
-```powershell
+```sh
 python -m pip install -r standalone/requirements.txt
 npm --prefix standalone ci
 npm --prefix standalone start
 ```
 
-在本机浏览器打开终端打印的完整地址。下次只需执行最后一行。独立版默认使用[示例模板](examples/dsh-block-bridge/group-meeting.pptx)，如需 AI 梳理再[配置模型和材料目录](standalone/README.md)。
+在本机浏览器打开终端打印的完整地址。地址带有访问凭证，请勿分享。下次只需运行最后一行。[模型与模板设置](standalone/README.md)
 
 <a name="dsh"></a>
 
-### 方式二　安装 DSH 插件
+<details>
+<summary><strong>安装 DSH 插件版</strong> · 展开 Windows PowerShell 命令</summary>
 
-已有 DSH Web 就沿用平时聊天的配置。如果尚未安装，可用 Node.js 24.24 和 `npm install -g @deepseek-ai/dsh` 安装。以下命令使用仓库里的示例模板。
+已有 DSH Web 的用户可沿用原配置。尚未安装时，可用 Node.js 24.24 和 `npm install -g @deepseek-ai/dsh` 安装。以下命令使用仓库内的示例模板。
 
 ```powershell
 dsh --version
@@ -257,79 +64,118 @@ dsh plugin --profile web add "link:$bundle"
 dsh web --host 127.0.0.1
 ```
 
-打开终端显示的完整地址，点击左侧「组会 PPT 工作台」。`link:` 会引用当前源码目录，请保留该目录。已有链接的用户更新源码后，重启 DSH 并刷新页面即可。从材料生成周报时，在 DSH 中设置默认模型。[安装与排错](plugins/dsh-workbench/README.md#本机安装)
+打开终端显示的地址，在侧栏选「组会 PPT 工作台」。请保留 `link:` 引用的源码目录。更新源码后重启 DSH 并刷新页面。[环境要求与排错](plugins/dsh-workbench/README.md#本机安装)
 
-### 边改 PPT 边对话
+</details>
 
-先在 DSH 左侧打开一条会话，再进入「组会 PPT 工作台」，点页顶的 **当前对话**。在第 2 页询问「这页结论能否更短」，就可以在普通聊天里接着问「下一步怎么验证」。两边共用一条会话。收起面板会保留正在编辑的内容，切换主页面前请先导出草稿。
+<a name="科研汇报示例"></a>
+<a name="试用示例"></a>
 
-![第 2 页旁保留原会话，可选择梳理需求或附加当前页](assets/readme/guide/dsh-chat.png)
+**第一次打开**，点首页的[拉伸实验周报](examples/dsh-materials-report/overview.png)或[积木桥承重对比](examples/dsh-block-bridge/overview.png)。两份都是可编辑的 4 页模拟稿。改一下第 2 页的标题，导出后打开演讲者备注查看来源。
 
-### 把这一页带进对话
+<a name="工作台特色"></a>
+<a name="为什么使用-group-meeting-ppt"></a>
+<a name="用-dsh-从原始材料开始"></a>
 
-在「手动微调」里打开第 2 页，点输入框旁的 **附加当前页**。四项默认都不勾选。可以只选文字，也可以一起附上截图、这页的实验数据或整份 PPT 的标题大纲。预览时可直接删减数据。
+## 从自己的材料开始
 
-| 选择并预览 | 在普通聊天中接着问 |
+可以一次拖入多种文件、粘贴截图，做了一半再追加。点击下表中的操作查看实际界面。
+
+| 手头有什么 | 在工作台里怎么用 |
+| --- | --- |
+| 图片、截图、静态 SVG | [比较相近版本](assets/readme/guide/weekly-compare.png)，把 1–4 张图[放在同一页](assets/readme/guide/weekly-board.png)，或每图一页。可换图、调顺序、只留出处。 |
+| Word、TXT、Markdown | [挑选段落、整表、插图和图注](assets/readme/guide/weekly-word.png)，保留来源位置，核对时回到原文。 |
+| PDF、多帧 TIFF | [框选 PDF 局部](assets/readme/guide/weekly-pdf.png)，为扫描页补录文字，或[选择 TIFF 帧](assets/readme/guide/weekly-tiff.png)。定量分析请保留原文件。 |
+| Excel、CSV | [选工作表和行列](assets/readme/guide/weekly-excel.png)，生成原生表格、柱形图或折线图，填入纵轴和单位。 |
+| 上周的 PPTX | [按缩略图选页](assets/readme/guide/weekly-slides.png)，沿用整页、版式或单个对象。保留图框，[只替换新结果](assets/readme/guide/weekly-replace.png)。 |
+| 还没做完的稿件 | 保存进度，或保存清单后重选原件。刷新目录时[核对变动的引用](assets/readme/guide/weekly-recheck.png)。 |
+| 现成的 YAML 提纲 | 用[桌面编辑器](assets/readme/guide/desktop.png)调整页序，或[从命令行生成](#用-python-生成第一份-ppt)。 |
+
+<a name="导入原生图表和示意图"></a>
+
+| 沿用上周的图表和表格 | 取出可以继续改的流程图 |
 | :---: | :---: |
-| [![第 2 页的截图、文字与模拟记录已勾选，大纲未选](assets/readme/guide/dsh-attach.png)](assets/readme/guide/dsh-attach.png) | [![发送后，同一条会话显示截图、引用内容和回复](assets/readme/guide/dsh-session.png)](assets/readme/guide/dsh-session.png) |
+| [![导入原生柱状图和三行表格](assets/readme/guide/native.png)](assets/readme/guide/native.png) | [![框选流程图节点及连线](assets/readme/guide/diagram.png)](assets/readme/guide/diagram.png) |
 
-点「加入输入框」后仍是草稿，检查无误再发送。截图包含画布上可见的内容，需要支持图片输入的模型。**只有发送后，另一窗口才会看到消息。** 上图为 DSH 插件和本地模拟回复。独立版保留制稿功能，不连接 DSH 会话。[附件范围与隐私](plugins/dsh-workbench/README.md#附加当前页)
+[查看支持的文件格式、大小和恢复条件](plugins/dsh-workbench/README.md#weekly) · [原生对象导入要求](docs/guide.md#导入原生图表和示意图)
+
+<a name="brief"></a>
+
+## 从零散想法到逐页确认
+
+> 下周组会只有五分钟。我想比较 A、B 两组的拉伸结果，请大家决定先复验哪一组。合成过程不用讲。
+
+点「梳理需求」，一次确认一个问题，随时可说「先出指令」。独立版使用临时问答。DSH 可在原会话输入 `/ppt-grill-me`，改稿时继续同一段对话。已有明确要求可以直接填写制稿指令。
+
+| 先定汇报重点 | 再决定哪些材料交给模型 |
+| :---: | :---: |
+| [![独立版逐步整理汇报要求](assets/readme/guide/standalone-brief.png)](assets/readme/guide/standalone-brief.png) | [![勾选可用段落与图片索引](assets/readme/guide/weekly-scope.png)](assets/readme/guide/weekly-scope.png) |
+
+<a name="review"></a>
+<a name="layouts"></a>
+
+| 对照原文核对每条要点 | 比较版式，逐页确认 |
+| :---: | :---: |
+| [![对照原始记录核对结果](assets/readme/guide/review.png)](assets/readme/guide/review.png) | [![为内容页选择图文布局](assets/readme/guide/wide-paper.png)](assets/readme/guide/wide-paper.png) |
+
+确认后可调整页序、标题、字体、文字颜色和引文格式。**AI 梳理需配置模型，按要点生成初稿还需模板。** 演示采用模拟回复。[完整制稿流程](docs/guide.md#从自己的材料开始) · [在 DSH 里讨论当前页](plugins/dsh-workbench/README.md#附加当前页)
+
+<details>
+<summary>查看 DSH 同步对话和附件预览</summary>
+
+| 编辑时继续原会话 | 发送前核对本页上下文 |
+| :---: | :---: |
+| [![侧栏中的当前会话](assets/readme/guide/dsh-chat.png)](assets/readme/guide/dsh-chat.png) | [![选择截图、文字、数据或全稿大纲](assets/readme/guide/dsh-attach.png)](assets/readme/guide/dsh-attach.png) |
+
+可附加当前页截图、文字、关联数据或全稿标题大纲。确认后内容进入对话草稿，由你决定是否发送。
+
+</details>
+
+## 组会样页库
+
+**127 张模拟样页，200 张表征单图，6 套配色。** 搜索编号就能找到对应版式。可更换坐标字体、开关页底结论，单图可导出 PNG、SVG 或模拟数据 CSV。
+
+| 拉伸与重复性 · A01 | 热分析 · W03 | 三维响应面 · X01 |
+| :---: | :---: | :---: |
+| [![拉伸与重复性](assets/readme/guide/A01.png)](assets/readme/guide/A01.png) | [![三图比较热性能](assets/readme/guide/W03.png)](assets/readme/guide/W03.png) | [![温度、时间与拉伸强度](assets/readme/guide/X01.png)](assets/readme/guide/X01.png) |
+| **甘特图 · Y03** | **三表对照 · Z03** | **本周与下周 · Z08** |
+| [![研究排期](assets/readme/guide/Y03.png)](assets/readme/guide/Y03.png) | [![三张表横向比较](assets/readme/guide/Z03.png)](assets/readme/guide/Z03.png) | [![本周进展与下周安排](assets/readme/guide/Z08.png)](assets/readme/guide/Z08.png) |
+
+[单图到四图、流变、电位与三维谱图](docs/guide.md#按图数和表征类型选版) · [研究路线、单表到三表与引文](docs/guide.md#研究经历排期和周报) · [配色与字体](assets/readme/guide/single.png)
+
+**无需安装即可离线浏览。** 解压源码后用浏览器打开 [docs/tour.html](docs/tour.html) 查看交互导览，或打开 [样页库](examples/synthetic-gallery/index.html) 挑选、排序和导出。GitHub 文件页只显示 HTML 源码。
+
+[将样页 ZIP 生成初稿](examples/synthetic-gallery/README.md#生成工作台初稿)后，标题和结论可编辑。样页图区是一张合成图片，图内文字、表格和坐标需在样页库调整。
+
+<a name="export"></a>
+
+## 导出与分享
+
+| 继续编辑 | 对外分享 |
+| :---: | :---: |
+| [![在画布中微调文字和引用](assets/readme/guide/edit.png)](assets/readme/guide/edit.png) | [![检查图片、图表、表格、备注和嵌入文件](assets/readme/guide/weekly-share.png)](assets/readme/guide/weekly-share.png) |
+| 工作稿保留原生对象。检查备注、隐藏内容和嵌入工作簿。 | 静态副本需安装 LibreOffice，每页转成一张图片，失去对象编辑能力。 |
+
+**分享前仍要检查画面中的数据。** 移除来源不能清除嵌入数据，静态副本也会保留屏幕上可见的内容。预览、排版不会自动发送材料。使用 AI 时，核对选中的文字、表格、图片索引和指令。DSH 附加截图需单独确认。[数据流向和本机存储位置](docs/guide.md#数据流向与使用边界)
 
 <a name="其他使用方式"></a>
 
 ## 用 Python 生成第一份 PPT
 
-<details>
-<summary>已有 YAML 提纲时，继续使用原有的命令行或桌面工具</summary>
-
-已有提纲时可以独立运行 Python 生成器。用[示例提纲](assets/demo_brief.yaml)和 `lab` 模板生成 12 页演示稿，或[直接查看 12 页示例文件](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.4/group-meeting-ppt-demo-12-slides.pptx)。
+已有提纲可直接使用原有生成器。[示例 YAML](assets/demo_brief.yaml) 配合 `lab` 模板生成 12 页演示稿。
 
 ```sh
 python -m pip install -r requirements.txt
 python scripts/generate_ppt.py assets/demo_brief.yaml -o out/demo.pptx --template lab
 ```
 
-运行 `python scripts/workbench.py` 打开原有的桌面提纲编辑器，调整[大纲页序](assets/readme/guide/desktop.png)或[模板颜色与字体](assets/readme/guide/template.png)。
-
-- 对照[版式字段](references/layout-library.md)填写提纲。`--history-dir` 可保存历史快照，`--slide N` 可单独重建第 N 页。
-- 用 [template_wizard.py](scripts/template_wizard.py) 提取参考模板的颜色和字体。需要智能体整理提纲时，参见 [SKILL.md](SKILL.md)。
-
-</details>
-
-## 数据流向与使用边界
-
-- 样页库在本地绘图，不读取研究材料。公开演示只使用模拟内容，请把自己的初稿、原始记录和输出保留在本机。
-- 勾选后，材料梳理仅发送本次选中的文件名、定位标签、文字或表格选区、图片索引，以及主动填写的指令和本轮问答。预览和排版不会自动发送材料。模型不接收原图像素。DSH 对话中主动附加的截图另行确认。处理未公开材料前请核对授权和服务条款。
-- 独立版默认把确认记录保存在 `~/.group-meeting-ppt/group-meeting-reviews`，插件版保存在 `$DSH_HOME/group-meeting-reviews`，其中包含已采用的制稿指令、文字片段与文件版本。请勿将这些目录提交到公开仓库。
+- [桌面编辑器](assets/readme/guide/desktop.png)用 `python scripts/workbench.py` 启动。[模板向导](scripts/template_wizard.py)可提取配色和字体。
+- `--slide N` 单独重建第 N 页，`--history-dir` 保存历史快照。[版式字段](references/layout-library.md) · [智能体制稿说明](SKILL.md)
 
 <a name="项目架构"></a>
 
-## 开发与测试
+## 项目与支持
 
-[独立版](standalone/) · [DSH 插件](plugins/dsh-workbench/) · [生成器](scripts/generate_ppt.py) · [样页库](examples/synthetic-gallery/) · [桌面易用性评估](docs/workbench-usability.md) · [对象编辑实验](v2/README.md)
+[图文操作手册](docs/guide.md) · [本地测试](docs/guide.md#开发与测试) · [对象编辑实验](v2/README.md) · [反馈问题](https://github.com/YueQiandesedianzi/Group-meeting-ppt/issues) · [MIT 许可](LICENSE)
 
-<details>
-<summary>运行本地检查</summary>
-
-```sh
-python examples/synthetic-gallery/check.py
-python -m pip install -r standalone/requirements.txt
-npm --prefix standalone ci
-npm --prefix standalone test
-node --test plugins/dsh-workbench/tests/examples.test.js plugins/dsh-workbench/tests/review.test.js
-python -m unittest discover -s plugins/dsh-workbench/tests -v
-python -m unittest discover -s tests -v
-python -m unittest discover -s v2/tests -v
-```
-
-Tkinter 界面测试需要图形显示环境。v2 的可选往返测试需要 Office 转换环境。样页检查只覆盖公开示例目录。修改样页后，请复核内容、导出结果与工作台中的文件摘要。
-
-</details>
-
-## 反馈与许可
-
-[提交问题](https://github.com/YueQiandesedianzi/Group-meeting-ppt/issues) · [更新记录](CHANGELOG.md) · [MIT 许可](LICENSE)
-
-请附操作系统、工具版本、复现步骤和必要报错。涉及研究材料时，只提供脱敏的最小示例。
-
-感谢玻尔（Bohrium）提供调试与验证的模型服务，感谢 python-pptx、PyYAML、Pillow、lxml、NumPy 和 Matplotlib 等开源项目。
+反馈时请附操作系统、版本和复现步骤，仅使用脱敏的最小示例。感谢玻尔（Bohrium）提供调试与验证的模型服务，感谢各开源依赖的贡献者。

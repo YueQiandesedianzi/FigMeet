@@ -204,7 +204,11 @@ window.__ModuleLoader__.load({
 .gm-materials .gm-brand h1{font-size:22px;font-weight:720;line-height:1.3;margin:0;gap:11px;letter-spacing:0}
 .gm-brand small{border-left:1px solid var(--gm-line);padding-left:18px;color:var(--gm-muted);font-size:15px}
 .gm-icon{display:inline-block;width:18px;height:18px;flex:none;vertical-align:-.18em}
-.gm-mark{width:36px;height:36px;padding:5px;border-radius:9px;color:white;box-sizing:border-box;background:var(--gm-green)}
+.gm-mark{width:36px;height:36px;flex-shrink:0}
+.gm-brand h1 span{font-size:15px;font-weight:560;color:var(--gm-muted);margin-left:3px}
+.gm-materials .gm-brand h1{font-size:24px;letter-spacing:-.045em}
+.gm-materials .gm-brand h1 span{letter-spacing:0}
+@container gm-view (max-width:660px){.gm-brand h1 span{display:none}.gm-brand{gap:9px}}
 .gm-flow{list-style:none;margin:0;padding:0;gap:16px;color:var(--gm-muted);font-size:14px}
 .gm-flow li{display:flex;align-items:center;gap:8px}
 .gm-flow li+li:before{content:"";background:var(--gm-line);height:1px;width:clamp(12px,2cqw,38px);margin-right:8px}
@@ -212,9 +216,24 @@ window.__ModuleLoader__.load({
 .gm-flow [aria-current]{color:var(--gm-green);font-weight:650}
 .gm-flow [aria-current] b{background:var(--gm-green);color:white;border-color:var(--gm-green)}
 .gm-materials .gm-start{max-width:1470px;margin:auto;container-type:inline-size}
-.gm-materials .gm-launch{box-sizing:border-box;padding:clamp(22px,3.1cqw,42px);gap:3.5%;justify-content:space-between}
+.gm-materials .gm-launch{box-sizing:border-box;gap:3.5%;justify-content:space-between;
+  padding:clamp(24px,3.3cqw,46px);border:0;border-radius:18px;color:#fff;
+  background:radial-gradient(ellipse at 70% 140%,#14675f 0%,transparent 62%),linear-gradient(107deg,#102935,#103e41)}
+.gm-materials .gm-launch .gm-button{background:#ffffff0c;border-color:#a5c7c96b;color:white}
+.gm-materials .gm-launch .gm-button:hover:not(:disabled){background:#ffffff26;color:white;border-color:#bbede7}
+.gm-materials .gm-launch .gm-primary{background:#a3efdb;border-color:#a3efdb;color:#08352f}
+.gm-materials .gm-launch .gm-primary:hover:not(:disabled){background:#c9fff0;color:#07332f}
+.gm-materials .gm-launch button:focus-visible{outline:3px solid #ffb174;outline-offset:3px}
+.gm-launch .gm-starters :is(.gm-example,.gm-example:hover){color:#fff}
+.gm-launch .gm-example+.gm-example{border-color:#ffffff2a}
+.gm-launch .gm-starters :is(h3,.gm-example small,.gm-example .gm-icon:last-child){color:#c2dcd9}
+.gm-launch .gm-example .gm-icon:first-child{color:#a3efdb}
+.gm-launch .gm-example:last-child .gm-icon:first-child{color:#ffb174}
+.gm-materials .gm-launch .gm-starters{border-color:#ffffff38}
+.gm-materials .gm-grid .gm-thumb{box-shadow:0 2px 6px #10293506}
+.gm-materials .gm-grid .gm-thumb:is(:hover,:focus-within){border-color:#409c8c;box-shadow:0 6px 18px #1029350d}
 .gm-materials .gm-launch h2{margin:0 0 10px;font-size:clamp(24px,2.6cqw,34px);letter-spacing:-.02em;line-height:1.25}
-.gm-materials .gm-launch p{color:var(--gm-muted);font-size:15px;margin:0 0 24px;line-height:1.65}
+.gm-materials .gm-launch p{color:#cae0df;font-size:15px;margin:0 0 24px;line-height:1.65}
 .gm-materials .gm-launch .gm-actions{gap:12px}
 .gm-materials .gm-launch .gm-actions button{min-height:43px;font-weight:620;padding:8px 16px}
 .gm-launch .gm-actions svg,.gm-head .gm-actions svg{margin-right:8px}
@@ -286,7 +305,7 @@ window.__ModuleLoader__.load({
 .gm-materials[data-stage=materials] .gm-head{margin-bottom:18px}
 .gm-materials .gm-button[aria-pressed=true]{background:var(--gm-mint);border-color:#82b9b1;color:var(--gm-green);font-weight:650}
 .gm-materials .gm-drop .gm-button{min-height:41px}
-.gm-materials .gm-drop{padding:20px;border:1px dashed #89aaa5;border-radius:12px;background:#f9fcfc}
+.gm-materials .gm-drop{min-width:0}
 .gm-studio{display:grid;grid-template-columns:minmax(274px,30%) minmax(0,1fr);gap:18px;align-items:start}
 .gm-studio *,.gm-pop *{box-sizing:border-box}
 .gm-materials .gm-panel{min-width:0;border:1px solid #dbe3ea;border-radius:13px;background:white;overflow:hidden}
@@ -413,6 +432,13 @@ window.__ModuleLoader__.load({
         stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
         h('path', { d: glyphs[name] }));
     }
+    // Keep the mark inline so the standalone and DSH bundles need no external assets.
+    function brandMark() {
+      return h('svg', { className: 'gm-mark', viewBox: '0 0 48 48', 'aria-hidden': true },
+        h('rect', { width: 48, height: 48, rx: 12, fill: '#08665E' }),
+        h('path', { d: 'M11 37V15a4 4 0 0 1 4-4h13v6H17v6h14v6H17v8H11Z', fill: '#fff' }),
+        h('circle', { cx: 35, cy: 14, r: 4, fill: '#FFB174' }));
+    }
     const collections = {
       精选: [['A01', '拉伸与断裂'], ['X01', '三维响应面'], ['Y03', '甘特图']],
       材料表征: [['C02', '热分析'], ['E01', '流变与加工'], ['L03', '表面电位']],
@@ -446,7 +472,7 @@ window.__ModuleLoader__.load({
       return h('div', { className: 'gm-start' },
         h('section', { className: 'gm-card gm-launch' },
           h('div', {className:'gm-drop'}, h('h2', null, '从本周材料开始'),
-            h('p', null, '拖入文件或粘贴截图。可以先排一页，也可以选取材料交给 AI 梳理。'),
+            h('p', null, '拖入文件或粘贴截图，直接在本地排版。需要 AI 梳理时，再选择发送内容。'),
             actions),
           !unavailable && h('aside', { className: 'gm-starters' }, h('h3', null, '试用模拟初稿'),
             entry('tensile', '拉伸实验周报', 'chart'), entry('bridge', '积木桥承重对比', 'slide'))),
@@ -2005,7 +2031,8 @@ window.__ModuleLoader__.load({
           onDragLeave:e=>e.currentTarget.classList.remove('gm-drop-on')}) },
         h('style', null, css),
         h('header', { className: 'gm-head' },
-          h('div', { className: 'gm-brand' }, h('h1', null, glyph('chart', 'gm-mark'), '组会 PPT 工作台'),
+          h('div', { className: 'gm-brand' }, h('h1', { 'aria-label': 'FigMeet 组会 PPT 工作台' },
+            brandMark(), 'FigMeet', starting && h('span', null, '组会 PPT 工作台')),
             !starting && h('small', null, { materials: '本周材料', review: '梳理与确认要点', layouts: '选择版式', edit: '手动微调' }[stage]), chatToggle),
           starting ? h('ol', { className: 'gm-flow', 'aria-label': '制作流程' },
             ['导入材料', '确认要点', '逐页选版', '微调导出'].map((label, i) =>

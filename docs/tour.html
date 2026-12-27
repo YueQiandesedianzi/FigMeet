@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>FigMeet · 功能导览</title>
+<link rel="icon" href="../assets/readme/figmeet.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7f7;color:#142c36;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+button,a{font:inherit;cursor:pointer;color:inherit;text-decoration:none}
+button{border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #e7954f;outline-offset:3px}
+header{border-bottom:1px solid #dfe8e8;background:white}
+.line,main{width:min(1380px,93%);margin:auto}
+.line,.logo,.tools,nav,footer,.controls,.dots{display:flex;align-items:center}
+.line{height:76px;justify-content:space-between}
+.logo{gap:12px;font-weight:760;font-size:27px;letter-spacing:-1.1px}
+.logo span{font-size:15px;letter-spacing:0;font-weight:500;border-left:1px solid #d9e4e3;color:#52717a;padding-left:15px;margin-left:5px}
+.tools{gap:26px;font-weight:600;color:#08665e;font-size:15px}
+.tools>:hover{text-decoration:underline;text-underline-offset:5px}
+nav{gap:6px;padding:24px 0;flex-wrap:wrap}
+nav button{border-radius:8px;padding:9px 18px;font-weight:600;color:#536a76}
+nav button:hover{background:#e5edee}
+nav [aria-pressed=true],nav [aria-pressed=true]:hover{background:#d2eee7;color:#08574e}
+article{border:1px solid #d8e3e3;box-shadow:0 14px 45px #18333909;display:grid;grid-template-columns:30% 70%;border-radius:18px;overflow:hidden;background:#fff}
+.copy{background:radial-gradient(ellipse at 100% 100%,#0c625c,transparent 90%),#102f38;color:#fff;padding:clamp(23px,3.2vw,53px);display:flex;flex-direction:column;justify-content:center}
+#step{color:#a1eddb;font:600 15px/1.6 system-ui;letter-spacing:1.3px}
+h1{font-size:clamp(26px,2.3vw,38px);letter-spacing:-.5px;line-height:1.35;margin:20px 0 16px;text-wrap:balance}
+.copy p{margin:0;color:#d8eeeb;font-size:clamp(16px,1.25vw,19px);line-height:1.8}
+.hint{font-size:14px;color:#b4d4d1;margin-top:44px;border-top:1px solid #ffffff30;padding-top:15px}
+#view{display:grid;place-items:center;min-width:0;position:relative;cursor:zoom-in;padding:12px}
+#view img{width:100%;height:clamp(435px,61vh,720px);object-fit:contain}
+#zoomLabel{position:absolute;bottom:14px;right:16px;background:#102f38e8;color:white;border-radius:6px;padding:4px 11px;font-size:13px}
+footer{justify-content:space-between;gap:14px;padding:22px 0}
+.controls{gap:8px}
+.controls button,#play{padding:10px 18px;border-radius:9px;border:1px solid #d4e1e0;background:white;font-size:15px;font-weight:600}
+.controls button:hover,#play:hover{background:#e4f4ef}
+#next,#play[aria-pressed=true]{color:white;background:#08665e;border-color:#08665e}
+#next:hover,#play[aria-pressed=true]:hover{background:#034b47}
+.dots{gap:6px}
+.dots button{color:#617682;min-width:36px;height:36px;font-weight:600;border-radius:8px}
+.dots button:hover{background:#e0ecea}
+.dots [aria-current=step]{color:#094d48;background:#cfeee6}
+dialog{max-height:96vh;max-width:98vw;border:none;padding:0;background:white;border-radius:8px}
+dialog::backdrop{background:#081922d9}
+dialog img{display:block;max-width:96vw;max-height:94vh;object-fit:contain}
+dialog button{position:fixed;top:12px;right:14px;color:white;background:#103d41;border-radius:50%;width:40px;height:40px;font-size:25px}
+noscript{display:block;padding:20px}
+@media(max-width:850px){
+ .line{height:62px}.logo{font-size:23px;gap:8px}.logo img{width:32px}.logo span,.hint{display:none}.tools{gap:14px;font-size:14px}
+ nav{padding:12px 0;gap:1px}nav button{padding:7px 10px;font-size:14px}
+ html[lang="zh-CN"] nav{display:grid;grid-template-columns:repeat(5,1fr)}
+ html[lang="zh-CN"] nav button{font-size:clamp(12px,3.3vw,14px);padding:8px 0}
+ article{display:block;border-radius:13px}.copy{padding:19px 22px}#step{font-size:12px}h1{margin:6px 0;font-size:24px}.copy p{font-size:15px;line-height:1.6}
+ #view{width:100%;padding:6px}#view img{height:min(65vw,440px)}#zoomLabel{font-size:12px;padding:2px 7px;bottom:6px;right:6px}
+ footer{flex-wrap:wrap;padding:12px 0}.dots{order:-1;justify-content:center;width:100%}.controls button,#play{padding:9px 12px;font-size:14px}
+ dialog img{max-width:none;max-height:none;width:max(100%,950px)}
+}
+</style>
+</head>
+<body>
+<header><div class="line">
+  <div class="logo"><img width="39" src="../assets/readme/figmeet.svg" alt="">FigMeet<span id="name">功能导览</span></div>
+  <div class="tools"><button id="language" type="button">English</button><a id="gallery" href="../examples/synthetic-gallery/index.html">样页库 ↗</a></div>
+</div></header>
+<main>
+  <nav id="chapters" aria-label="章节"></nav>
+  <article>
+    <div class="copy">
+      <div id="step"></div>
+      <div aria-live="polite" aria-atomic="true"><h1 id="title"></h1><p id="caption"></p></div>
+      <div class="hint" id="hint"></div>
+    </div>
+    <button id="view" type="button"><img id="shot" alt=""><span id="zoomLabel"></span></button>
+  </article>
+  <footer>
+    <button type="button" id="play" aria-pressed="false"></button>
+    <div id="steps" class="dots" role="group" aria-label="步骤"></div>
+    <div class="controls"><button id="prev" type="button"></button><button id="next" type="button"></button></div>
+  </footer>
+  <noscript>请启用 JavaScript，或查看<a href="guide.md">图文手册</a>。 / Open the <a href="guide.en.md">illustrated guide</a> without JavaScript.</noscript>
+</main>
+<dialog id="zoom"><button type="button" id="close" aria-label="关闭">×</button><img id="large" alt=""></dialog>
+<script>
+'use strict';
+// Each chapter reuses the public screenshots in the illustrated guide. No backend or user files.
+const chapters = [
+  ['直接排版','Local editing',[
+    ['standalone','从本周材料开始','拖入实验图、表格和周报，或粘贴截图。也可以打开一份四页模拟稿，试着改标题和导出。','Start with your files','Drop plots, tables and notes into the workbench or paste a screenshot. Try editing a four-slide example without a model.'],
+    ['tensile-data','把 CSV 变成图表','选取表头、组名和数据。把展示方式设为柱状图，确认纵轴单位后放入本页。','Turn a CSV into a chart','Select the headers, group labels and data. Choose a column chart and check the vertical axis unit.'],
+    ['tensile-board','同页比较两组结果','左边保留代表曲线，右边用三次模拟的平均值作图。写下两组相差 3.4 MPa，也可以留空结论。','Compare two groups','Keep the representative curves beside the group means. Add the difference of 3.4 MPa as a conclusion or leave it blank.'],
+    ['tensile-export','在 PowerPoint 里继续改','这是刚才那页的导出结果。左边是图片，右边是带内嵌工作簿的图表，数据可以继续编辑。','Keep editing in PowerPoint','This is the exported slide. The curves remain an image. The chart on the right has its own editable workbook.']
+  ]],
+  ['混合材料','Mixed files',[
+    ['weekly-word','取出 Word 里的图和表','按段落查看周报。选取整表、正文插图或图注，记下能回查的出处。','Read a Word report','Pick paragraphs, entire tables, illustrations or captions. Keep the location for later review.'],
+    ['weekly-pdf','截取 PDF 中的局部','在原页框出要讲的区域。扫描件可以补录文字，保留页码供核对。','Crop a PDF region','Select a region on a source page. You can transcribe scanned text and keep the page number.'],
+    ['weekly-tiff','从 TIFF 中选帧','挑选需要展示的一帧。16 位灰度转为 8 位预览，定量分析请使用原件。','Choose a TIFF frame','Choose a frame to present. The preview maps 16-bit grayscale to 8 bits. Use the original for analysis.'],
+    ['weekly-excel','选定工作表和范围','只取要展示的区域，做成表格、柱形图或折线图。第一行是表头，第一列是类别。','Select an Excel range','Use a range for a native table, column chart or line chart. Include headers and a category column.']
+  ]],
+  ['沿用旧稿','Reuse a deck',[
+    ['weekly-slides','找到上周的那一页','从缩略图选择旧页。可以沿用整页，只取版式，或挑出单个对象。','Find last week’s slide','Select a thumbnail and reuse the full slide, its layout or an individual object.'],
+    ['weekly-compare','比较两个版本','文件名相近的图可以并排检查。选中本周版本后再替换，原件留在本机。','Compare versions','Review similarly named figures side by side before choosing a replacement. Keep your source files.'],
+    ['weekly-replace','只换一张图','点击旧页中的目标对象，保留原图框放入新结果。复杂动画和母版要在 PowerPoint 里核对。','Replace one result','Select the object and keep its frame when replacing it. Review complex animations and masters in PowerPoint.'],
+    ['weekly-recheck','接着上次的进度','系统目录可保存进度。刷新后核对变化的文件。浏览器导入的快照要重新选择原件并载入清单。','Resume a draft','Refresh a system directory to review changed sources. For browser snapshots, select the originals again and load your manifest.']
+  ]],
+  ['AI 与对话','AI and chat',[
+    ['standalone-brief','一次确认一个问题','从汇报时长、听众或一条零散想法开始。可以随时说「先出指令」，在生成初稿前自己修改。','Clarify the brief','Start with a time limit, an audience or a rough idea. Ask for a draft brief whenever you are ready.'],
+    ['weekly-scope','选择发送范围','决定本次交给模型的文字、表格和图片索引。只在工作台预览和排版不会自动发送材料。','Choose what to share','Select text, tables and image references for review. Local preview and layout do not submit your materials.'],
+    ['review','逐条查回原文','对照周报里的原始记录核实数字，确认采用的要点，再逐页选择版式。','Review each finding','Check each number against its source, confirm the findings and select layouts for individual slides.'],
+    ['dsh-attach','在原会话里讨论','DSH 可附上当前页截图、文字、关联数据或标题大纲。确认后先进入聊天草稿，由你发送。','Continue a DSH chat','Add a screenshot, text, linked data or the deck outline to the current chat draft. Send it after review.']
+  ]],
+  ['样页与输出','Gallery and export',[
+    ['gallery','找一张适合的样页','在 127 张模拟样页里按编号和用途查找。除了材料表征，也有研究历程、计划、表格与文献图例。','Choose a layout','Search 127 synthetic examples by ID or task, from materials plots to plans, comparison tables and references.'],
+    ['single','调整配色与字体','有六种配色可选。可将单图导出为 PNG、SVG 或模拟数据 CSV。样页成稿里的图区会合成一张图片。','Style a plot','Choose from six palettes. Export individual plots as PNG, SVG or synthetic CSV. The figure area in a gallery deck is a single image.'],
+    ['desktop','沿用 YAML 提纲','桌面工具可调整页序和模板。命令行生成器能保存历史快照，也能单独重建一页。','Use your YAML outline','Arrange slides and templates in the desktop editor. The Python generator supports snapshots and single-slide rebuilds.'],
+    ['weekly-share','分享前检查内容','工作稿可能保留备注和嵌入数据。用 LibreOffice 生成的静态副本每页只含图片，画面里的数据仍然可见。','Check before sharing','The working file may include notes and workbooks. A static copy via LibreOffice uses one image per slide. All visible data remains.']
+  ]]
+];
+const el=id=>document.getElementById(id);
+const english=new URLSearchParams(location.search).get('lang')==='en';
+let en=english, group=0, page=0, timer=null;
+const tr=(zh,eng)=>en?eng:zh;
+function buttons(parent,items,active,select,chapter){
+  const list=el(parent);
+  if(list.childElementCount!==items.length){
+    list.replaceChildren();
+    items.forEach((_,i)=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.onclick=()=>{pause();select(i)};
+      list.appendChild(b);
+    });
+  }
+  items.forEach((entry,i)=>{
+    const b=list.children[i];
+    b.textContent=chapter?entry[Number(en)]:String(i+1).padStart(2,'0');
+    b.setAttribute(chapter?'aria-pressed':'aria-current',active===i?(chapter?'true':'step'):'false');
+    if(!chapter)b.setAttribute('aria-label',entry[en?3:1]);
+  });
+}
+function render(){
+  const [zh,eng,frames]=chapters[group],frame=frames[page];
+  document.documentElement.lang=en?'en':'zh-CN';
+  el('name').textContent=tr('功能导览','Product tour');
+  document.title='FigMeet · '+el('name').textContent;
+  el('language').textContent=tr('English','简体中文');
+  el('gallery').textContent=tr('样页库 ↗','Gallery ↗');
+  el('chapters').setAttribute('aria-label',tr('章节','Chapters'));
+  el('steps').setAttribute('aria-label',tr('步骤','Steps'));
+  buttons('chapters',chapters,group,i=>{group=i;page=0;render()},true);
+  buttons('steps',frames,page,i=>{page=i;render()},false);
+  el('step').textContent=tr(zh,eng)+'　'+String(page+1).padStart(2,'0')+' / '+String(frames.length).padStart(2,'0');
+  el('title').textContent=frame[en?3:1];
+  el('caption').textContent=frame[en?4:2];
+  el('hint').textContent=tr('模拟材料与回复  ·  ← → 翻页','Synthetic examples and replies  ·  ← →');
+  el('shot').src='../assets/readme/guide/'+frame[0]+'.png';
+  el('shot').alt=el('title').textContent;
+  el('zoomLabel').textContent=tr('放大查看','Zoom');
+  el('close').setAttribute('aria-label',tr('关闭','Close'));
+  el('prev').textContent=tr('← 上一步','← Back');
+  el('next').textContent=(group===chapters.length-1&&page===frames.length-1)?tr('回到开头 ↻','Restart ↻'):tr('下一步 →','Next →');
+  playLabel();
+}
+function move(d){
+  page+=d;
+  if(page<0){group=(group+chapters.length-1)%chapters.length;page=chapters[group][2].length-1}
+  else if(page>=chapters[group][2].length){group=(group+1)%chapters.length;page=0}
+  render();
+}
+function playLabel(){
+  el('play').textContent=timer?tr('暂停','Pause'):tr('自动播放','Play tour');
+  el('play').setAttribute('aria-pressed',String(Boolean(timer)));
+}
+function pause(){clearInterval(timer);timer=null;playLabel()}
+el('play').onclick=()=>{if(timer)pause();else{timer=setInterval(()=>move(1),6000);playLabel()}};
+el('language').onclick=()=>{en=!en;render()};
+el('prev').onclick=()=>{pause();move(-1)};
+el('next').onclick=()=>{pause();move(1)};
+el('view').onclick=()=>{
+  pause();
+  el('large').src=el('shot').src;
+  el('large').alt=el('shot').alt;
+  el('zoom').setAttribute('aria-label',el('shot').alt);
+  el('zoom').showModal();
+  el('zoom').scrollTo(0,0);
+};
+el('close').onclick=()=>el('zoom').close();
+el('zoom').onclick=e=>{if(e.target===el('zoom'))el('zoom').close()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||el('zoom').open)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pause();move(e.key==='ArrowRight'?1:-1)}
+});
+render();
+</script>
+</body>
+</html>
