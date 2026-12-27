@@ -34,6 +34,24 @@ The left plot remains an image. The right chart has an editable workbook built f
 
 **Choose one.** Both versions use the same editor. Clone this repository or select **Code → Download ZIP** and extract the full source. Run commands from the repository root. The v0.1.4 installers predate the current workbench.
 
+```sh
+git clone https://github.com/YueQiandesedianzi/FigMeet.git
+cd FigMeet
+```
+
+<details>
+<summary>Already have a checkout?</summary>
+
+Keep your local directory, especially if DSH uses a `link:` installation. Check `git remote -v` first. For a direct clone with an HTTPS origin, update it with the command below. If you use a fork, keep its origin and update only the upstream remote that points here.
+
+```sh
+git remote set-url origin https://github.com/YueQiandesedianzi/FigMeet.git
+```
+
+For SSH, use `git@github.com:YueQiandesedianzi/FigMeet.git`. Existing plugin IDs, configuration keys and review history still work.
+
+</details>
+
 <a name="standalone"></a>
 
 ### Standalone
@@ -64,7 +82,7 @@ dsh plugin --profile web add "link:$bundle"
 dsh web --host 127.0.0.1
 ```
 
-Open the URL printed by DSH and select **组会 PPT 工作台** in the sidebar. Keep the checkout in place for `link:`. Restart DSH and refresh after updating the source. [Setup and troubleshooting](plugins/dsh-workbench/README.md#本机安装)
+Open the URL printed by DSH and select **FigMeet · 组会 PPT** in the sidebar. Keep the checkout in place for `link:`. Restart DSH and refresh after updating the source. [Setup and troubleshooting](plugins/dsh-workbench/README.md#本机安装)
 
 </details>
 
@@ -175,6 +193,6 @@ python scripts/generate_ppt.py assets/demo_brief.yaml -o out/demo.pptx --templat
 
 ## Project and support
 
-[Illustrated guide](docs/guide.en.md) · [Local tests](docs/guide.en.md#development-and-tests) · [Experimental editor](v2/README.md) · [Open an issue](https://github.com/YueQiandesedianzi/Group-meeting-ppt/issues) · [MIT license](LICENSE)
+[Illustrated guide](docs/guide.en.md) · [Local tests](docs/guide.en.md#development-and-tests) · [Experimental editor](v2/README.md) · [Open an issue](https://github.com/YueQiandesedianzi/FigMeet/issues) · [MIT license](LICENSE)
 
 Include versions and steps to reproduce with a minimal anonymized example. Thanks to Bohrium for model services during development and to our open-source dependencies’ contributors.

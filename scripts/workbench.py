@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""组会 PPT 工作台（Tkinter）：brief 编辑 + 模板 + 生成 + 历史预览。
+"""FigMeet · 科研组会工作台（Tkinter）：brief 编辑 + 模板 + 生成 + 历史预览。
 
 复用 generate_ppt.py 与 template_wizard.py 的引擎逻辑，不复制布局/校验/渲染代码。
 """
@@ -33,6 +33,7 @@ import template_wizard as tw  # noqa: E402
 import workbench_logic as wl  # noqa: E402
 
 TDIR = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "templates"))
+WINDOW_TITLE = "FigMeet · 科研组会工作台"
 STATE_PATH = os.path.join(os.path.expanduser("~"), ".bohrium", "ppt-workbench.json")
 
 
@@ -173,7 +174,7 @@ def reveal_path(path):
 class Workbench(tk.Tk):
     def __init__(self, initial_brief=None):
         super().__init__()
-        self.title("组会 PPT 工作台")
+        self.title(WINDOW_TITLE)
         self.geometry("1180x760")
 
         st = load_state()
@@ -972,7 +973,7 @@ class Workbench(tk.Tk):
     def _set_title(self):
         name = os.path.basename(self.brief_path) if self.brief_path else "未打开 brief"
         mark = "● " if self._dirty else ""
-        self.title(f"{mark}组会 PPT 工作台 — {name}")
+        self.title(f"{mark}{WINDOW_TITLE} — {name}")
 
     def _on_text_modified(self, event=None):
         if self._loading:

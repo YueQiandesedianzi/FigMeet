@@ -8,10 +8,10 @@ import sys
 ROOT = Path(__file__).resolve().parent
 # Update only after reviewing the affected text, generated illustrations and exports.
 EXPECTED = {
-    "index.html": "fee6f3261ad51278f8cf734cbe896bf53df903adb7cb3a63e858bb0d92bf10ed",
+    "index.html": "3b992182428c3fa8ba4b86ba67b0f46c36e94530f86c517dc4f2523d60836da7",
     "catalog.json": "5a382e9f14478ef504eb89819528bf1685f1b19a232dc95b32a8e6ddd24e93b9",
     "render.py": "4c40d48274cc001f4b8ee3fc1643e4d598956716b6552095f95eed3a9b5cb2c7",
-    "README.md": "e9a8288a608ee932c226c0ac23800d345e4078fad947c58e89cbe8afd2df5eac",
+    "README.md": "70e852b6acb8a8677c66827c071a9771edcf800df12e1fee2219e7de518c982c",
 }
 
 

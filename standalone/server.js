@@ -73,5 +73,5 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   process.env.GROUP_MEETING_PPT_TEMPLATE ||= fileURLToPath(
     new URL('../examples/dsh-block-bridge/group-meeting.pptx', import.meta.url));
   const { url } = await start();
-  console.log('请在本机浏览器打开以下完整地址。请勿分享地址，按 Ctrl+C 退出。\n' + url);
+  console.log('FigMeet 已启动。请在本机浏览器打开以下完整地址。请勿分享地址，按 Ctrl+C 退出。\n' + url);
 }

@@ -27,6 +27,7 @@ test('only the three public examples are served, without a model or selected fol
   const source = await readFile(new URL('../../../examples/synthetic-gallery/index.html', import.meta.url), 'utf8');
   assert.equal(html === source.replace(/\r\n/g, '\n'), true);
   assert.match(html, /connect-src 'none'/);
+  assert.match(html, /<title>FigMeet · 组会样页库/);
   for (const example of ['tensile', 'bridge']) {
     const deck = await request({ action: 'examples/read', example });
     assert.equal(deck.status, 200);

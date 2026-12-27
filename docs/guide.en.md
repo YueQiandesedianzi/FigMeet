@@ -8,7 +8,7 @@ The examples use simulated materials and preset responses. The interface is in C
 
 <a name="demo"></a>
 
-[![Six workbench views show material import, review, layout selection, editing, native charts and the gallery. Select the preview to open the video.](../assets/readme/guide/preview.gif)](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/90a9d58139f324613c4ad975c9484b8ba6004d51/assets/readme/guide/tour.mp4)
+[![Six workbench views show material import, review, layout selection, editing, native charts and the gallery. Select the preview to open the video.](../assets/readme/guide/preview.gif)](https://raw.githubusercontent.com/YueQiandesedianzi/FigMeet/main/assets/readme/guide/tour.mp4)
 
 [Video in this repository](../assets/readme/guide/tour.mp4) · [Current standalone home](../assets/readme/guide/standalone.png)
 
@@ -77,7 +77,7 @@ DOCX paragraphs, tables and figures, PDF regions, static SVGs and TIFF frames ca
 | Build slides from files | [Review the source material](#start-from-your-own-materials) | Either installation, a model and a template |
 | Generate from a YAML outline | [Desktop app or CLI](#generate-from-an-outline-with-python) | Python and the root requirements |
 
-Use **Code → Download ZIP** on the current branch or clone this repository. Keep `standalone/`, `examples/`, `plugins/` and `scripts/` in their original locations. The [v0.1.4 package](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4) predates the new workbench home and gallery.
+Use **Code → Download ZIP** on the current branch or clone this repository. Keep `standalone/`, `examples/`, `plugins/` and `scripts/` in their original locations. The [v0.1.4 package](https://github.com/YueQiandesedianzi/FigMeet/releases/tag/v0.1.4) predates the new workbench home and gallery.
 
 <a name="research-example"></a>
 
@@ -89,8 +89,8 @@ In the [installed workbench](#install-the-workbench), choose **拉伸实验周�
 
 | Example | Try this | Editable file |
 | --- | --- | --- |
-| [Tensile report](../examples/dsh-materials-report/README.md) | Compare a representative curve with the group mean | [Tensile report · 4 slides](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-materials-report/tensile-weekly-starter.pptx) |
-| [Block bridge](../examples/dsh-block-bridge/README.md) | Trace slide 4 back to paragraph 3 of the Word file | [Block bridge · 4 slides](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-block-bridge/block-bridge-starter.pptx) |
+| [Tensile report](../examples/dsh-materials-report/README.md) | Compare a representative curve with the group mean | [Tensile report · 4 slides](https://raw.githubusercontent.com/YueQiandesedianzi/FigMeet/v0.1.4/examples/dsh-materials-report/tensile-weekly-starter.pptx) |
+| [Block bridge](../examples/dsh-block-bridge/README.md) | Trace slide 4 back to paragraph 3 of the Word file | [Block bridge · 4 slides](https://raw.githubusercontent.com/YueQiandesedianzi/FigMeet/v0.1.4/examples/dsh-block-bridge/block-bridge-starter.pptx) |
 
 <a name="brief"></a>
 
@@ -239,6 +239,13 @@ Reloading the workbench clears the selection. To keep selections across sessions
 
 ## Install the workbench
 
+<details>
+<summary>Updating a previous installation</summary>
+
+[Update the Git remote](../README.en.md#install-the-workbench) without moving the checkout. Existing DSH links point to that directory. The internal DSH package ID `@local/group-meeting-ppt-workbench`, the skill and snapshot identifier `group-meeting-ppt`, and `GROUP_MEETING_PPT_*` settings remain compatible. Older release downloads retain their original filenames.
+
+</details>
+
 **Choose one installation.** Both use the same interface to import materials, confirm findings, choose layouts and edit the deck. Select a screenshot to see the full-size view.
 
 | [Standalone](#standalone) | [DeepSeek Harness plugin](#dsh) |
@@ -277,11 +284,11 @@ dsh plugin --profile web add "link:$bundle"
 dsh web --host 127.0.0.1
 ```
 
-Open the full URL printed by DSH and choose **组会 PPT 工作台** in the sidebar. Keep the linked checkout in place. If you already installed via `link:`, update the checkout, restart DSH and refresh the page. Set a default model in DSH to review your materials. [Setup and troubleshooting](../plugins/dsh-workbench/README.md#本机安装)
+Open the full URL printed by DSH and choose **FigMeet · 组会 PPT** in the sidebar. Keep the linked checkout in place. If you already installed via `link:`, update the checkout, restart DSH and refresh the page. Set a default model in DSH to review your materials. [Setup and troubleshooting](../plugins/dsh-workbench/README.md#本机安装)
 
 ### Continue a conversation while editing
 
-Select a conversation in DSH, open **组会 PPT 工作台** and click **当前对话**. Ask for a shorter conclusion for slide 2, then follow up in the regular chat. Closing the panel keeps your current slide and edits in place. Export your draft before leaving the workbench.
+Select a conversation in DSH, open **FigMeet · 组会 PPT** and click **当前对话**. Ask for a shorter conclusion for slide 2, then follow up in the regular chat. Closing the panel keeps your current slide and edits in place. Export your draft before leaving the workbench.
 
 ![Editing the second slide with the original DSH conversation open beside it](../assets/readme/guide/dsh-chat.png)
 
@@ -302,7 +309,7 @@ Open slide 2 in the editor and select **附加当前页** beside the composer. S
 <details>
 <summary>Use the existing command line or desktop tools for a YAML outline</summary>
 
-Run the standalone generator with the [example outline](../assets/demo_brief.yaml) and the `lab` template for a 12-slide deck. [Download the example](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.4/group-meeting-ppt-demo-12-slides.pptx)
+Run the standalone generator with the [example outline](../assets/demo_brief.yaml) and the `lab` template for a 12-slide deck. [Download the example](https://github.com/YueQiandesedianzi/FigMeet/releases/download/v0.1.4/group-meeting-ppt-demo-12-slides.pptx)
 
 ```sh
 python -m pip install -r requirements.txt
@@ -348,7 +355,7 @@ Tkinter UI tests require a display. Optional v2 round-trip tests need an Office 
 
 ## Feedback and license
 
-[Open an issue](https://github.com/YueQiandesedianzi/Group-meeting-ppt/issues) · [Changelog](../CHANGELOG.md) · [MIT license](../LICENSE)
+[Open an issue](https://github.com/YueQiandesedianzi/FigMeet/issues) · [Changelog](../CHANGELOG.md) · [MIT license](../LICENSE)
 
 Include your operating system, tool versions, steps to reproduce and relevant errors. Use a minimal anonymized example for reports involving research materials.
 

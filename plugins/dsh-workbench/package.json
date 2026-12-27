@@ -1,5 +1,6 @@
 {
   "name": "@local/group-meeting-ppt-workbench",
+  "description": "FigMeet · 科研组会工作台",
   "version": "0.1.1",
   "private": true,
   "type": "module",

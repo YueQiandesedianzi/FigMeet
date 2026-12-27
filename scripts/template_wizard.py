@@ -115,7 +115,7 @@ class Wizard(tk.Tk):
     def __init__(self, tdir):
         super().__init__()
         self.tdir = tdir
-        self.title("组会 PPT 模板向导")
+        self.title("FigMeet · 模板向导")
         self.geometry("660x600")
         self.data = None
         self.frame = None

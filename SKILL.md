@@ -1,9 +1,9 @@
 ---
 name: group-meeting-ppt
-description: 生成可编辑的科研组会汇报 PPT（.pptx）。按 brief.yaml 规范整理内容并渲染为 16:9 幻灯片，支持导入/配置模板（Tkinter 向导）、单页局部修改（--slide）与轻量历史快照（--history-dir）。当用户需要组会/进展/开题/综述汇报 PPT 时使用；仅统一现有 PPT 的字体配色等视觉样式（不涉及内容编排）时不用。
+description: 使用 FigMeet 生成可编辑的科研组会汇报 PPT（.pptx）。按 brief.yaml 规范整理内容并渲染为 16:9 幻灯片，支持导入/配置模板（Tkinter 向导）、单页局部修改（--slide）与轻量历史快照（--history-dir）。当用户需要组会/进展/开题/综述汇报 PPT 时使用；仅统一现有 PPT 的字体配色等视觉样式（不涉及内容编排）时不用。
 ---
 
-# 组会 PPT 自动化
+# FigMeet · 组会 PPT 自动化
 
 把一次组会汇报的内容素材确定性转成可编辑 `.pptx`。内容与结构以 `brief.yaml` 为唯一事实源，脚本负责校验与渲染；模板决定配色/字体/页面尺寸。
 
