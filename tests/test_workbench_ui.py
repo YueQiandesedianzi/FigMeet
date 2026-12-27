@@ -65,6 +65,8 @@ class WorkbenchUITests(unittest.TestCase):
         cls.state_patch = patch.object(wb, "STATE_PATH", os.path.join(STATE_DIR, "state.json"))
         cls.state_patch.start()
         cls.app = wb.Workbench()
+        # Measure the mapped window before withdrawing it. On X11 it starts at 1x1.
+        cls.app.update_idletasks()
         cls.app.withdraw()
         cls.app.update()
 
@@ -324,11 +326,12 @@ class WorkbenchUITests(unittest.TestCase):
         with open(probe, "w", encoding="utf-8") as fh:
             fh.write(
                 "import os, sys\n"
-                "sys.path.insert(0, os.path.join(os.environ['WB_PROJECT'], 'group-meeting-ppt', 'scripts'))\n"
+                "sys.path.insert(0, os.path.join(os.environ['WB_PROJECT'], 'scripts'))\n"
                 "import workbench as wb\n"
                 "wb.STATE_PATH = os.environ['WB_STATE_PATH']\n"
                 "print('STATE', wb.STATE_PATH)\n"
                 "app = wb.Workbench()\n"
+                "app.update_idletasks()\n"
                 "app.withdraw()\n"
                 "app.update()\n"
                 "print('TAB', app.nb.index(app.nb.select()))\n"
@@ -338,7 +341,7 @@ class WorkbenchUITests(unittest.TestCase):
                               encoding="utf-8", cwd=os.path.dirname(PROJECT),
                               env=dict(os.environ, PYTHONIOENCODING="utf-8",
                                        WB_STATE_PATH=wb.STATE_PATH,
-                                       WB_PROJECT=os.path.dirname(PROJECT)), timeout=120)
+                                       WB_PROJECT=PROJECT), timeout=120)
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertIn("TAB 2", done.stdout)
         self.assertIn("GEO 1180x760", done.stdout)
